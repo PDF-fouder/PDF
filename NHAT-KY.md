@@ -9,6 +9,9 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2026-12-23 15:30 · Hoàng
+- [Bản nháp] Bảng Hôm nay Chơi zì đổi thứ tự điền: 1. Đi với ai? → 2. Bạn muốn đi đâu? → 3. Điểm xuất phát → 4. Sở thích. Khi chọn Hẹn hò, ô nhà người ấy (B) và phạm vi hẹn hò nằm trong mục 3, ngay dưới điểm xuất phát (A); chọn Một mình thì phần người đi cùng hiện ngay dưới mục 1.
+
 ## 2026-12-23 15:20 · Hoàng
 - [Bản nháp] Hẹn hò: chưa biết nhà người ấy thì cứ để trống, vẫn tạo được link jackpot; người ấy mở thư sẽ tự chọn chỗ đón (Chỗ tôi đang đứng / Chạm chọn trên bản đồ / gõ địa chỉ, dán link Google Maps / Không cần đón).
 - Thư mời bên người nhận làm lại: lời mời ngắn ở trên, bên dưới là các bước đánh số to, rõ (1. Chỗ đón → 2. Chọn món → 3. Gợi ý quán → 4. Gửi thư đồng ý); bước đang làm nổi màu hồng, bước chưa tới mờ đi, xong thì có dấu ✓.
