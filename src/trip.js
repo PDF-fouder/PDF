@@ -91,22 +91,26 @@ const hqN=(n,c)=>{if(!n)return'';const i=NMD.indexOf(n);if(i>=0)return'*'+i;cons
 const hqND=(s,c)=>{if(!s)return'';if(s[0]==='*')return NMD[+s.slice(1)]||'';if(s[0]==='!'){const x=NML()[parseInt(s.slice(1),36)];return x?x.n:''}try{return decodeURIComponent(s)}catch(_){return s}};
 const hqLink=()=>{const w=TR.when&&TR.when.d?TR.when.d.slice(2).replace(/-/g,'')+String(TR.when.h).padStart(2,'0')+String(TR.when.m).padStart(2,'0'):'';
  const f=[1,hqC(TR.pick),TR.partner?hqC(TR.partner):'',hqN(TR.pickN,TR.pick),TR.partner?hqN(TR.partnerN,TR.partner):'',w,TR.first==='food'?'':TR.first||'',(TR.cu||[]).join('.'),TR.pmax||'',(TR.st||[]).join('.'),(TR.avoid||[]).join('.'),TR.x.avoid?hqT(TR.x.avoid):'',TR.scope==='pick'?'':TR.scope||''];
- return location.href.split('#')[0]+'#h='+f.join('~').replace(/~+$/,'')};
+ return location.href.split('#')[0].split('?')[0].replace(/[^/]*$/,'')+'moi.html?h='+f.join('~').replace(/~+$/,'')};
+/* 23/12: rút gọn link bằng is.gd (JSONP, không cần máy chủ riêng); lỗi thì thử v.gd, vẫn lỗi thì dùng link dài */
+function shortLink(u,ms=3500){const one=h=>new Promise(res=>{const cb='__sl'+Date.now()+Math.floor(Math.random()*1e4),s=document.createElement('script');let done=false;const end=v=>{if(done)return;done=true;try{delete window[cb]}catch(_){window[cb]=undefined}s.remove();res(v)};window[cb]=d=>end(d&&d.shorturl||'');s.onerror=()=>end('');s.src='https://'+h+'/create.php?format=json&callback='+cb+'&url='+encodeURIComponent(u);document.head.appendChild(s);setTimeout(()=>end(''),ms)});
+ return one('is.gd').then(r=>r||one('v.gd')).then(r=>r||u)}
+window.PDP_shortLink=shortLink;
 const hqP=h=>{const f=h.split('~');const L=s=>s?s.split('.'):[];const A=hqCD(f[1]),B=f[2]?hqCD(f[2]):null;if(!A)return null;const w=f[5]&&/^\d{10}$/.test(f[5])?{d:'20'+f[5].slice(0,2)+'-'+f[5].slice(2,4)+'-'+f[5].slice(4,6),h:+f[5].slice(6,8),m:+f[5].slice(8,10)}:null;
  let ax='';try{ax=f[11]?decodeURIComponent(f[11]):''}catch(_){ax=f[11]}
  return{A,B,An:hqND(f[3],A),Bn:B?hqND(f[4],B):'',w,f:f[6]||'food',cu:L(f[7]),pm:+f[8]||0,st:L(f[9]),av:L(f[10]),ax,sc:f[12]||'pick'}};
-const HQ_T='Thư mời gửi người ấy';
+const HQ_T='Thư mời người ấy đi hẹn hò 💌 Bấm vào để chấp nhận lời mời';
 async function hqShare(u){try{if(navigator.share&&isMobile()){await navigator.share({title:HQ_T,text:HQ_T,url:u});return}}catch(_){return}
- try{await navigator.clipboard.writeText(HQ_T+': '+u);toast('Đã sao chép thư mời – dán gửi người ấy nhé')}catch(_){const i=$('tHqU');if(i){const d=i.closest('details');if(d)d.open=true;i.select();toast('Chọn sẵn link rồi, bấm sao chép nhé')}}}
+ try{await navigator.clipboard.writeText(HQ_T+'\n'+u);toast('Đã sao chép thư mời – dán gửi người ấy nhé')}catch(_){const i=$('tHqU');if(i){const d=i.closest('details');if(d)d.open=true;i.select();toast('Chọn sẵn link rồi, bấm sao chép nhé')}}}
 async function hqRead(){const m=location.hash.match(/^#hq=([A-Za-z0-9_-]+)/),n=location.hash.match(/^#h=(1~[^#]+)/);if(!m&&!n)return;let p;try{p=n?hqP(n[1]):hqD(m[1])}catch(_){p=null}if(!p){toast('Link thư mời bị lỗi');return}
  if(!p||!Array.isArray(p.A))return;if(!Array.isArray(p.B))p.B=null;resetPts();
- Object.assign(TR,{who:'date',role:'recv',pick:p.A,pickN:p.An||'Điểm xuất phát',partner:p.B,partnerN:p.B?(p.Bn==='Nhà người ấy'?'Nhà bạn':(p.Bn||'Điểm đón')):'',needB:!p.B,noPick:false,rvTold:false,nk:null,rk:null,first:p.f||'food',cu:p.cu||[],pmax:p.pm||0,st:p.st||[],avoidS:p.av||[],avoidSX:p.ax||'',avoid:[],dish:[],scope:p.sc||'pick',x:{},xo:{},sendURL:''});
+ Object.assign(TR,{who:'date',role:'recv',pick:p.A,pickN:p.An||'Điểm xuất phát',partner:p.B,partnerN:p.B?(p.Bn==='Nhà người ấy'?'Nhà bạn':(p.Bn||'Điểm đón')):'',needB:!p.B,noPick:false,rvTold:false,nk:null,rk:null,first:p.f||'food',cuS:p.cu||[],cu:[],cuAny:false,dishAny:false,pmax:p.pm||0,st:p.st||[],avoidS:p.av||[],avoidSX:p.ax||'',avoid:[],dish:[],scope:p.sc||'pick',x:{},xo:{},sendURL:''});
  if(p.w&&p.w.d){TR.when=p.w;whenApply()}if(window.DATING&&window.DATING.setAB)window.DATING.setAB(TR.pick,TR.pickN,TR.partner,TR.partnerN);
  openTrip();drawTripPins();if(TR.partner){fitTrip([TR.pick,TR.partner]);const R=await osrm(TR.pick,TR.partner);TR.corridor=R.g}else map.setView(TR.pick,14)}
 function hqHTML(){const f=TR.first,w=TR.when;const row=(t,v)=>`<div><dt>${t}</dt><dd>${v}</dd></div>`;
  const av=[...(TR.avoidS||[]).map(a=>AVN[a]||a),...(TR.avoidSX?[TR.avoidSX]:[])];
  const pr=f==='food'?{1:'Dưới 100k',2:'Dưới 200k',3:'Dưới 300k',4:'Dưới 500k',9:'Trên 500k'}[TR.pmax]:{1:'Dưới 50k',2:'Dưới 100k'}[TR.pmax];
- return `<section class="tsec thqr"><h4>Người ấy đã chọn trước</h4><dl class="thqd">${row('Đón bạn ở (B)',esc(TR.partner?(TR.partnerN||'Điểm đón'):'Bạn tự chọn'))}${row('Người ấy đi từ (A)',esc(TR.pickN||''))}${w?row('Thời gian',esc(whenTxt(w))):''}${row('Đi đâu',esc(KN[f]||''))}${f==='food'?row('Phong cách món',esc(TR.cu.length?TR.cu.map(c=>CUN[c]).join(', '):'Tất cả')):TR.st.length?row(f==='cafe'?'Đồ uống':'Muốn chơi',esc(TR.st.map(x=>({cinema:'Xem phim',park:'Công viên, đi dạo'})[x]||x).join(', '))):''}${pr?row('Chi phí/người',pr):''}${f==='food'?row('Người ấy không ăn được',esc(av.length?av.join(', '):'Không có')):''}${row('Phạm vi hẹn hò',esc(SCOPEN[TR.scope]||''))}</dl></section>`}
+ return `<section class="tsec thqr"><h4>Người ấy đã chọn trước</h4><dl class="thqd">${row('Đón bạn ở (B)',esc(TR.partner?(TR.partnerN||'Điểm đón'):'Bạn tự chọn'))}${row('Người ấy đi từ (A)',esc(TR.pickN||''))}${w?row('Thời gian',esc(whenTxt(w))):''}${row('Đi đâu',esc(KN[f]||''))}${f==='food'?row('Phong cách món',esc((TR.cuS||[]).length?TR.cuS.map(c=>CUN[c]).join(', '):'Tất cả')):TR.st.length?row(f==='cafe'?'Đồ uống':'Muốn chơi',esc(TR.st.map(x=>({cinema:'Xem phim',park:'Công viên, đi dạo'})[x]||x).join(', '))):''}${pr?row('Chi phí/người',pr):''}${f==='food'?row('Người ấy không ăn được',esc(av.length?av.join(', '):'Không có')):''}${row('Phạm vi hẹn hò',esc(SCOPEN[TR.scope]||''))}</dl></section>`}
 /* 16/12 lần 4: bảng thư mời bên NGƯỜI NHẬN – tối giản, 2 kiểu (thiệp nhỏ / thư tay) chọn ngẫu nhiên nhưng cố định theo từng link */
 const rvTh=()=>{let h=7;for(const ch of location.hash)h=(h*31+ch.charCodeAt(0))>>>0;return h%2?'letter':'card'};
 /* lý do khách quan để rủ đi chơi: ngày lễ gần ngày hẹn → cuối tuần → thời tiết theo mùa ở Thái Nguyên (không lấy thời tiết thật) */
@@ -123,11 +127,13 @@ function rvB(){if(TR.role==='recv'&&window.DATING&&window.DATING.setB)window.DAT
 function rvHTML(){const f=TR.first,w=TR.when,th=rvTh(),done=rvDone(),P=TR.partner,ask=!!TR.needB&&!P&&!TR.noPick;
  const av=[...(TR.avoidS||[]).map(a=>AVN[a]||a),...(TR.avoidSX?[TR.avoidSX]:[])];
  const pr=f==='food'?{1:'dưới 100k',2:'dưới 200k',3:'dưới 300k',4:'dưới 500k',9:'trên 500k'}[TR.pmax]:{1:'dưới 50k',2:'dưới 100k'}[TR.pmax];
- const what=[{food:'Đi ăn',cafe:'Đi cà phê',fun:'Đi chơi'}[f],f==='food'&&TR.cu.length?TR.cu.map(c=>CUN[c]).join(', '):f!=='food'&&TR.st.length?TR.st.map(x=>({cinema:'Xem phim',park:'Đi dạo'})[x]||x).join(', '):'',pr?pr+'/người':''].filter(Boolean).join(', ');
+ const what=[{food:'Đi ăn',cafe:'Đi cà phê',fun:'Đi chơi'}[f],f==='food'&&(TR.cuS||[]).length?TR.cuS.map(c=>CUN[c]).join(', '):f!=='food'&&TR.st.length?TR.st.map(x=>({cinema:'Xem phim',park:'Đi dạo'})[x]||x).join(', '):'',pr?pr+'/người':''].filter(Boolean).join(', ');
  const row=(t,v)=>`<div class="rvr"><dt>${t}</dt><dd>${v}</dd></div>`;
  const k=TR.rk||f;const NX=k==='food'?[['cafe','☕ Cà phê'],['fun','🎡 Vui chơi']]:k==='cafe'?[['food','🍽️ Ăn uống'],['fun','🎡 Vui chơi']]:[['food','🍽️ Ăn uống'],['cafe','☕ Cà phê']];
- const more=f==='food'?chipRow('dish',['Lẩu','Nướng','Hải sản','Gà','Bò','Dê','Cá','Phở','Bún/miến','Cơm/món Việt','Buffet','Pizza/mì Ý','Sushi','Ăn vặt'].map(x=>[x,x]),TR.dish,1):f==='cafe'?chipRow('pmax',[[1,'Dưới 50k'],[2,'Dưới 100k'],[0,'Không giới hạn']],TR.pmax,0):'';
- const opts=`${more?`<div class="rvs"><h6>${f==='food'?'Bạn thèm món gì?':'Giá đồ uống'} <small>không bắt buộc</small></h6>${more}</div>`:''}${f==='food'?`<div class="rvs"><h6>Bạn không ăn được</h6>${chipRow('avoid',AVL,TR.avoid,1)}</div>`:''}`;
+ const ANY=[['_any','Zì cũng đượt']];const cuS=(TR.cuS||[]).map(c=>CUN[c]).filter(Boolean);
+ const more=f==='food'?chipRow('dish',[...ANY,...['Lẩu','Nướng','Hải sản','Gà','Bò','Dê','Cá','Phở','Bún/miến','Cơm/món Việt','Buffet','Pizza/mì Ý','Sushi','Ăn vặt'].map(x=>[x,x])],TR.dishAny?['_any']:TR.dish,1):f==='cafe'?chipRow('pmax',[[1,'Dưới 50k'],[2,'Dưới 100k'],[0,'Không giới hạn']],TR.pmax,0):'';
+ const cuRow=f==='food'?`<div class="rvs"><h6>Phong cách món bạn thích <small>không bắt buộc</small></h6>${cuS.length?`<p class="rvfrom">Người ấy đã chọn: <b>${esc(cuS.join(', '))}</b>. Bạn chọn khác thì máy ưu tiên lựa chọn của bạn.</p>`:''}${chipRow('cu',[...ANY,...Object.entries(CUN)],TR.cuAny?['_any']:TR.cu,1)}</div>`:'';
+ const opts=`${cuRow}${more?`<div class="rvs"><h6>${f==='food'?'Bạn thèm món gì?':'Giá đồ uống'} <small>không bắt buộc</small></h6>${more}</div>`:''}${f==='food'?`<div class="rvs"><h6>Bạn không ăn được</h6>${chipRow('avoid',AVL,TR.avoid,1)}</div>`:''}`;
  const st=(n,on,cls,body)=>`<li class="rvstep ${cls}"${n===1?' id="rvS1"':''}><span class="rvn" aria-hidden="true">${on?'✓':n}</span><div class="rvsb">${body}</div></li>`;
  const s1=ask?st(1,0,'rvcur',`<h5>Bạn muốn được đón ở đâu?</h5><p class="rvhint">Người ấy chưa biết chỗ bạn, chọn giúp một nơi nhé.</p>
   <div class="rvbig"><button type="button" id="tRvGps"><i aria-hidden="true">📍</i>Chỗ tôi đang đứng</button><button type="button" id="tPartner"><i aria-hidden="true">🗺️</i>Chạm chọn trên bản đồ</button></div>
@@ -196,6 +202,9 @@ function score(v,from){let s=(xHit(v,'dish')||xHit(v,'cu')?.8:0)+(xHit(v,'sp')||
  return s}
 const DKW={'Lẩu':['lau','hotpot','hot pot'],'Nướng':['nuong','bbq','grill'],'Hải sản':['hai san','tom','cua','ghe','muc','hau','oc '],'Gà':['ga '],'Bò':['bo '],'Dê':['de '],'Cá':['ca '],'Phở':['pho'],'Bún/miến':['bun','mien'],'Cơm/món Việt':['com '],'Buffet':['buffet'],'Pizza/mì Ý':['pizza','mi y','spaghetti'],'Sushi':['sushi'],'Ăn vặt':['an vat','tokbokki','banh trang','nem ']};
 const hayW=v=>' '+hay(v).replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ')+' ';
+const cuL=()=>{const S=TR.role==='recv'?(TR.cuS||[]):[];return TR.cu.length?[...new Set([...TR.cu,...S])]:S.length?S:TR.cu};
+const cuTier=v=>TR.role==='recv'&&TR.cu.length&&(TR.cuS||[]).length?(TR.cu.includes(v.cu)?1:0):0;
+const tierR=v=>dishTier(v)*2+cuTier(v);
 const dishTier=v=>{if(!(TR.dish.length||xTerms('dish').length))return 2;const nm=' '+vnorm(v.n).replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ')+' ';
  if(TR.dish.some(x=>(v.dish||[]).includes(x)||(DKW[x]||[]).some(k=>nm.includes(' '+k.trim()+' ')))||xTerms('dish').some(t=>nm.includes(t)))return 2;return dishHit(v)?1:0};
 const dishHit=v=>{const h=hayW(v);return TR.dish.some(x=>(v.dish||[]).includes(x)||(DKW[x]||[]).some(k=>h.includes(' '+k.trim()+' ')||(k.trim().includes(' ')&&h.includes(' '+k.trim()))))||xHit(v,'dish')};
@@ -219,7 +228,7 @@ function kindOk(v,kind){if(kind==='fun'){const st=TR.st;if(st.length)return (st.
 function fullOk(v,kind){TR.sp=[];if(TR.x)TR.x.sp='';const big=TR.n>=5&&(TR.who==='fam'||TR.who==='fri');
  if(kind==='food'){if(v.wed&&!(TR.n>=10))return false;if(avoidHit(v))return false;
   if((TR.dish.length||xTerms('dish').length)&&!dishHit(v))return false;
-  if((TR.cu.length||xTerms('cu').length)&&!(TR.cu.includes(v.cu)||xHit(v,'cu')))return false;if(TR.pmax&&(TR.pmax===9?!(v.pr>=5):v.pr>TR.pmax))return false;
+  if((cuL().length||xTerms('cu').length)&&!(cuL().includes(v.cu)||xHit(v,'cu')))return false;if(TR.pmax&&(TR.pmax===9?!(v.pr>=5):v.pr>TR.pmax))return false;
   if(TR.who==='fam'&&v.odd)return false;if((TR.sp.length||xTerms('sp').length)&&!(TR.sp.some(x=>v.sp.includes(x))||xHit(v,'sp')))return false;if(big&&!v.grp)return false}
  if(kind==='cafe'){if((TR.st.length||xTerms('st').length)&&!(TR.st.some(x=>v.st.includes(x))||xHit(v,'st')))return false;
   if(TR.pmax&&(TR.pmax===9?!(v.pr>=5):v.pr>TR.pmax))return false;if((TR.sp.length||xTerms('sp').length)&&!(TR.sp.some(x=>v.sp.includes(x))||xHit(v,'sp')))return false}
@@ -239,8 +248,8 @@ function pick3(){const P=TR.pool||buildPool();const k=TR.sets.length;const used=
  const prev=TR.prevUse?TR.prevShown:[];const ex=new Set([...used,...(k<2?prev:[])]);
  if(prev.length&&k===2){const cand=prev.filter(n=>!used.has(n)).map(n=>VEN.find(v=>v.n===n)).filter(Boolean);for(let i=cand.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cand[i],cand[j]]=[cand[j],cand[i]]}
   if(cand.length>=3)return{out:cand.slice(0,3).map(v=>({...v,_prev:1})),relax:'Lần quay cuối: 3 nơi chọn ngẫu nhiên trong 9 nơi đã gợi ý ở lần lên kế hoạch trước.',n:P.full.length,r:P.r}}
- const left=P.full.filter(v=>!ex.has(v.n));const top=TR.next?0:Math.max(0,...left.map(dishTier));let pool=left.filter(v=>TR.next||dishTier(v)===top).map(v=>({v,s:TR.next?(v.r||3.5)*1.2+Math.log10((v.rc||0)+1)*.9-tKm(TR.next.from,v.c)*.35:score(v,areaFrom(v))})).sort((a,b)=>b.s-a.s).slice(0,14);const out=[];
- const rest=TR.next?[]:left.filter(v=>dishTier(v)<top).map(v=>({v,s:score(v,areaFrom(v))+dishTier(v)*5})).sort((a,b)=>b.s-a.s);
+ const left=P.full.filter(v=>!ex.has(v.n));const top=TR.next?0:Math.max(0,...left.map(tierR));let pool=left.filter(v=>TR.next||tierR(v)===top).map(v=>({v,s:TR.next?(v.r||3.5)*1.2+Math.log10((v.rc||0)+1)*.9-tKm(TR.next.from,v.c)*.35:score(v,areaFrom(v))})).sort((a,b)=>b.s-a.s).slice(0,14);const out=[];
+ const rest=TR.next?[]:left.filter(v=>tierR(v)<top).map(v=>({v,s:score(v,areaFrom(v))+tierR(v)*5})).sort((a,b)=>b.s-a.s);
  while(out.length<3&&pool.length){const w=pool.map((x,i)=>1/(i+2));const tot=w.reduce((a,b)=>a+b,0);let r=Math.random()*tot,i=0;for(;i<w.length;i++){r-=w[i];if(r<=0)break}out.push(pool.splice(Math.min(i,pool.length-1),1)[0].v)}
  for(const x of rest){if(out.length>=3)break;out.push(x.v)}
  for(const v of [...P.sug].sort((a,b)=>dishTier(b)-dishTier(a))){if(out.length>=3)break;if(!ex.has(v.n)&&!out.some(o=>o.n===v.n))out.push({...v,_sug:1})}
@@ -366,7 +375,8 @@ document.addEventListener('click',async e=>{const t=e.target;
  const rvn=t.closest('[data-rvn]');if(rvn){if(!TR.cur)return;TR.rk=rvn.dataset.rvn;closeTrip();startNext(rvn.dataset.rvn);return}
  const ot=t.closest('[data-other]');if(ot){const nm=ot.dataset.other,inp=document.querySelector(`.tother[data-xname="${nm}"]`);const on=inp.hidden;inp.hidden=!on;ot.setAttribute('aria-pressed',on);TR.xo[nm]=on;if(on)inp.focus();else{TR.x[nm]='';inp.value=''}return}
  const ch=t.closest('.tchips button');if(ch&&ch.parentElement.dataset.name!=='nextk'){const row=ch.parentElement,nm=row.dataset.name,multi=row.dataset.multi==='1';let v=ch.dataset.v;if(nm==='pmax')v=+v;const prevWho=TR.who;
-  if(multi){const a=TR[nm];const j=a.indexOf(v);j<0?a.push(v):a.splice(j,1)}else{TR[nm]=v;if(nm==='first'){TR.st=[];TR.sp=[];TR.pmax=0;TR.x={};TR.xo={}}}
+  if(multi&&v==='_any'){TR[nm]=[];TR[nm+'Any']=!TR[nm+'Any'];if(TR.x)TR.x[nm]='';if(TR.xo)TR.xo[nm]='';reTrip();return}
+  if(multi){TR[nm+'Any']=false;const a=TR[nm];const j=a.indexOf(v);j<0?a.push(v):a.splice(j,1)}else{TR[nm]=v;if(nm==='first'){TR.st=[];TR.sp=[];TR.pmax=0;TR.x={};TR.xo={}}}
   if(nm==='who'&&v!=='solo'){TR.mate=null;TR.mateTok=(TR.mateTok||0)+1}if(nm==='who'&&v!==prevWho){const kp=[TR.pick,TR.pickN,TR.pickSaved];resetPts();[TR.pick,TR.pickN,TR.pickSaved]=kp;if(TR.pick)setTimeout(()=>{drawTripPins();if(window.DATING&&window.DATING.adopt)window.DATING.adopt()},60);TR.role=null;TR.avoidS=[];TR.avoidSX='';TR.sendURL=''}if(nm==='first'||nm==='who'){$('trip').innerHTML=tripHTML();whoTheme()}else row.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',multi?TR[nm].includes(nm==='pmax'?+b.dataset.v:b.dataset.v):String(TR[nm])===b.dataset.v));return}
  const nb=t.closest('[data-n]');if(nb&&t.closest('.tnum')){TR.n=Math.max(1,Math.min(30,TR.n+ +nb.dataset.n));$('trip').innerHTML=tripHTML();return}
  if(t.closest('#tRen')){const n=$('tRenN').value.trim();if(!n){toast('Nhập tên');return}svRename(TR.pick,n);TR.pickN=n;$('trip').innerHTML=tripHTML();drawTripPins();toast('Đã lưu tên: '+n);return}
@@ -381,10 +391,10 @@ document.addEventListener('click',async e=>{const t=e.target;
   setTimeout(()=>{if(TR.mateTok!==tok||!TR.mate)return;TR.mate.st='show';reTrip()},900);return}
  if(t.closest('#tInvite')){const m=TR.mate;if(!m)return;m.st='sent';const tok=TR.mateTok=(TR.mateTok||0)+1;reTrip();toast('Đã gửi lời mời tới '+MATES[m.i].n);setTimeout(()=>mateAnswer(tok),2000);return}
  if(t.closest('#tSend')){if(!TR.pick){toast('Chọn điểm xuất phát (A) trước đã');return}
-  TR.sendURL=hqLink();if(!TR.partner)setTimeout(()=>toast('Chưa có nhà người ấy – người ấy sẽ tự chọn khi mở thư'),1600);reTrip();const h=$('tHq');if(h)h.scrollIntoView({block:'center',behavior:'smooth'});hqShare(TR.sendURL);return}
- if(t.closest('#tHqC')){const u=TR.sendURL;try{await navigator.clipboard.writeText(HQ_T+': '+u);toast('Đã sao chép thư mời')}catch(_){const i=$('tHqU');if(i){const d=i.closest('details');if(d)d.open=true;i.select();document.execCommand&&document.execCommand('copy');toast('Đã chọn link, sao chép giúp mình nhé')}}return}
+  toast('Đang tạo link thư mời…');TR.sendURL=await shortLink(hqLink());if(!TR.partner)setTimeout(()=>toast('Chưa có nhà người ấy – người ấy sẽ tự chọn khi mở thư'),1600);reTrip();const h=$('tHq');if(h)h.scrollIntoView({block:'center',behavior:'smooth'});hqShare(TR.sendURL);return}
+ if(t.closest('#tHqC')){const u=TR.sendURL;try{await navigator.clipboard.writeText(HQ_T+'\n'+u);toast('Đã sao chép thư mời')}catch(_){const i=$('tHqU');if(i){const d=i.closest('details');if(d)d.open=true;i.select();document.execCommand&&document.execCommand('copy');toast('Đã chọn link, sao chép giúp mình nhé')}}return}
  if(t.closest('#tHqS')){const u=TR.sendURL;if(navigator.share){try{await navigator.share({title:HQ_T,text:HQ_T,url:u})}catch(_){}}else hqShare(u);return}
- if(t.closest('#tHqX')){TR.role=null;TR.needB=false;TR.noPick=false;TR.avoidS=[];TR.avoidSX='';try{history.replaceState(null,'',location.href.split('#')[0])}catch(_){}resetPts();$('trip').innerHTML=tripHTML();whoTheme();return}
+ if(t.closest('#tHqX')){TR.role=null;TR.cuS=[];TR.cu=[];TR.needB=false;TR.noPick=false;TR.avoidS=[];TR.avoidSX='';try{history.replaceState(null,'',location.href.split('#')[0])}catch(_){}resetPts();$('trip').innerHTML=tripHTML();whoTheme();return}
  if(t.closest('#tRvSelf')){TR.noPick=true;TR.partner=null;TR.corridor=null;rvB();reTrip();drawTripPins();return}
  if(t.closest('#tRvRe')){TR.needB=true;TR.noPick=false;TR.partner=null;TR.corridor=null;rvB();reTrip();drawTripPins();return}
  if(t.closest('#tRvGps')){if(!navigator.geolocation){toast('Máy chưa cho lấy vị trí – chạm chọn trên bản đồ nhé');return}toast('Đang tìm chỗ bạn đứng…');navigator.geolocation.getCurrentPosition(async p=>{TR.partner=[+p.coords.latitude.toFixed(5),+p.coords.longitude.toFixed(5)];TR.partnerN='Vị trí của tôi';TR.noPick=false;rvB();reTrip();drawTripPins();if(TR.pick){const R=await osrm(TR.pick,TR.partner);TR.corridor=R.g}},()=>toast('Không lấy được vị trí – chạm chọn trên bản đồ nhé'),{enableHighAccuracy:true,timeout:8000});return}

@@ -8,6 +8,7 @@ Xem bản nháp: https://raw.githack.com/MrHoangchuyensuachua/bando-doxe-phandin
 - 23/12 · Hoàng: thư mời Hẹn hò cho phép để trống nhà người ấy (người nhận tự chọn chỗ đón); giao diện thư mời bên người nhận làm lại theo các bước đánh số; nút lớn nhắc gửi thư đồng ý, thư kèm chỗ đón và quán.
 - 23/12 · Hoàng: bảng Chơi zì đổi thứ tự mục: 1. Đi với ai → 2. Đi đâu → 3. Điểm xuất phát (kèm nhà người ấy khi hẹn hò) → 4. Sở thích.
 - 23/12 · Hoàng: sửa lỗi đổi "Đi với ai" làm mất điểm xuất phát đã chọn.
+- 23/12 · Hoàng: thư mời – người nhận chọn phong cách món (ưu tiên hơn người gửi), thêm "Zì cũng đượt"; link thư mời rút gọn is.gd, xem trước Messenger có tiêu đề "Thư mời người ấy đi hẹn hò".
 
 ## Duyệt
 

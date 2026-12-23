@@ -2396,7 +2396,7 @@ async function ivConfirm(){const v=RT.iv;const ta=$('ivMsg');if(ta)v.msg=ta.valu
   if(c&&c.S===S&&c.R===R&&c.rn===pub.rn&&!!c.reply===pub.reply&&ivFill(c.tone,c.i,S,R,c.rn,c.w,c.a,c.note,c.reply)===v.msg)frag='x='+ivXenc({...c,sn:pub.sn});
   else{try{if(window.CompressionStream)frag='z='+await ivZenc(pub)}catch(_){}}
   if(!frag)frag='m='+b64e(pub);
-  const url=base+'#'+frag;const L=ivList();L.unshift({id:'s'+Date.now(),url,rn:pub.rn,S,R,created:Date.now(),status:'SIMPLE',simple:1,reply:pub.reply});ivSave(L);RT.ivCur=L[0];RT.ivStep='share';rpShow('invite',ivHTML());return}
+  const url=await(window.PDP_shortLink||(x=>Promise.resolve(x)))(base.replace(/invite\.html$/,pub.reply?'dong-y.html':'moi.html')+'?'+frag);const L=ivList();L.unshift({id:'s'+Date.now(),url,rn:pub.rn,S,R,created:Date.now(),status:'SIMPLE',simple:1,reply:pub.reply});ivSave(L);RT.ivCur=L[0];RT.ivStep='share';rpShow('invite',ivHTML());return}
  RT.ivBusy=true;rpShow('invite',ivHTML());
  const s=apptState();const end=dtAt(s.date,s.start+s.dur).getTime();
  try{const r=await ivApi({action:'create',pub,priv:ivPriv(),expires_at:end,sender_email:v.email.trim(),appointment_id:(s.date+'|'+DM.plan.stops.map(x=>x.id).join(',')).slice(0,60)});
@@ -2917,6 +2917,8 @@ html body .trip .rv .rvq input{background:rgba(255,255,255,.8)!important;color:#
 @keyframes rvCall{0%,100%{box-shadow:0 12px 28px -10px rgba(232,62,145,.7)}50%{box-shadow:0 0 0 6px rgba(232,62,145,.18),0 14px 34px -8px rgba(232,62,145,.85)}}
 .trip .rvsub{display:flex;gap:4px}.trip .rvsub .tself{flex:1;font-size:12.5px}
 html.dark .trip .rvstep,body.dark .trip .rvstep{background:rgba(255,255,255,.04);border-color:rgba(249,168,212,.22)}
+.trip .rvfrom{margin:0 0 6px;font-size:12.5px;color:#6b7280;line-height:1.45}.trip .rvfrom b{color:#9d174d}
+.trip .tchips button[data-v="_any"]{border-style:dashed}
 @media (prefers-reduced-motion:reduce){.trip .rvsend,.trip .rvwarn{animation:none}}
 @media (prefers-reduced-motion:reduce){.trip .rvst,.trip .rvhd .rvh{animation:none}}
 </style>

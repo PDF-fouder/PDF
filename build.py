@@ -38,6 +38,8 @@ open(R('invite.html'), 'w', encoding='utf-8').write(inv)
 trk = rd(S('track.html')).replace("'/*INVITE_API*/'", json.dumps(api))  # trang người thân xem hành trình
 open(R('track.html'), 'w', encoding='utf-8').write(trk)
 shutil.copy(S('invite-og.jpg'), R('invite-og.jpg'))
+for _p in ('moi.html', 'dong-y.html'):  # trang trung gian cho link thư mời ngắn (xem trước Messenger có tiêu đề)
+    shutil.copy(S(_p), R(_p))
 # số phiên bản đang xuất bản (CLAUDE.md mục 1c) – ghi vào trang để biết đang xem bản nào
 ver = rd(R('PHIEN-BAN')).strip() if os.path.exists(R('PHIEN-BAN')) else '1'
 out = out.replace('<head>', f'<head>\n<meta name="pdp-version" content="{ver}">', 1)
