@@ -1,6 +1,9 @@
 # Trạng thái sửa bản đồ
 
-Trạng thái: TRỐNG
+Trạng thái: ĐANG SỬA
+Người sửa: Hoàng
+Bắt đầu: 23/12/2026 15:55
+Đang sửa phần: Chơi zì – giữ điểm xuất phát khi đổi Đi với ai (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
