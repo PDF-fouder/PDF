@@ -9,6 +9,9 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2026-12-23 16:00 · Hoàng
+- [Bản nháp] Sửa lỗi Chơi zì: đã chọn điểm xuất phát (Vị trí của tôi, chọn trên bản đồ, gõ/dán link) rồi đổi "Đi với ai" (Gia đình, Bạn bè, Hẹn hò, Một mình) thì bị mất điểm đã chọn. Giờ điểm xuất phát và ghim trên bản đồ giữ nguyên; đổi các mục khác cũng không ảnh hưởng.
+
 ## 2026-12-23 15:30 · Hoàng
 - [Bản nháp] Bảng Hôm nay Chơi zì đổi thứ tự điền: 1. Đi với ai? → 2. Bạn muốn đi đâu? → 3. Điểm xuất phát → 4. Sở thích. Khi chọn Hẹn hò, ô nhà người ấy (B) và phạm vi hẹn hò nằm trong mục 3, ngay dưới điểm xuất phát (A); chọn Một mình thì phần người đi cùng hiện ngay dưới mục 1.
 
