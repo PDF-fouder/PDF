@@ -1,6 +1,9 @@
 # Trạng thái sửa bản đồ
 
-Trạng thái: TRỐNG
+Trạng thái: ĐANG SỬA
+Người sửa: Hoàng
+Bắt đầu: 23/12/2026 16:30
+Đang sửa phần: Thư mời – người nhận chọn phong cách món, Zì cũng đượt, link ngắn (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
