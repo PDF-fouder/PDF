@@ -2,8 +2,8 @@
 
 Trạng thái: ĐANG SỬA
 Người sửa: Hoàng
-Bắt đầu: 23/12/2026 15:10
-Đang sửa phần: Hẹn hò – thư mời để trống chỗ đón, giao diện người nhận, nhắc gửi thư đồng ý (bản nháp)
+Bắt đầu: 23/12/2026 15:24
+Đang sửa phần: Chơi zì – đổi thứ tự mục (Đi với ai → Đi đâu → Điểm xuất phát) (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
