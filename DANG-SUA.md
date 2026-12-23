@@ -1,9 +1,6 @@
 # Trạng thái sửa bản đồ
 
-Trạng thái: ĐANG SỬA
-Người sửa: Hoàng
-Bắt đầu: 23/12/2026 15:24
-Đang sửa phần: Chơi zì – đổi thứ tự mục (Đi với ai → Đi đâu → Điểm xuất phát) (bản nháp)
+Trạng thái: TRỐNG
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
