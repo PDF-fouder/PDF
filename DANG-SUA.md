@@ -2,8 +2,8 @@
 
 Trạng thái: ĐANG SỬA
 Người sửa: Hoàng
-Bắt đầu: 23/12/2026 15:55
-Đang sửa phần: Chơi zì – giữ điểm xuất phát khi đổi Đi với ai (bản nháp)
+Bắt đầu: 23/12/2026 16:30
+Đang sửa phần: Thư mời – người nhận chọn phong cách món, Zì cũng đượt, link ngắn (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
