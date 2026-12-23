@@ -1,11 +1,11 @@
 # Duyệt bản nháp
 
-Bản nháp: TRỐNG
-Xem bản nháp: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
+Bản nháp: CÓ THAY ĐỔI CHỜ DUYỆT
+Xem bản nháp: https://raw.githack.com/MrHoangchuyensuachua/bando-doxe-phandinhphung/ban-nhap/index.html
 
 ## Thay đổi đang chờ
 
-(chưa có)
+- 23/12 · Hoàng: thư mời Hẹn hò cho phép để trống nhà người ấy (người nhận tự chọn chỗ đón); giao diện thư mời bên người nhận làm lại theo các bước đánh số; nút lớn nhắc gửi thư đồng ý, thư kèm chỗ đón và quán.
 
 ## Duyệt
 
@@ -16,5 +16,5 @@ Xem bản nháp: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
 Quy tắc (xem CLAUDE.md mục 1b):
 - Khi nháp có thay đổi: "Bản nháp: CÓ THAY ĐỔI CHỜ DUYỆT", liệt kê thay đổi, đưa cả 2 dòng duyệt về "⏳ chưa duyệt".
 - Người dùng đồng ý: "✅ đồng ý · <giờ>"; không đồng ý: "❌ <lý do>". Chỉ Claude của chính người đó được sửa dòng của họ.
-- Cả 2 cùng ✅ → Claude của người duyệt sau cùng xuất bản, rồi đưa file này về "Bản nháp: TRỐNG".
+- Cả 2 cùng ✅ → Claude của người duyệt sau cùng xuất bản, rồi đưa file này về "Bản nháp: CÓ THAY ĐỔI CHỜ DUYỆT".
 -->

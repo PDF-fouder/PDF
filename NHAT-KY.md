@@ -9,6 +9,11 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2026-12-23 15:20 · Hoàng
+- [Bản nháp] Hẹn hò: chưa biết nhà người ấy thì cứ để trống, vẫn tạo được link jackpot; người ấy mở thư sẽ tự chọn chỗ đón (Chỗ tôi đang đứng / Chạm chọn trên bản đồ / gõ địa chỉ, dán link Google Maps / Không cần đón).
+- Thư mời bên người nhận làm lại: lời mời ngắn ở trên, bên dưới là các bước đánh số to, rõ (1. Chỗ đón → 2. Chọn món → 3. Gợi ý quán → 4. Gửi thư đồng ý); bước đang làm nổi màu hồng, bước chưa tới mờ đi, xong thì có dấu ✓.
+- Chọn xong quán: hiện "Xong rồi 💗", thông báo nhắc và nút lớn "💌 Gửi thư đồng ý cho người ấy" (nháy sáng 3 lần). Bấm là ra luôn thư viết sẵn để gửi, kèm chỗ đón (có link bản đồ) và quán đã chọn; người gửi mở thư bấm "mở bản đồ" là thấy chỗ đón.
+
 ## 2026-12-18 16:45 · Kniusocute
 - Xuất bản phiên bản 2 lên web (Hoàng và Kniusocute đã đồng ý): Hôm nay Chơi zì + Hẹn hò 2 bước và thư mời, thiệp mời online, chia sẻ hành trình cho người thân, giao diện điện thoại mới (thanh điều hướng dưới, chip giờ, nút Lớp), máy tính căn thẳng hàng nút, Được đỗ / Cấm đỗ làm nổi đoạn được chọn, Đường cấm – đường đóng, sửa Vệ tinh, giảm lag. Bản cũ (phiên bản 1) lưu trong "kỳ lân tái sinh".
 

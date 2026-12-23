@@ -157,7 +157,7 @@ function s1(){if(INV.pub.reply)return r1();const{S,R,who}=P(),rn=INV.pub.rn;H.ta
  <button class="btn pri" style="margin-top:18px" id="bOpen">Mở lời mời của ${esc(who)} ♥</button>`)}
 /* MÀN 2 – lời mời + câu hỏi */
 function s2(){if(INV.pub.reply)return r2();const{S,R,me}=P();H.target=1;
- setCard(`<p class="eyebrow">Will you go on a date with me?</p><div class="msg">${esc(INV.pub.msg)}${INV.pub.sn?`<span class="from">— ${esc(INV.pub.sn)}</span>`:''}</div>
+ setCard(`<p class="eyebrow">Will you go on a date with me?</p><div class="msg">${esc(INV.pub.msg).replace(/https:\/\/www\.google\.com\/maps\/search\/\?api=1&amp;query=[-\d.,]+/g,u=>`<a href="${u}" target="_blank" rel="noopener" style="color:var(--pink2)">mở bản đồ</a>`)}${INV.pub.sn?`<span class="from">— ${esc(INV.pub.sn)}</span>`:''}</div>
  <p class="q">${esc(cap(R))} đồng ý đi hẹn hò với ${esc(S)} nha? 🥺</p>
  <button class="btn pri" style="margin-top:14px" id="bYes">Đồng ý 💗</button><button class="btn sec" id="bThink">Để ${esc(me)} suy nghĩ thêm một chút</button>`)}
 /* THƯ TRẢ LỜI – người mời mở link thư đồng ý */
@@ -166,7 +166,7 @@ function r1(){const{S,R}=P(),rn=INV.pub.rn;H.target=.6;H.mode=0;
  <p class="lead">${esc(cap(S))} đã đọc lời mời của ${esc(R)} và có thư trả lời nè…</p>
  <button class="btn pri" style="margin-top:18px" id="bOpen">Mở thư trả lời ♥</button>`)}
 function r2(){const{S,R}=P();H.mode=2;H.target=1;burst();
- setCard(`<p class="eyebrow">Yay! It's a date!</p><div class="msg">${esc(INV.pub.msg)}${INV.pub.sn?`<span class="from">— ${esc(INV.pub.sn)}</span>`:''}</div>
+ setCard(`<p class="eyebrow">Yay! It's a date!</p><div class="msg">${esc(INV.pub.msg).replace(/https:\/\/www\.google\.com\/maps\/search\/\?api=1&amp;query=[-\d.,]+/g,u=>`<a href="${u}" target="_blank" rel="noopener" style="color:var(--pink2)">mở bản đồ</a>`)}${INV.pub.sn?`<span class="from">— ${esc(INV.pub.sn)}</span>`:''}</div>
  <p class="q">${INV.pub.sn?esc(INV.pub.sn)+' đã đồng ý đi hẹn hò 💗':esc(cap(S))+' đã đồng ý đi hẹn hò với '+esc(R)+' 💗'}</p>
  <p class="small">Đây là thư trả lời, không cần bấm gì thêm.</p>`)}
 /* MÀN 4 – chưa sẵn sàng */

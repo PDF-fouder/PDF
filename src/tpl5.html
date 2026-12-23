@@ -2441,7 +2441,7 @@ function ivHTML(){const v=RT.iv,st=RT.ivStep||'form';const[S,R]=ivPron(v);
   <div class="dm-cm" style="margin-top:6px">Xưng hô: <b>${esc(S)} – ${esc(R)}</b> · Giọng: <b>${(IV_TONE.find(t=>t[0]===v.tone)||IV_TONE[0])[2]}</b> · <button class="tlink iv-l" data-dm="ivedit">Đổi giọng, xưng hô</button></div>
   ${!ai&&(v.tone==='custom'||v.ins.trim())?`<div class="dm-note warn">Chưa bật AI nên chưa viết được theo mô tả riêng – đây là mẫu gần nhất, bạn sửa thêm cho đúng ý nhé.</div>`:''}</section>
   <section class="tsec"><h4>Người ấy sẽ thấy gì?</h4><div class="dm-cm" style="line-height:1.6">${RCV()?`1. Trái tim 3D và lời chào → 2. Thư trả lời này, báo là ${esc(S)} đã đồng ý đi hẹn với ${esc(R)}.`:`1. Trái tim 3D và lời chào → 2. Lời mời này + câu hỏi “${esc(ivCap(R))} đồng ý đi hẹn hò với ${esc(S)} nha?” → 3. Chỉ khi bấm <b>Đồng ý</b> mới thấy ngày giờ, địa điểm, đường đi và nút Google Calendar.`}</div></section>
-  </div><div class="tfoot"><button class="tspin" data-dm="ivconfirm" ${RT.ivBusy?'disabled':''}>${RT.ivBusy?'Đang tạo…':RCV()?'Gửi thư phản hồi 💗':'Xác nhận lời mời 💗'}</button></div>`}
+  </div><div class="tfoot"><button class="tspin" data-dm="ivconfirm" ${RT.ivBusy?'disabled':''}>${RT.ivBusy?'Đang tạo…':RCV()?'Gửi thư đồng ý 💗':'Xác nhận lời mời 💗'}</button></div>`}
  const sugg=v.pron==='ai'?`<div class="dm-cm">Gợi ý: <b>${ivPron(v).join(' – ')}</b> · bạn có thể chọn cách khác</div>`:'';
  return head(RCV()?'Viết thư phản hồi':'Cá nhân hoá lời mời',RCV()?'Gửi lại cho người ấy':'Personalize Your Invitation')+`<div class="tbody">
  <section class="tsec"><h4>1. Bạn là</h4>${chips('sg',IV_GEN)}</section>
@@ -2460,7 +2460,7 @@ function ivHTML(){const v=RT.iv,st=RT.ivStep||'form';const[S,R]=ivPron(v);
  ${IV_API?`<label class="iv-f">Email báo cho bạn khi người ấy trả lời<input class="dm-ip" id="ivEmail" type="email" value="${esc(v.email)}" maxlength="120" placeholder="ban@gmail.com"></label>`:''}</details></section>
  ${IV_API?'':`<div class="dm-note warn">Chưa kết nối máy chủ lời mời: sẽ tạo <b>thiệp đơn giản</b> (chỉ có lời nhắn, không có giờ & địa điểm, không theo dõi trạng thái). Xem cách bật trong tools/loi-moi.gs.</div>`}
  </div><div class="tfoot"><button class="tspin" data-dm="ivgen" ${RT.ivBusy?'disabled':''}>${RT.ivBusy?'Đang viết…':RCV()?'✨ Viết thư phản hồi':'✨ Viết lời mời'}</button></div>`}
-function openInvite(){if(!active()){PDP.toast('Thiệp mời chỉ có trong chế độ Hẹn hò');return}if(!Cv()){PDP.toast('Chọn điểm hẹn (C) trước');return}RT.iv=ivNew();RT.ivStep='form';rpShow('invite',ivHTML())}
+function openInvite(){if(!active()){PDP.toast('Thiệp mời chỉ có trong chế độ Hẹn hò');return}if(!Cv()){PDP.toast('Chọn điểm hẹn (C) trước');return}RT.iv=ivNew();if(RCV()){const T=PDP.TR,c=Cv(),g=p=>'https://www.google.com/maps/search/?api=1&query='+p[0]+','+p[1];const L=[];if(T.needB&&DM.B)L.push('Đón mình ở: '+DM.B.n+' '+g(DM.B.c));if(c)L.push('Mình chọn: '+c.n);RT.iv.note=L.join('\n');RT.ivStep='form';ivGenerate();return}RT.ivStep='form';rpShow('invite',ivHTML())}
 document.addEventListener('input',e=>{if(!RT.iv)return;const m={ivCustom:'custom',ivCS:'cS',ivCR:'cR',ivSN:'sn',ivRN:'rn',ivRel:'rel',ivIns:'ins',ivNote:'note',ivMNote:'mnote',ivEmail:'email',ivMsg:'msg'}[e.target.id];if(m)RT.iv[m]=e.target.value});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-dm]');if(!b)return;const a=b.dataset.dm,ds=b.dataset;if(!/^iv|^appinv$/.test(a))return;
  const find=()=>ivList().find(z=>z.id===ds.id)||RT.ivCur;
@@ -2652,7 +2652,7 @@ function onChoose(v,from){if(!active())return false;const T=PDP.TR;
 
 /* ---------- API cho ứng dụng gốc ---------- */
 let ADOPT_ON=false;
-window.DATING={hasDest:()=>!!(active()&&Cv()),rvItin,setB(b,bn){DM.B=b?{c:b.slice(),n:bn||'Điểm đón'}:null;DM.picked=false;RT.planKey='';save();if(entered){refresh();calcPlan();drawMap()}},hasRoute:()=>!!(entered&&Cv()&&hasB()),syncWho,clearPts(){DM.A=null;DM.B=null;DM.plan.stops=[];save();cancelPick();[DL,RL,PL,IL,VL].forEach(g=>g.clearLayers())},setAB(a,an,b,bn){DM.A={c:a.slice(),n:an};DM.B={c:b.slice(),n:bn};DM.picked=false;RT.planKey='';save();if(entered){refresh();calcPlan();drawMap(true)}},render(){if(active()&&entered){refresh();drawMap()}},/* 17/12: chọn A/B trong bảng Chơi zì (Vị trí của tôi, chọn trên bản đồ, gõ địa chỉ) → bảng Hẹn hò và ghim A/B cập nhật theo */
+window.DATING={hasDest:()=>!!(active()&&Cv()),rvItin,setB(b,bn){DM.B=b?{c:b.slice(),n:bn||'Điểm đón'}:null;DM.picked=false;RT.planKey='';save();if(entered){refresh();calcPlan();drawMap()}},hasRoute:()=>!!(entered&&Cv()&&hasB()),syncWho,clearPts(){DM.A=null;DM.B=null;DM.plan.stops=[];save();cancelPick();[DL,RL,PL,IL,VL].forEach(g=>g.clearLayers())},setAB(a,an,b,bn){DM.A={c:a.slice(),n:an};DM.B=b?{c:b.slice(),n:bn}:null;DM.picked=false;RT.planKey='';save();if(entered){refresh();calcPlan();drawMap(true)}},render(){if(active()&&entered){refresh();drawMap()}},/* 17/12: chọn A/B trong bảng Chơi zì (Vị trí của tôi, chọn trên bản đồ, gõ địa chỉ) → bảng Hẹn hò và ghim A/B cập nhật theo */
 adopt(){if(!entered||ADOPT_ON)return;const T=PDP.TR,same=(a,b)=>!!(a&&b)&&Math.abs(a[0]-b[0])<1e-6&&Math.abs(a[1]-b[1])<1e-6;let ch=false;
  if(T.pick&&!same(DM.A&&DM.A.c,T.pick)){DM.A={c:T.pick.slice(),n:T.pickN||nearRoad(T.pick)};ch=true}
  if(T.partner&&!same(DM.B&&DM.B.c,T.partner)){DM.B={c:T.partner.slice(),n:T.partnerN||'Điểm đón'};DM.picked=false;ch=true}
@@ -2888,6 +2888,36 @@ html body .trip .rv .rvq input{background:rgba(255,255,255,.8)!important;color:#
 .trip .rvst.s2{font-size:10px;margin-left:1px;vertical-align:super;animation-delay:.7s}
 @keyframes rvTw{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(20deg)}}
 .trip .rvx{margin-top:0;font-weight:500;font-size:12.5px;color:#9ca3af!important}
+/* 23/12: thư mời người nhận – các bước đánh số, ai chưa dùng web cũng làm được */
+.trip .rvguide{margin:2px 2px 8px;font-size:13px;font-weight:600;color:#9d174d}
+.trip .rvsteps{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:10px}
+.trip .rvstep{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:14px;border-radius:16px;background:#fff;border:1px solid #f3dbe6;transition:opacity .2s,border-color .2s}
+.trip .rvn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:#fdf2f7;color:#be185d;border:1.5px solid #f9a8d4}
+.trip .rvstep.rvcur{border-color:#f472b6;box-shadow:0 8px 22px -14px rgba(232,62,145,.55)}
+.trip .rvstep.rvcur .rvn{background:#e83e91;color:#fff;border-color:#e83e91}
+.trip .rvstep.rvok .rvn{background:#fff;color:#16a34a;border-color:#86efac}
+.trip .rvstep.rvwait{opacity:.55}
+.trip .rvsb h5{margin:4px 0 2px;font-size:15px;font-weight:700;color:#1f2937;letter-spacing:-.01em}
+.trip .rvsb h6{margin:10px 0 6px;font-size:13px;font-weight:600;color:#4b5563}.trip .rvsb h6 small{font-weight:400;color:#9ca3af}
+.trip .rvhint{margin:0;font-size:13px;color:#6b7280;line-height:1.5}
+.trip .rvval{margin:2px 0 6px;font-size:14px;font-weight:600;color:#9d174d}
+.trip .rvbig{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.trip .rvbig button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:72px;padding:10px 6px;border-radius:14px;border:1.5px solid #f9a8d4;background:#fff7fb;color:#831843;font:600 13.5px/1.3 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+.trip .rvbig button i{font-style:normal;font-size:22px}
+.trip .rvbig button:hover{border-color:#e83e91;background:#fff}.trip .rvbig button:active{transform:scale(.97)}
+.trip .rvstep .rvq input{font-size:14px!important;padding:11px 12px!important}
+.trip .rvlnk{margin-top:8px;border:0;background:none;padding:4px 0;color:#9ca3af;font-size:12.5px;text-decoration:underline;cursor:pointer}
+.trip .rvwarn{animation:rvShake .45s ease 1}
+@keyframes rvShake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.trip .rvdone{display:grid;gap:2px;margin:0 0 12px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#fdf2f8,#fce7f3);border:1px solid #f9a8d4;font-size:13.5px;color:#831843}
+.trip .rvdone b{font-size:15px}
+.trip .tspin.rvoff{filter:saturate(.35);opacity:.8}
+.trip .rvsend{display:block;width:100%;min-height:56px;border:0;border-radius:16px;cursor:pointer;color:#fff;font:700 16.5px/1.2 'Be Vietnam Pro',system-ui,sans-serif;background:linear-gradient(135deg,#ff7ab8,#e83e91 55%,#be185d);box-shadow:0 12px 28px -10px rgba(232,62,145,.7);animation:rvCall 1.6s ease-in-out 3}
+.trip .rvsend:active{transform:scale(.98)}
+@keyframes rvCall{0%,100%{box-shadow:0 12px 28px -10px rgba(232,62,145,.7)}50%{box-shadow:0 0 0 6px rgba(232,62,145,.18),0 14px 34px -8px rgba(232,62,145,.85)}}
+.trip .rvsub{display:flex;gap:4px}.trip .rvsub .tself{flex:1;font-size:12.5px}
+html.dark .trip .rvstep,body.dark .trip .rvstep{background:rgba(255,255,255,.04);border-color:rgba(249,168,212,.22)}
+@media (prefers-reduced-motion:reduce){.trip .rvsend,.trip .rvwarn{animation:none}}
 @media (prefers-reduced-motion:reduce){.trip .rvst,.trip .rvhd .rvh{animation:none}}
 </style>
 <script>
