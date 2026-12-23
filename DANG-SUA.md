@@ -1,14 +1,14 @@
 # Trạng thái sửa bản đồ
 
-Trạng thái: TRỐNG
+Trạng thái: ĐANG SỬA
+Người sửa: Hoàng
+Bắt đầu: 23/12/2026 15:10
+Đang sửa phần: Hẹn hò – thư mời để trống chỗ đón, giao diện người nhận, nhắc gửi thư đồng ý (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
 
-Trạng thái: ĐANG SỬA
-Người sửa: <tên người dùng>
-Bắt đầu: <ngày giờ, giờ Việt Nam>
-Đang sửa phần: <mô tả ngắn, VD: vòng quay chọn quán / dữ liệu cây xăng / giao diện điện thoại>
+Trạng thái: TRỐNG
 
 Nếu người kia muốn sửa trong lúc này, Claude của họ thêm dòng:
 Người chờ: <tên> · từ <giờ> · muốn sửa: <mô tả ngắn>

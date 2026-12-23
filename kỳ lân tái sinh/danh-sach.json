@@ -1,0 +1,14 @@
+[
+ {
+  "phien_ban": 1,
+  "luu_luc": "2026-12-18 16:41",
+  "commit": "1ae02ad",
+  "ngay_commit": "2026-12-18 16:41",
+  "file": [
+   "index.html",
+   "venues.json",
+   "survey.json"
+  ],
+  "bi_thay_boi": "v2: Hôm nay Chơi zì + Hẹn hò 2 bước, thiệp mời, chia sẻ hành trình, giao diện điện thoại mới, Được đỗ / Cấm đỗ làm nổi đoạn chọn, Đường cấm, sửa Vệ tinh, giảm lag"
+ }
+]
