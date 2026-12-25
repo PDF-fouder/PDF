@@ -2,8 +2,8 @@
 
 Trạng thái: ĐANG SỬA
 Người sửa: Hoàng
-Bắt đầu: 23/12/2026 16:30
-Đang sửa phần: Thư mời – người nhận chọn phong cách món, Zì cũng đượt, link ngắn (bản nháp)
+Bắt đầu: 25/12/2026 16:45
+Đang sửa phần: Hẹn hò – bỏ nút Tạo lịch hẹn, người ấy đồng ý thì tự báo + lên lịch (iPhone/Gmail) (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
