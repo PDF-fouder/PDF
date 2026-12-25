@@ -220,7 +220,17 @@ function r1(){const{S,R}=P(),rn=INV.pub.rn;H.target=.6;H.mode=0;
 function r2(){const{S,R}=P();H.mode=2;H.target=1;burst();
  setCard(`<p class="eyebrow">Yay! It's a date!</p><div class="msg">${esc(INV.pub.msg).replace(/https:\/\/www\.google\.com\/maps\/search\/\?api=1&amp;query=[-\d.,]+/g,u=>`<a href="${u}" target="_blank" rel="noopener" style="color:var(--pink2)">mở bản đồ</a>`)}${INV.pub.sn?`<span class="from">— ${esc(INV.pub.sn)}</span>`:''}</div>
  <p class="q">${INV.pub.sn?esc(INV.pub.sn)+' đã đồng ý đi hẹn hò 💗':esc(cap(S))+' đã đồng ý đi hẹn hò với '+esc(R)+' 💗'}</p>
- <p class="small">Đây là thư trả lời, không cần bấm gì thêm.</p>`)}
+ ${KK?`<button class="btn pri" style="margin-top:14px" id="bCal">📅 Thêm buổi hẹn vào Lịch</button><p class="small">${esc(KK.p||'')}${KK.p?', ':''}${esc(KK.t.slice(11,16))} ngày ${esc(KK.t.slice(8,10)+'/'+KK.t.slice(5,7))}. Lịch nhắc trước 12 tiếng và 1 tiếng.</p>`:'<p class="small">Đây là thư trả lời, không cần bấm gì thêm.</p>'}`);setTimeout(()=>{const b=$('bCal');if(b)b.onclick=()=>calAdd(KK)},400)}
+/* 25/12: thư đồng ý mang theo giờ + nơi hẹn (k=) → người gửi thêm vào Lịch iPhone (.ics) hoặc Google Lịch */
+const KK=(()=>{try{const s=hp.get('k');if(!s)return null;const o=JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));return o&&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(o.t)?o:null}catch(_){return null}})();
+function calAdd(K){const p=n=>String(n).padStart(2,'0'),at=a=>{const[y,m,d]=K.t.slice(0,10).split('-').map(Number);return new Date(y,m-1,d,+K.t.slice(11,13),+K.t.slice(14,16)+(a||0))},f=x=>`${x.getFullYear()}${p(x.getMonth()+1)}${p(x.getDate())}T${p(x.getHours())}${p(x.getMinutes())}00`;
+ const q=s=>String(s||'').replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');const ds=[K.b?'🚗 Đón người ấy ở: '+K.b+(K.bc?' https://www.google.com/maps/search/?api=1&query='+K.bc[0]+','+K.bc[1]:''):'Gặp nhau ở quán',K.p?'📍 '+K.p+(K.c?' https://www.google.com/maps/search/?api=1&query='+K.c[0]+','+K.c[1]:''):''].filter(Boolean).join('\n');
+ const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(!ios&&!/Android/i.test(navigator.userAgent)){window.open('https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:K.n||'Hẹn hò 💗',dates:f(at())+'/'+f(at(K.d||120)),ctz:'Asia/Ho_Chi_Minh',details:ds,location:K.p?K.p+', Thái Nguyên':''}),'_blank','noopener');return}
+ const al=(m,t)=>['BEGIN:VALARM','TRIGGER:-PT'+m+'M','ACTION:DISPLAY','DESCRIPTION:'+q(t),'END:VALARM'];
+ const s=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PDP//Hen ho//VI','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+Date.now()+'@pdp','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+f(at()),'DTEND:'+f(at(K.d||120)),'SUMMARY:'+q(K.n||'Hẹn hò 💗'),'LOCATION:'+q(K.p?K.p+', Thái Nguyên':''),'DESCRIPTION:'+q(ds),...al(720,'Còn 12 tiếng nữa là tới buổi hẹn 💗'),...al(60,'Còn 1 tiếng nữa là tới buổi hẹn 💗'),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+ if(ios){location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(s);return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/calendar'}));a.download='lich-hen.ics';document.body.appendChild(a);a.click();a.remove()}
 /* MÀN 4 – chưa sẵn sàng */
 function sThink(){const{S,R,me}=P();H.target=.4;
  setCard(`<h2>Không sao đâu 🌷</h2><p class="lead">${esc(cap(R))} cứ từ từ suy nghĩ nhé. ${esc(cap(S))} vẫn ở đây.</p>

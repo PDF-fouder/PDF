@@ -2300,7 +2300,7 @@ function apptUpdate(){const s=apptState();const g=$('apGcal');if(g)g.href=gcalUR
    Máy chủ: tools/loi-moi.gs (Google Apps Script). Địa chỉ điền ở src/loi-moi-api.txt, build.py chèn vào đây.
    Chưa có máy chủ → "thiệp đơn giản": link chỉ chứa lời nhắn, KHÔNG chứa ngày giờ/địa điểm, không theo dõi được trạng thái.
    ===================================================================== */
-const IV_API='/*INVITE_API*/';
+const IV_API='/*INVITE_API*/';window.PDP_API=IV_API;
 const IVK='pdp_invites';
 const ivList=()=>{try{return JSON.parse(localStorage.getItem(IVK)||'[]')}catch(_){return[]}};
 const ivSave=L=>{try{localStorage.setItem(IVK,JSON.stringify(L.slice(0,20)))}catch(_){}};
@@ -2396,7 +2396,7 @@ async function ivConfirm(){const v=RT.iv;const ta=$('ivMsg');if(ta)v.msg=ta.valu
   if(c&&c.S===S&&c.R===R&&c.rn===pub.rn&&!!c.reply===pub.reply&&ivFill(c.tone,c.i,S,R,c.rn,c.w,c.a,c.note,c.reply)===v.msg)frag='x='+ivXenc({...c,sn:pub.sn});
   else{try{if(window.CompressionStream)frag='z='+await ivZenc(pub)}catch(_){}}
   if(!frag)frag='m='+b64e(pub);
-  const url=await(window.PDP_shortLink||(x=>Promise.resolve(x)))(base.replace(/invite\.html$/,pub.reply?'dong-y.html':'moi.html')+'?'+frag);const L=ivList();L.unshift({id:'s'+Date.now(),url,rn:pub.rn,S,R,created:Date.now(),status:'SIMPLE',simple:1,reply:pub.reply});ivSave(L);RT.ivCur=L[0];RT.ivStep='share';rpShow('invite',ivHTML());return}
+  const url=await(window.PDP_shortLink||(x=>Promise.resolve(x)))(base.replace(/invite\.html$/,pub.reply?'dong-y.html':'moi.html')+'?'+frag+(pub.reply&&PDP.TR&&PDP.TR.rvK?'&k='+b64e(PDP.TR.rvK):''));const L=ivList();L.unshift({id:'s'+Date.now(),url,rn:pub.rn,S,R,created:Date.now(),status:'SIMPLE',simple:1,reply:pub.reply});ivSave(L);RT.ivCur=L[0];RT.ivStep='share';rpShow('invite',ivHTML());return}
  RT.ivBusy=true;rpShow('invite',ivHTML());
  const s=apptState();const end=dtAt(s.date,s.start+s.dur).getTime();
  try{const r=await ivApi({action:'create',pub,priv:ivPriv(),expires_at:end,sender_email:v.email.trim(),appointment_id:(s.date+'|'+DM.plan.stops.map(x=>x.id).join(',')).slice(0,60)});
@@ -2652,7 +2652,7 @@ function onChoose(v,from){if(!active())return false;const T=PDP.TR;
 
 /* ---------- API cho ứng dụng gốc ---------- */
 let ADOPT_ON=false;
-window.DATING={hasDest:()=>!!(active()&&Cv()),rvItin,setB(b,bn){DM.B=b?{c:b.slice(),n:bn||'Điểm đón'}:null;DM.picked=false;RT.planKey='';save();if(entered){refresh();calcPlan();drawMap()}},hasRoute:()=>!!(entered&&Cv()&&hasB()),syncWho,clearPts(){DM.A=null;DM.B=null;DM.plan.stops=[];save();cancelPick();[DL,RL,PL,IL,VL].forEach(g=>g.clearLayers())},setAB(a,an,b,bn){DM.A={c:a.slice(),n:an};DM.B=b?{c:b.slice(),n:bn}:null;DM.picked=false;RT.planKey='';save();if(entered){refresh();calcPlan();drawMap(true)}},render(){if(active()&&entered){refresh();drawMap()}},/* 17/12: chọn A/B trong bảng Chơi zì (Vị trí của tôi, chọn trên bản đồ, gõ địa chỉ) → bảng Hẹn hò và ghim A/B cập nhật theo */
+window.DATING={apptK(){const s=apptState();return{date:s.date,start:s.start,dur:s.dur,C:s.C?{n:s.C.n,c:s.C.c}:null}},hasDest:()=>!!(active()&&Cv()),rvItin,setB(b,bn){DM.B=b?{c:b.slice(),n:bn||'Điểm đón'}:null;DM.picked=false;RT.planKey='';save();if(entered){refresh();calcPlan();drawMap()}},hasRoute:()=>!!(entered&&Cv()&&hasB()),syncWho,clearPts(){DM.A=null;DM.B=null;DM.plan.stops=[];save();cancelPick();[DL,RL,PL,IL,VL].forEach(g=>g.clearLayers())},setAB(a,an,b,bn){DM.A={c:a.slice(),n:an};DM.B=b?{c:b.slice(),n:bn}:null;DM.picked=false;RT.planKey='';save();if(entered){refresh();calcPlan();drawMap(true)}},render(){if(active()&&entered){refresh();drawMap()}},/* 17/12: chọn A/B trong bảng Chơi zì (Vị trí của tôi, chọn trên bản đồ, gõ địa chỉ) → bảng Hẹn hò và ghim A/B cập nhật theo */
 adopt(){if(!entered||ADOPT_ON)return;const T=PDP.TR,same=(a,b)=>!!(a&&b)&&Math.abs(a[0]-b[0])<1e-6&&Math.abs(a[1]-b[1])<1e-6;let ch=false;
  if(T.pick&&!same(DM.A&&DM.A.c,T.pick)){DM.A={c:T.pick.slice(),n:T.pickN||nearRoad(T.pick)};ch=true}
  if(T.partner&&!same(DM.B&&DM.B.c,T.partner)){DM.B={c:T.partner.slice(),n:T.partnerN||'Điểm đón'};DM.picked=false;ch=true}
@@ -2919,6 +2919,12 @@ html body .trip .rv .rvq input{background:rgba(255,255,255,.8)!important;color:#
 html.dark .trip .rvstep,body.dark .trip .rvstep{background:rgba(255,255,255,.04);border-color:rgba(249,168,212,.22)}
 .trip .rvfrom{margin:0 0 6px;font-size:12.5px;color:#6b7280;line-height:1.45}.trip .rvfrom b{color:#9d174d}
 .trip .tchips button[data-v="_any"]{border-style:dashed}
+.trip .tsmail{padding:10px 12px!important;width:100%;box-sizing:border-box}
+.trip .rvmail{display:flex;gap:6px;margin:10px 0 6px}.trip .rvmail input{flex:1;min-width:0;padding:11px 12px;border-radius:12px;border:1.5px solid #f9a8d4;font:inherit;font-size:14px;background:#fff;color:#111}
+.trip .rvmail button,.trip .rvcal{border:0;border-radius:12px;padding:0 14px;min-height:44px;background:#e83e91;color:#fff;font:600 14px/1.2 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.trip .rvcal{width:100%;min-height:52px;margin:8px 0 6px;font-size:15.5px}
+.trip .rvsend.rvsm{min-height:48px;font-size:15px;margin-top:10px;animation:none}
+.trip .rvacc .rvsteps{margin-top:4px}.trip .rvmore summary{cursor:pointer;font-size:13px;color:#9d174d;margin-top:6px}
 @media (prefers-reduced-motion:reduce){.trip .rvsend,.trip .rvwarn{animation:none}}
 @media (prefers-reduced-motion:reduce){.trip .rvst,.trip .rvhd .rvh{animation:none}}
 </style>

@@ -9,6 +9,8 @@
      • chặn bấm trùng (LockService), hết hạn, huỷ,
      • báo email cho người gửi khi người ấy trả lời (nếu người gửi điền email),
      • gọi AI viết lời mời – khoá AI cất ở Script Properties, KHÔNG nằm trong trang web,
+     • (25/12) thư mời jackpot: người ấy bấm "Đồng ý" → tự gửi Gmail báo cho người gửi kèm file lịch (.ics),
+       người ấy điền Gmail → gửi lịch + mail nhắc trước giờ hẹn 12 tiếng (sheet "NhacLich", tự chạy 10 phút/lần),
      • chia sẻ hành trình cho người thân (sheet "HanhTrinh"): lưu vị trí MỚI NHẤT + 40 điểm gần nhất,
        chỉ ai có link mới xem được, tự hết hạn sau tối đa 24 giờ.
 
@@ -42,6 +44,7 @@ function handle_(req, store, tstore) {
   if (a === 'respond') return respond_(req, store);
   if (a === 'status') return ownerOp_(req, store, false);
   if (a === 'cancel') return ownerOp_(req, store, true);
+  if (a === 'hen_ok') return henOk_(req);
   if (a === 'trk_create') return trkCreate_(req, tstore);
   if (a === 'trk_view') return trkView_(req, tstore);
   if (a === 'trk_push') return trkPush_(req, tstore);
@@ -191,12 +194,84 @@ function notify_(r) {
   } catch (e) { }
 }
 
+/* ---------------- 25/12: đồng ý thư mời jackpot → báo Gmail + lịch + nhắc trước 12 tiếng ---------------- */
+var NHAC_SHEET = 'NhacLich';
+var NCOLS = ['id', 'email', 'title', 'start', 'due', 'place', 'detail', 'sent'];
+var MAIL_DAY_MAX = 80, MAIL_ADDR_DAY_MAX = 6;
+function okMail_(s) { return /^[^\s@<>,;]+@[^\s@<>,;]+\.[a-z]{2,}$/i.test(String(s || '').trim()); }
+function mailQuota_(to) { // chặn bị lợi dụng gửi thư rác: tối đa 80 thư/ngày, 6 thư/ngày cho mỗi địa chỉ
+  var pr = PropertiesService.getScriptProperties(), day = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyyMMdd');
+  var all = +(pr.getProperty('m_' + day) || 0), one = +(pr.getProperty('m_' + day + '_' + sha_(to).slice(0, 12)) || 0);
+  if (all >= MAIL_DAY_MAX || one >= MAIL_ADDR_DAY_MAX) return false;
+  pr.setProperty('m_' + day, String(all + 1)); pr.setProperty('m_' + day + '_' + sha_(to).slice(0, 12), String(one + 1));
+  return true;
+}
+function henK_(k) {
+  k = k || {};
+  if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(String(k.t || ''))) return null;
+  var start = new Date(k.t + ':00+07:00').getTime(), dur = Math.max(30, Math.min(600, +k.d || 120));
+  if (!(start > now_() - 3600e3 && start < now_() + 60 * 864e5)) return null;
+  var ll = function (c) { return c && c.length === 2 && isFinite(c[0]) && isFinite(c[1]) ? [+c[0], +c[1]] : null; };
+  return { start: start, dur: dur, title: clean_(k.n, 80) || 'Hẹn hò 💗', place: clean_(k.p, 80), c: ll(k.c), pick: clean_(k.b, 80), bc: ll(k.bc) };
+}
+function henDetail_(K, forSender) {
+  var g = function (c) { return 'https://www.google.com/maps/search/?api=1&query=' + c[0] + ',' + c[1]; };
+  return [K.pick ? (forSender ? '🚗 Đón người ấy ở: ' : '🚗 Người ấy đón bạn ở: ') + K.pick + (K.bc ? ' ' + g(K.bc) : '') : 'Hai bạn gặp nhau ở quán',
+    K.place ? '📍 Nơi hẹn: ' + K.place + (K.c ? ' ' + g(K.c) : '') : ''].filter(String).join('\n');
+}
+function henWhen_(ms) { return Utilities.formatDate(new Date(ms), 'Asia/Ho_Chi_Minh', "HH:mm 'ngày' dd/MM/yyyy"); }
+function henIcs_(K, detail) {
+  var f = function (ms) { return Utilities.formatDate(new Date(ms), 'UTC', "yyyyMMdd'T'HHmmss'Z'"); };
+  var q = function (s) { return String(s || '').replace(/\\/g, '\\\\').replace(/[,;]/g, function (m) { return '\\' + m; }).replace(/\n/g, '\\n'); };
+  var al = function (m, t) { return ['BEGIN:VALARM', 'TRIGGER:-PT' + m + 'M', 'ACTION:DISPLAY', 'DESCRIPTION:' + q(t), 'END:VALARM']; };
+  var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PDP//Hen ho//VI', 'METHOD:PUBLISH', 'BEGIN:VEVENT', 'UID:' + rand_(16) + '@pdp', 'DTSTAMP:' + f(now_()),
+    'DTSTART:' + f(K.start), 'DTEND:' + f(K.start + K.dur * 60e3), 'SUMMARY:' + q(K.title), 'LOCATION:' + q(K.place ? K.place + ', Thái Nguyên' : 'Thái Nguyên'), 'DESCRIPTION:' + q(detail)]
+    .concat(al(720, 'Còn 12 tiếng nữa là tới buổi hẹn 💗'), al(60, 'Còn 1 tiếng nữa là tới buổi hẹn 💗'), ['END:VEVENT', 'END:VCALENDAR']);
+  return Utilities.newBlob(L.join('\r\n'), 'text/calendar', 'lich-hen.ics');
+}
+function henMail_(to, subject, body, K, detail) {
+  if (!okMail_(to) || !mailQuota_(to)) return false;
+  try { MailApp.sendEmail({ to: to, subject: subject, body: body, attachments: [henIcs_(K, detail)], name: 'Bản đồ Phan Đình Phùng' }); return true; } catch (e) { return false; }
+}
+function henOk_(req) {
+  var K = henK_(req.k);
+  if (!K) return { err: 'bad time' };
+  var s = String(req.s_email || '').trim(), r = String(req.r_email || '').trim(), sent = {}, st = sheetStore_(NHAC_SHEET, NCOLS);
+  if (s && okMail_(s)) {
+    var dS = henDetail_(K, true);
+    sent.sender = henMail_(s, '💗 Người ấy đã đồng ý đi hẹn hò!', 'Người ấy vừa đồng ý lời mời của bạn.\n\n🕒 ' + henWhen_(K.start) + '\n' + dS + '\n\nMở file lich-hen.ics đính kèm để thêm vào Lịch. Mình cũng sẽ gửi mail nhắc trước giờ hẹn 12 tiếng.', K, dS);
+    if (sent.sender) st.put({ id: rand_(12), email: s, title: K.title, start: K.start, due: K.start - 12 * 3600e3, place: K.place, detail: dS, sent: '' });
+  }
+  if (r && okMail_(r)) {
+    var dR = henDetail_(K, false);
+    sent.recv = henMail_(r, '📅 Lịch hẹn của bạn: ' + K.title, 'Bạn đã đồng ý buổi hẹn 💗\n\n🕒 ' + henWhen_(K.start) + '\n' + dR + '\n\nMở file lich-hen.ics đính kèm để thêm vào Lịch. Trước giờ hẹn 12 tiếng mình sẽ gửi mail nhắc bạn.', K, dR);
+    if (sent.recv) st.put({ id: rand_(12), email: r, title: K.title, start: K.start, due: K.start - 12 * 3600e3, place: K.place, detail: dR, sent: '' });
+  }
+  ensureNhac_();
+  return { ok: !!(sent.sender || sent.recv), sent: sent };
+}
+function ensureNhac_() {
+  try { if (!ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'nhacLich'; })) ScriptApp.newTrigger('nhacLich').timeBased().everyMinutes(10).create(); } catch (e) { }
+}
+/* chạy tự động 10 phút/lần: tới giờ (trước giờ hẹn 12 tiếng) thì gửi mail nhắc */
+function nhacLich() {
+  var sh = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET_ID')).getSheetByName(NHAC_SHEET);
+  if (!sh || sh.getLastRow() < 2) return;
+  var V = sh.getRange(2, 1, sh.getLastRow() - 1, NCOLS.length).getValues(), t = now_();
+  V.forEach(function (v, i) {
+    var o = {}; NCOLS.forEach(function (c, j) { o[c] = v[j]; });
+    if (o.sent || !(+o.due <= t) || !(+o.start > t)) return;
+    try { MailApp.sendEmail({ to: o.email, subject: '⏰ Nhắc lịch: ' + o.title + ' lúc ' + henWhen_(+o.start), body: 'Còn khoảng ' + Math.max(1, Math.round((+o.start - t) / 3600e3)) + ' tiếng nữa là tới buổi hẹn 💗\n\n🕒 ' + henWhen_(+o.start) + '\n' + o.detail, name: 'Bản đồ Phan Đình Phùng' }); } catch (e) { return; }
+    sh.getRange(i + 2, NCOLS.indexOf('sent') + 1).setValue(new Date());
+  });
+}
+
 /* ---------------- phần riêng của Apps Script ---------------- */
 function doGet() { return out_({ ok: true, ai: aiReady_() }); }
 function doPost(e) {
   var req = {};
   try { req = JSON.parse(e.postData.contents); } catch (err) { return out_({ err: 'bad json' }); }
-  var mutating = /^(create|respond|cancel|trk_create|trk_push)$/.test(String(req.action));
+  var mutating = /^(create|respond|cancel|trk_create|trk_push|hen_ok)$/.test(String(req.action));
   var trk = /^trk_/.test(String(req.action));
   var lock = mutating ? LockService.getScriptLock() : null;
   try {

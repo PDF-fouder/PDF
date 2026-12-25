@@ -9,6 +9,7 @@ Xem bản nháp: https://raw.githack.com/MrHoangchuyensuachua/bando-doxe-phandin
 - 23/12 · Hoàng: bảng Chơi zì đổi thứ tự mục: 1. Đi với ai → 2. Đi đâu → 3. Điểm xuất phát (kèm nhà người ấy khi hẹn hò) → 4. Sở thích.
 - 23/12 · Hoàng: sửa lỗi đổi "Đi với ai" làm mất điểm xuất phát đã chọn.
 - 23/12 · Hoàng: thư mời – người nhận chọn phong cách món (ưu tiên hơn người gửi), thêm "Zì cũng đượt"; link thư mời rút gọn is.gd, xem trước Messenger có tiêu đề "Thư mời người ấy đi hẹn hò".
+- 25/12 · Hoàng: bỏ nút Tạo lịch hẹn; người ấy bấm "Đồng ý & gửi lại" → lên lịch iPhone (nhắc trước 12 tiếng) hoặc Google Lịch (mời luôn người gửi); thư đồng ý có nút thêm vào Lịch cho người gửi; máy chủ Apps Script thêm báo Gmail + mail nhắc 12 tiếng (chưa triển khai).
 
 ## Duyệt
 

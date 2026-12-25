@@ -9,6 +9,11 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2026-12-25 17:10 · Hoàng
+- [Bản nháp] Hẹn hò: bỏ nút "Tạo lịch hẹn cho bạn và người ấy". Người gửi có thêm ô "Gmail của bạn" (không bắt buộc, máy tự nhớ), đi kèm trong link thư mời.
+- Người nhận chọn xong bấm "💗 Đồng ý & gửi lại cho người ấy": trên iPhone tự mở Lịch để thêm buổi hẹn (nhắc trước 12 tiếng và 1 tiếng); trên máy tính có ô Gmail + nút "Lên lịch qua Gmail" (mở Google Lịch, tự mời luôn Gmail người gửi). Thư đồng ý gửi lại mang theo giờ + nơi hẹn, người gửi mở thư có nút "📅 Thêm buổi hẹn vào Lịch".
+- Máy chủ thư mời (tools/loi-moi.gs) thêm phần: người ấy đồng ý → tự gửi Gmail báo người gửi kèm file lịch; Gmail người ấy điền → gửi lịch + mail nhắc trước giờ hẹn 12 tiếng (tự chạy 10 phút/lần, giới hạn chống thư rác). Phần này chỉ chạy sau khi triển khai Apps Script và dán link vào src/loi-moi-api.txt (hiện chưa triển khai).
+
 ## 2026-12-23 16:40 · Hoàng
 - [Bản nháp] Thư mời Hẹn hò, bước 2 bên người nhận: thêm "Phong cách món bạn thích" (ghi rõ người gửi đã chọn gì). Người nhận chọn phong cách/món thì máy ưu tiên lựa chọn của người nhận trước, rồi mới tới của người gửi; không chọn hoặc chọn "Zì cũng đượt" thì theo lựa chọn của người gửi. "Zì cũng đượt" có ở cả phong cách món và món ăn.
 - Link thư mời ngắn lại: tự rút gọn thành dạng is.gd/xxxxx (lỗi thì dùng link dài). Tin nhắn gửi đi ghi "Thư mời người ấy đi hẹn hò 💌 Bấm vào để chấp nhận lời mời"; khung xem trước trên Messenger/Zalo cũng hiện đúng tiêu đề đó (trang mới moi.html). Thư đồng ý gửi lại cũng rút gọn, xem trước ghi "Người ấy đã đồng ý lời mời của bạn 💗" (trang mới dong-y.html). Link cũ vẫn mở được.
