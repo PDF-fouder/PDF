@@ -9,6 +9,14 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2026-12-26 11:50 · Hoàng
+- [Bản nháp] Chơi zì: nhà người ấy thành mục riêng "4. Nhà người ấy (B)" có nhãn "Không bắt buộc" và lời giải thích; Gmail người gửi chuyển xuống cuối mục Sở thích.
+- Thêm mục "Đi bằng gì?" (Ô tô, Xe máy, Xe đạp, Đi bộ), máy nhớ cho lần sau và gửi kèm thư mời. Khi quay, quán hợp phương tiện được ưu tiên (ô tô: có chỗ đỗ trong 200 m hoặc bãi xe gần; xe đạp ≤ 4 km; đi bộ ≤ 1,5 km). Thẻ quán ghi "Đặc điểm:" trước các nhãn (Vui nhộn…) và thêm dòng phương tiện (VD "🚗 Đỗ ô tô: nhiều chỗ trong 200 m").
+- Font cả web, thư mời, trang theo dõi đổi sang Times New Roman (máy không có thì Tinos, đủ dấu tiếng Việt); câu mời sến dùng Dancing Script; sửa dấu bị rời trong thư (sá´p → sắp).
+- Sửa khựng ~2 giây sau khi chọn vị trí: tìm đường đi chạy nền, bảng hiện lại ngay.
+- Thư mời người nhận: bước 3 có luôn nút "✨ Gợi ý quán cho hai đứa" lấp lánh; bước 4 "Đồng ý và gửi lại" chỉ hiện sau khi chọn quán.
+- Thanh cuộn mảnh, nền trong suốt nên các bảng, hộp quay không còn bị vuông một bên góc.
+
 ## 2026-12-25 17:10 · Hoàng
 - [Bản nháp] Hẹn hò: bỏ nút "Tạo lịch hẹn cho bạn và người ấy". Người gửi có thêm ô "Gmail của bạn" (không bắt buộc, máy tự nhớ), đi kèm trong link thư mời.
 - Người nhận chọn xong bấm "💗 Đồng ý & gửi lại cho người ấy": trên iPhone tự mở Lịch để thêm buổi hẹn (nhắc trước 12 tiếng và 1 tiếng); trên máy tính có ô Gmail + nút "Lên lịch qua Gmail" (mở Google Lịch, tự mời luôn Gmail người gửi). Thư đồng ý gửi lại mang theo giờ + nơi hẹn, người gửi mở thư có nút "📅 Thêm buổi hẹn vào Lịch".

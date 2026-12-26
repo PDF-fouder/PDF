@@ -10,6 +10,7 @@ Xem bản nháp: https://raw.githack.com/MrHoangchuyensuachua/bando-doxe-phandin
 - 23/12 · Hoàng: sửa lỗi đổi "Đi với ai" làm mất điểm xuất phát đã chọn.
 - 23/12 · Hoàng: thư mời – người nhận chọn phong cách món (ưu tiên hơn người gửi), thêm "Zì cũng đượt"; link thư mời rút gọn is.gd, xem trước Messenger có tiêu đề "Thư mời người ấy đi hẹn hò".
 - 25/12 · Hoàng: bỏ nút Tạo lịch hẹn; người ấy bấm "Đồng ý & gửi lại" → lên lịch iPhone (nhắc trước 12 tiếng) hoặc Google Lịch (mời luôn người gửi); thư đồng ý có nút thêm vào Lịch cho người gửi; máy chủ Apps Script thêm báo Gmail + mail nhắc 12 tiếng (chưa triển khai).
+- 26/12 · Hoàng: mục Nhà người ấy riêng (không bắt buộc); mục Đi bằng gì? (ưu tiên quán hợp phương tiện, thẻ quán ghi Đặc điểm + phương tiện); font Times New Roman cả web, câu mời Dancing Script; hết khựng sau chọn vị trí; nút gợi ý quán lấp lánh trong bước 3; sửa góc vuông do thanh cuộn.
 
 ## Duyệt
 
