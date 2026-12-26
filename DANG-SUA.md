@@ -2,8 +2,8 @@
 
 Trạng thái: ĐANG SỬA
 Người sửa: Hoàng
-Bắt đầu: 25/12/2026 16:45
-Đang sửa phần: Hẹn hò – bỏ nút Tạo lịch hẹn, người ấy đồng ý thì tự báo + lên lịch (iPhone/Gmail) (bản nháp)
+Bắt đầu: 26/12/2026 11:15
+Đang sửa phần: Chơi zì/Hẹn hò – mục nhà người ấy, font Times New Roman, giật lag, nút gợi ý quán, phương tiện, bo góc UI (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
