@@ -1,6 +1,9 @@
 # Trạng thái sửa bản đồ
 
-Trạng thái: TRỐNG
+Trạng thái: ĐANG SỬA
+Người sửa: Hoàng
+Bắt đầu: 29/12/2026 10:45
+Đang sửa phần: Xăng & sạc – thêm bảng giá vàng 9999 (BTMC, PNJ, Kim Tín) tự cập nhật (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
