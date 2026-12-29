@@ -2,8 +2,8 @@
 
 Trạng thái: ĐANG SỬA
 Người sửa: Kniusocute
-Bắt đầu: 2026-12-29 11:18
-Đang sửa phần: bảng Chơi zì / thư mời – cỡ nút và chữ thống nhất, gọn hơn
+Bắt đầu: 2026-12-29 13:23
+Đang sửa phần: Hẹn hò – giao diện thư mời bên người nhận (thiệp mời + màn chọn quán khác)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
