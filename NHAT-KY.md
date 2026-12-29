@@ -9,6 +9,11 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2026-12-29 14:40 · Kniusocute
+- [Bản nháp] Người nhận thư mời: quay jackpot ở màn "Bạn muốn đi đâu nhỉ?" mà chọn được quán (hoặc bấm "Chọn giúp tôi 1 nơi" rồi đóng vòng quay) thì quán đó được tự tick sẵn trong danh sách, chỉ cần bấm "Xác nhận địa điểm này".
+- Nút "Để mình suy nghĩ thêm" thành trò vui: mỗi lần bấm đổi sang một câu dí dỏm (10 câu), câu cuối "Thôi, mình chờ câu trả lời của cậu ♡" giữ nguyên; bấm thêm lần nữa thì mới đóng thư như cũ. Không tự đồng ý hay từ chối hộ ai.
+- Chữ trong popup Hẹn hò đổi sang Nunito (chữ tròn, dễ thương, đủ dấu tiếng Việt): tiêu đề và nút đậm hơn, không còn chữ nghiêng hay chữ viết tay trong popup. Phần còn lại của web vẫn giữ font cũ.
+
 ## 2026-12-29 14:50 · Hoàng
 - [Bản nháp] Sửa lỗi theo báo cáo kiểm thử 28/12: ở Tổng quan, bấm vào một tuyến đường (hoặc chọn tên đường trong ô tìm kiếm) giờ mở bảng thông tin tuyến đó và tô sáng tuyến trên bản đồ (số ô theo trạng thái, quy định áp dụng, nút "Bỏ chọn tuyến").
 - Giá xăng cập nhật kỳ 15h00 24/12/2026 (E10 RON 95-III 18.630 đ/lít…); qua kỳ điều chỉnh tiếp theo mà chưa cập nhật thì tự ghi "Giá có thể đã đổi" kèm link Petrolimex.

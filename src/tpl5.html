@@ -10,7 +10,7 @@
 <meta name="claude:search" content="Bản đồ đỗ xe ô tô tương tác cho phường Phan Đình Phùng, Thái Nguyên, giao diện kiểu Google Maps với ô tìm kiếm nổi, các nút lọc dạng chip và bảng thông tin trượt. Người xem kéo thanh thời gian để thấy từng ô đỗ được phép hay bị cấm, xem bãi đỗ, đất trống, cây xăng, trạm sạc và sức chứa quanh trung tâm thương mại theo bán kính 50 m đến 1 km. Có nền bản đồ, vệ tinh và địa hình.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@500;700&display=swap&subset=vietnamese" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Nunito:wght@400;700;800&family=Dancing+Script:wght@500;700&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
 /* VOICE: một ứng dụng bản đồ quen tay như Google Maps – nhẹ, sáng, mọi thứ nổi trên bản đồ.
    IDEA: bản đồ là màn hình chính; tìm kiếm, chip lọc, thanh giờ và bảng thông tin là các thẻ nổi có bóng mềm.
@@ -3316,6 +3316,28 @@ html body .trip .ivwrap:has(.ivp){padding-top:0!important}
 html body .trip .ivwrap>.ivp{margin-top:14px}
 html body .trip .ivtop{box-shadow:0 -24px 0 var(--ivbg)}
 html body .trip .ivf .rvs h6{font-size:13px!important;font-weight:600;margin:10px 0 6px!important}
+
+/* 29/12 Kniusocute: chữ trong popup Hẹn hò = Nunito (tròn, dễ thương, đủ dấu tiếng Việt).
+   Chỉ đổi biến font trong phạm vi popup Hẹn hò, phần còn lại của web giữ Be Vietnam Pro.
+   Không nghiêng, không chữ viết tay; chưa tải được Nunito thì dùng chữ tròn hệ thống. */
+body.dating #trip,body.who-date #trip,body.dating #slotM,body.who-date #slotM{
+ --font-main:"Nunito","SF Pro Rounded",ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+ --font-love:var(--font-main);font-weight:400;font-synthesis:none}
+:is(body.dating,body.who-date) :is(#trip,#slotM) :is(i,em,cite,.rvhi,.rvsign,.rvwhy,.ivm,.ivt){font-style:normal}
+:is(body.dating,body.who-date) :is(#trip,#slotM) :is(h1,h2,h3,.ivt,.rvh,.rvdone b){font-weight:800}
+:is(body.dating,body.who-date) :is(#trip,#slotM) :is(h4,summary,.ivr b,.ivli b,.ivsel b,.ivlh,.thtx small,dt,b,strong){font-weight:700}
+:is(body.dating,body.who-date) :is(#trip,#slotM) :is(button,.ivcta,.tpri,.ivsec,.ivjk,.ivmore){font-weight:800}
+:is(body.dating,body.who-date) :is(#trip,#slotM) :is(p,li,small,span,input,dd){letter-spacing:0}
+:is(body.dating,body.who-date) :is(#trip,#slotM) :is(button small,button .tcm,input,textarea){font-weight:400}
+:is(body.dating,body.who-date) :is(#trip,#slotM) .ivli.ivli{font-weight:400}
+:is(body.dating,body.who-date) :is(#trip,#slotM) .ivli b{font-weight:700}
+html body .trip .ivc h2.ivt{font-size:24px;line-height:1.25}
+html body .trip .ivc p.ivm{font-size:16px;line-height:1.5;font-weight:400}
+.trip .ivsec .ivtk{display:inline-block;transition:opacity .18s ease,transform .18s ease}
+.trip .ivsec .ivtk.sw{animation:ivtk .26s ease-out 1}
+@keyframes ivtk{0%{opacity:0;transform:scale(.9)}100%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.trip .ivsec .ivtk.sw{animation:none}}
+.trip .ivsec#tRvThink{max-width:100%;white-space:normal;text-wrap:balance}
 </style>
 <script>
 /* 16/12: nút "Hôm nay Chơi zì" nổi phía trên bản đồ (máy tính), thay cho mục trên thanh ngang; bấm = bấm mục cũ */

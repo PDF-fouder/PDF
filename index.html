@@ -11,7 +11,7 @@
 <meta name="claude:search" content="Bản đồ đỗ xe ô tô tương tác cho phường Phan Đình Phùng, Thái Nguyên, giao diện kiểu Google Maps với ô tìm kiếm nổi, các nút lọc dạng chip và bảng thông tin trượt. Người xem kéo thanh thời gian để thấy từng ô đỗ được phép hay bị cấm, xem bãi đỗ, đất trống, cây xăng, trạm sạc và sức chứa quanh trung tâm thương mại theo bán kính 50 m đến 1 km. Có nền bản đồ, vệ tinh và địa hình.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@500;700&display=swap&subset=vietnamese" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Nunito:wght@400;700;800&family=Dancing+Script:wght@500;700&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
 /* VOICE: một ứng dụng bản đồ quen tay như Google Maps – nhẹ, sáng, mọi thứ nổi trên bản đồ.
    IDEA: bản đồ là màn hình chính; tìm kiếm, chip lọc, thanh giờ và bảng thông tin là các thẻ nổi có bóng mềm.
@@ -1428,7 +1428,7 @@ function mateAnswer(tok){const m=TR.mate;if(TR.mateTok!==tok||!m||TR.who!=='solo
   setTimeout(()=>{const s4=$('tSec4');if(s4){s4.scrollIntoView({block:'start',behavior:'smooth'});s4.classList.add('tflash');setTimeout(()=>s4.classList.remove('tflash'),1600)}},250);
   toast('💕 Đi hẹn hò với '+p.n+' – chọn món nhé')},1500)}
 /* màu theo “Đi với ai?”: Gia đình xanh lá, Bạn bè cam vàng (Hẹn hò hồng sẵn có, Một mình giữ nguyên) */
-function whoTheme(){const b=document.body.classList,on=!!window.TRIPMODE;b.toggle('who-fam',on&&TR.who==='fam');b.toggle('who-fri',on&&TR.who==='fri')}
+function whoTheme(){const b=document.body.classList,on=!!window.TRIPMODE;b.toggle('who-fam',on&&TR.who==='fam');b.toggle('who-fri',on&&TR.who==='fri');b.toggle('who-date',on&&TR.who==='date')}
 /* Hẹn hò: mỗi lần chạm, một loạt tim hồng bay lên rồi mờ dần (1,2 giây) – tắt khi hành trình đã hiện */
 /* 16/12 (rà soát): chỉ khi đang ở Hẹn hò hoặc bảng Chơi zì đang chọn “Hẹn hò” – rời chế độ là tắt, không còn bay tim ở tab khác */
 function heartsOn(){if(TR.journey||TR.route)return false;if(!(document.body.classList.contains('dating')||(window.TRIPMODE&&TR.who==='date')))return false;return!(window.DATING&&window.DATING.hasRoute&&window.DATING.hasRoute())}
@@ -1540,7 +1540,9 @@ const vEmo=v=>v.k==='food'?(KEM[v.cu]||'🍽️'):v.k==='cafe'?'☕':v.k==='cine
 function rvList(){const q=(TR.rvQ||'').trim().toLowerCase();
  if(q){const nq=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase();const qq=nq(q);return VEN.filter(v=>kindOk(v,TR.first)&&nq(v.n).includes(qq)).slice(0,12)}
  const P=buildPool();return [...P.full,...P.sug].sort((a,b)=>(b.r||0)*Math.log10((b.rc||1)+1)-(a.r||0)*Math.log10((a.rc||1)+1)).slice(0,20)}
-function rvPickHTML(){const L2=rvList();TR.rvL=L2;const sel=TR.rvSel;
+/* easter egg nút phụ: chỉ đổi chữ, không đồng ý / từ chối hộ ai */
+const RV_TK=['Ơ, suy nghĩ gì lâu vậy nè? 🤔','Nghĩ lâu quá quán hết chỗ á!','Thật ra cậu cũng muốn đi mà, đúng hông?','Nút hồng bên trên dễ bấm hơn đó 👆','Mình hứa đến đúng giờ luôn!','Chỉ một buổi thôi mà, đi nha?','Cho cậu thêm 5 giây… 5… 4… 3…','Tim mình đập nhanh quá rồi nè 💓','Bấm nhiều thế này là có ý rồi đó nha!','Thôi, mình chờ câu trả lời của cậu ♡'];
+function rvPickHTML(){const L2=rvList();const sel=TR.rvSel;if(sel&&!TR.rvQ&&!L2.some(v=>v.n===sel.n))L2.unshift(sel);TR.rvL=L2;
  return `<div class="thead rvhd"><div class="thtx"><h3>${rvTh()==='letter'?'Thư mời':'Lời mời nhỏ'} <span class="rvh" aria-hidden="true">♥</span></h3></div><button class="tclose" id="tClose" aria-label="Đóng">${ivS('x')}</button></div>
  <div class="tbody rv ivwrap"><section class="ivc ivp ivin">
   <div class="ivtop"><div class="ivph"><button type="button" class="ivib" id="tRvPickBack" aria-label="Quay lại thư mời">${ivS('back')}</button><div><h2 class="ivt">Bạn muốn đi đâu nhỉ? ♡</h2></div></div>
@@ -1592,7 +1594,7 @@ function rvCardHTML(){const f=TR.first,w=TR.when,th=rvTh(),done=rvDone(),P=TR.pa
   </div>${pick}
   ${notes.length?`<div class="ivn"><h5>! Lưu ý nhỏ</h5>${notes.map(n=>`<p>${n}</p>`).join('')}</div>`:''}
  </article></div>
- <div class="tfoot ivfoot">${cta}<button type="button" class="ivsec" id="tRvThink">Để mình suy nghĩ thêm</button>
+ <div class="tfoot ivfoot">${cta}<button type="button" class="ivsec" id="tRvThink" aria-live="polite"><span class="ivtk">${TR.rvTk?RV_TK[Math.min(TR.rvTk,RV_TK.length)-1]:'Để mình suy nghĩ thêm'}</span></button>
   <p class="ivend">Một lời mời nhỏ, một niềm vui lớn ♡</p>
   <div class="ivlinks">${done?'<button type="button" data-dm="appt">Đổi giờ, thêm vào lịch</button>':''}<button type="button" id="tHqX">Tự chọn lại từ đầu</button></div></div>`}
 /* bản đồ nhỏ trong màn chọn quán */
@@ -1821,7 +1823,9 @@ function drawTripPins(list){if(window.DATING&&DATING.adopt)DATING.adopt();TRIPL.
 function destIdx(v){let i=DEST.findIndex(d=>d.n===v.n);if(i<0){DEST.push({n:v.n,k:vSub(v),cat:KCAT[v.k],c:v.c,rt:v.r,rc:v.rc,tier:v.rc>=200?'nhieu':v.rc>=30?'tb':'it',trip:1});i=DEST.length-1;if(typeof nearPois==='function')nearPois()}return i}
 function rvConfirm(){TR.rvK=rvMakeK();TR.rvOk=true;if(isIOS())CAL.open(TR.rvK);reTrip();
  if(window.PDP_API&&TR.inviterMail){rvApi({action:'hen_ok',k:TR.rvK,s_email:TR.inviterMail}).then(r=>{if(r&&r.ok){TR.rvMailed=true;reTrip();toast('Đã báo cho người ấy qua Gmail 💗')}})}}
-async function chooseVenue(v,from){if(!from&&TR.who==='date'&&TR.role!=='recv'&&TR.pickBy==='me'){TR.preV={n:v.n,c:v.c.slice()};TR.sendURL='';closeSlot();openTrip();toast('♡ Đã chọn sẵn '+v.n+' – giờ tạo link gửi người ấy');setTimeout(()=>{const b=$('tSend');if(b)b.scrollIntoView({block:'nearest',behavior:'smooth'})},120);return}
+/* người nhận đang ở màn chọn quán: quán từ vòng quay chỉ được tick sẵn, chưa chốt – người nhận vẫn bấm "Xác nhận địa điểm này" */
+function rvJpTick(v){if(!v)return false;TR.rvSel=v;TR.rvQ='';closeSlot();openTrip();toast('♡ Đã tick '+v.n+' – bấm "Xác nhận địa điểm này" để chốt');return true}
+async function chooseVenue(v,from){if(!from&&TR.role==='recv'&&TR.rvPick&&!TR.rvOk){rvJpTick(v);return}if(!from&&TR.who==='date'&&TR.role!=='recv'&&TR.pickBy==='me'){TR.preV={n:v.n,c:v.c.slice()};TR.sendURL='';closeSlot();openTrip();toast('♡ Đã chọn sẵn '+v.n+' – giờ tạo link gửi người ấy');setTimeout(()=>{const b=$('tSend');if(b)b.scrollIntoView({block:'nearest',behavior:'smooth'})},120);return}
  if(window.DATING&&window.DATING.onChoose&&window.DATING.onChoose(v,from))return;TR.legFromN=from?(TR.cur?.n||'Điểm trước'):null;closeTrip();closeSlot();if(!from)lpStore({dest:v});TR.cur=v;TR.legFrom=from||TR.pick;TR.route=null;TR.journey=false;const i=destIdx(v);TRIPL.clearLayers();
  if(TR.legFrom)L.marker(TR.legFrom,{icon:pinI('start',TR.legFrom===TR.pick?startLab():'Từ: '+esc(TR.legFromN||'điểm trước'),IC_START),zIndexOffset:2000}).addTo(TRIPL);
  if(TR.who==='date'&&TR.partner&&TR.legFrom===TR.pick)L.marker(TR.partner,{icon:pinI('love','Nhà người ấy',IC_LOVE),zIndexOffset:1900}).addTo(TRIPL);
@@ -1879,7 +1883,7 @@ document.addEventListener('click',async e=>{const t=e.target;
  if(!t.closest('#trip')&&!t.closest('.tripbox')&&!t.closest('#slotM'))return;
  if(t.closest('#sGo')||(t.closest('#sLever')&&!TR.sets[TR.si]?._shown)){if(TR.sets[TR.si])TR.sets[TR.si]._shown=1;spinView('spin');return}
  if(t.closest('#sLever')){const lv=t.closest('#sLever');if(lv.disabled||!TR.respin){toast('Đã hết lượt quay');return}doRespin();return}
- if(t.closest('#sClose')){closeSlot();if(TR.who==='date'&&TR.role==='recv'){TR.next=null;openTrip();return}if(!TR.cur)setTripMode(false);return}
+ if(t.closest('#sClose')){if(TR.role==='recv'&&TR.rvPick&&!TR.rvOk){const w=[...document.querySelectorAll('#tCards .tcard:not(.out)')];const S=TR.sets&&TR.sets[TR.si];if(w.length===1&&S&&rvJpTick(S.out[+w[0].dataset.i]))return}closeSlot();if(TR.who==='date'&&TR.role==='recv'){TR.next=null;openTrip();return}if(!TR.cur)setTripMode(false);return}
  const rvn=t.closest('[data-rvn]');if(rvn){if(!TR.cur)return;TR.rk=rvn.dataset.rvn;closeTrip();startNext(rvn.dataset.rvn);return}
  const ot=t.closest('[data-other]');if(ot){const nm=ot.dataset.other,inp=document.querySelector(`.tother[data-xname="${nm}"]`);const on=inp.hidden;inp.hidden=!on;ot.setAttribute('aria-pressed',on);TR.xo[nm]=on;if(on)inp.focus();else{TR.x[nm]='';inp.value=''}return}
  const ch=t.closest('.tchips button');if(ch&&ch.parentElement.dataset.name!=='nextk'){const row=ch.parentElement,nm=row.dataset.name,multi=row.dataset.multi==='1';let v=ch.dataset.v;if(nm==='pmax')v=+v;const prevWho=TR.who;
@@ -1903,7 +1907,7 @@ document.addEventListener('click',async e=>{const t=e.target;
  if(t.closest('#tPvNo')){TR.preSkip=true;reTrip();return}
  if(t.closest('#tPvOk')){if(TR.needB&&!TR.partner&&!TR.noPick){toast('Chọn chỗ đón bạn trước đã nhé (bước 1)');const s=$('rvS1');if(s)s.scrollIntoView({block:'center',behavior:'smooth'});return}
   const v=pvFind()||{n:TR.preV.n,c:TR.preV.c.slice(),k:TR.first||'food'};chooseVenue(v);if(rvDone())rvConfirm();return}
- if(t.closest('#tRvThink')){closeTrip();toast('Không sao, cứ suy nghĩ thêm nhé ♡ Mở lại link này lúc nào cũng được.');return}
+ if(t.closest('#tRvThink')){const tk=TR.rvTk||0;if(tk<RV_TK.length){TR.rvTk=tk+1;const b=$('tRvThink'),sp=b&&b.querySelector('.ivtk');if(sp){sp.classList.remove('sw');void sp.offsetWidth;sp.textContent=RV_TK[tk];sp.classList.add('sw')}return}closeTrip();toast('Không sao, cứ suy nghĩ thêm nhé ♡ Mở lại link này lúc nào cũng được.');return}
  if(t.closest('#rvAskGo')){toast('Chọn chỗ đón bạn trước đã nhé');const s=$('rvS1');if(s)s.scrollIntoView({block:'center',behavior:'smooth'});return}
  if(t.closest('[data-rvpick]')){if(TR.needB&&!TR.partner&&!TR.noPick){toast('Chọn chỗ đón bạn trước đã nhé');const s=$('rvS1');if(s)s.scrollIntoView({block:'center',behavior:'smooth'});return}TR.rvPick=true;TR.rvSel=null;TR.rvQ='';reTrip();return}
  if(t.closest('#tRvPickBack')){TR.rvPick=false;reTrip();return}
@@ -4138,6 +4142,28 @@ html body .trip .ivwrap:has(.ivp){padding-top:0!important}
 html body .trip .ivwrap>.ivp{margin-top:14px}
 html body .trip .ivtop{box-shadow:0 -24px 0 var(--ivbg)}
 html body .trip .ivf .rvs h6{font-size:13px!important;font-weight:600;margin:10px 0 6px!important}
+
+/* 29/12 Kniusocute: chữ trong popup Hẹn hò = Nunito (tròn, dễ thương, đủ dấu tiếng Việt).
+   Chỉ đổi biến font trong phạm vi popup Hẹn hò, phần còn lại của web giữ Be Vietnam Pro.
+   Không nghiêng, không chữ viết tay; chưa tải được Nunito thì dùng chữ tròn hệ thống. */
+body.dating #trip,body.who-date #trip,body.dating #slotM,body.who-date #slotM{
+ --font-main:"Nunito","SF Pro Rounded",ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+ --font-love:var(--font-main);font-weight:400;font-synthesis:none}
+:is(body.dating,body.who-date) :is(#trip,#slotM) :is(i,em,cite,.rvhi,.rvsign,.rvwhy,.ivm,.ivt){font-style:normal}
+:is(body.dating,body.who-date) :is(#trip,#slotM) :is(h1,h2,h3,.ivt,.rvh,.rvdone b){font-weight:800}
+:is(body.dating,body.who-date) :is(#trip,#slotM) :is(h4,summary,.ivr b,.ivli b,.ivsel b,.ivlh,.thtx small,dt,b,strong){font-weight:700}
+:is(body.dating,body.who-date) :is(#trip,#slotM) :is(button,.ivcta,.tpri,.ivsec,.ivjk,.ivmore){font-weight:800}
+:is(body.dating,body.who-date) :is(#trip,#slotM) :is(p,li,small,span,input,dd){letter-spacing:0}
+:is(body.dating,body.who-date) :is(#trip,#slotM) :is(button small,button .tcm,input,textarea){font-weight:400}
+:is(body.dating,body.who-date) :is(#trip,#slotM) .ivli.ivli{font-weight:400}
+:is(body.dating,body.who-date) :is(#trip,#slotM) .ivli b{font-weight:700}
+html body .trip .ivc h2.ivt{font-size:24px;line-height:1.25}
+html body .trip .ivc p.ivm{font-size:16px;line-height:1.5;font-weight:400}
+.trip .ivsec .ivtk{display:inline-block;transition:opacity .18s ease,transform .18s ease}
+.trip .ivsec .ivtk.sw{animation:ivtk .26s ease-out 1}
+@keyframes ivtk{0%{opacity:0;transform:scale(.9)}100%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.trip .ivsec .ivtk.sw{animation:none}}
+.trip .ivsec#tRvThink{max-width:100%;white-space:normal;text-wrap:balance}
 </style>
 <script>
 /* 16/12: nút "Hôm nay Chơi zì" nổi phía trên bản đồ (máy tính), thay cho mục trên thanh ngang; bấm = bấm mục cũ */
