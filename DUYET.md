@@ -1,7 +1,7 @@
 # Duyệt bản nháp
 
 Bản nháp: CÓ THAY ĐỔI CHỜ DUYỆT
-Xem bản nháp: https://raw.githack.com/MrHoangchuyensuachua/bando-doxe-phandinhphung/ban-nhap/index.html
+Xem bản nháp: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
 
 ## Thay đổi đang chờ
 
@@ -16,6 +16,7 @@ Xem bản nháp: https://raw.githack.com/MrHoangchuyensuachua/bando-doxe-phandin
 - 29/12 · Kniusocute: bảng Chơi zì và thư mời – cỡ nút, cỡ chữ, bo góc thống nhất, gọn hơn
 - 29/12 · Kniusocute: thư mời bên người nhận – giao diện thiệp kem hồng, nút Đồng ý / Để mình suy nghĩ thêm, màn "Bạn muốn đi đâu nhỉ?" (tìm quán, bản đồ nhỏ, danh sách gợi ý)
 - 29/12 · Kniusocute: màn chọn quán của người nhận gọn hơn – 3 gợi ý + Xem tất cả, bản đồ nhỏ, nút chọn rõ, bộ lọc và jackpot gom vào Công cụ chọn địa điểm, nút xác nhận luôn ở đáy
+- 29/12 · Hoàng: sửa lỗi theo báo cáo kiểm thử – Tổng quan bấm đường/tìm đường mở bảng thông tin tuyến; giá xăng kỳ 24/12 + cảnh báo khi quá kỳ; nhãn "ước tính" cho số chỗ trống; bỏ chữ kỹ thuật; font Be Vietnam Pro; link kho mới PDF-fouder/PDF; bỏ Gmail khỏi link thư mời.
 
 ## Duyệt
 

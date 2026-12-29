@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARCH = os.path.join(ROOT, 'kỳ lân tái sinh')
 VF = os.path.join(ROOT, 'PHIEN-BAN')
 WEB = ['index.html', 'invite.html', 'track.html', 'invite-og.jpg', 'venues.json', 'survey.json']
-SITE = 'https://mrhoangchuyensuachua.github.io/bando-doxe-phandinhphung/'
+SITE = 'https://pdf-fouder.github.io/PDF/'
 
 
 def git(*a):

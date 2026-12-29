@@ -1,5 +1,5 @@
 /* ---------- reference data (sources listed in the "Nguồn" tab) ---------- */
-const FUEL_PRICE={eff:'15h00 ngày 10/12/2026',next:'15h00 thứ Năm 17/12/2026 (dự kiến)',rows:[['Xăng E10 RON 95-V',21030],['Xăng E10 RON 95-III',18730],['Xăng E5 RON 92-II',17920],['Dầu DO 0,001S-V',25900],['Dầu DO 0,05S-II',23800]]};
+const FUEL_PRICE={eff:'15h00 ngày 24/12/2026',next:'15h00 thứ Năm 31/12/2026 (dự kiến)',nextAt:'2026-12-31T15:00:00+07:00',src:'https://www.petrolimex.com.vn/',rows:[['Xăng E10 RON 95-V',20930],['Xăng E10 RON 95-III',18630],['Xăng E5 RON 92-II',17900],['Dầu DO 0,001S-V',24450],['Dầu DO 0,05S-II',22350]]};
 const FUEL=[
  {"n": "PVOIL CHXD TÂN THỊNH", "b": "PV Oil", "c": [21.5751, 105.82925], "a": "Thống Nhất", "acc": "★ 3,5 (31) · Đóng cửa 23:00", "i": 1},
  {"n": "Cửa hàng Xăng dầu Petrolimex Số 05", "b": "Petrolimex", "c": [21.59817, 105.83641], "a": "Theo vị trí Google Maps", "acc": "★ 3,7 (145) · Mở 24/7", "i": 1},

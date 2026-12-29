@@ -9,6 +9,12 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2026-12-29 14:50 · Hoàng
+- [Bản nháp] Sửa lỗi theo báo cáo kiểm thử 28/12: ở Tổng quan, bấm vào một tuyến đường (hoặc chọn tên đường trong ô tìm kiếm) giờ mở bảng thông tin tuyến đó và tô sáng tuyến trên bản đồ (số ô theo trạng thái, quy định áp dụng, nút "Bỏ chọn tuyến").
+- Giá xăng cập nhật kỳ 15h00 24/12/2026 (E10 RON 95-III 18.630 đ/lít…); qua kỳ điều chỉnh tiếp theo mà chưa cập nhật thì tự ghi "Giá có thể đã đổi" kèm link Petrolimex.
+- Mọi con số chỗ trống ghi rõ "ước tính"; bỏ chữ kỹ thuật khỏi giao diện ("TomTom: chưa có API key", "gửi Claude").
+- Font giao diện đổi sang Be Vietnam Pro cho dễ đọc ở cỡ nhỏ; câu mời trong thư vẫn dùng chữ viết tay. Sửa các link còn trỏ về địa chỉ kho cũ (ảnh xem trước thư mời, link bản nháp) sang PDF-fouder/PDF. Link thư mời không còn mang Gmail người gửi.
+
 ## 2026-12-29 14:15 · Kniusocute
 - [Bản nháp] Màn "Bạn muốn đi đâu nhỉ? ♡" gọn hơn: tiêu đề và ô tìm luôn ở trên khi cuộn; bản đồ thấp lại (có nút Phóng to / Thu nhỏ); mặc định chỉ 3 quán "Gợi ý dành cho hai bạn ♡", bấm "Xem tất cả địa điểm" mở danh sách cuộn riêng, "Thu gọn" để đóng.
 - Mỗi quán chỉ còn tên, loại món, giá, khoảng cách và nút tròn: chưa chọn là "+" hồng, đang chọn là dấu ✓ màu đậm, cả dòng nền hồng đậm hơn; chỉ chọn được một quán.

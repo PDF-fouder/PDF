@@ -10,7 +10,7 @@
 <meta name="claude:search" content="Bản đồ đỗ xe ô tô tương tác cho phường Phan Đình Phùng, Thái Nguyên, giao diện kiểu Google Maps với ô tìm kiếm nổi, các nút lọc dạng chip và bảng thông tin trượt. Người xem kéo thanh thời gian để thấy từng ô đỗ được phép hay bị cấm, xem bãi đỗ, đất trống, cây xăng, trạm sạc và sức chứa quanh trung tâm thương mại theo bán kính 50 m đến 1 km. Có nền bản đồ, vệ tinh và địa hình.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@500;700&display=swap&subset=vietnamese" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@500;700&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
 /* VOICE: một ứng dụng bản đồ quen tay như Google Maps – nhẹ, sáng, mọi thứ nổi trên bản đồ.
    IDEA: bản đồ là màn hình chính; tìm kiếm, chip lọc, thanh giờ và bảng thông tin là các thẻ nổi có bóng mềm.
@@ -814,7 +814,7 @@ function drawSlots(){slotL.clearLayers();
  if(NEAR&&VIEW==='dd'){const tp=new Set(NEAR.top.map(x=>x.s));NEAR.inside.forEach(({s,st})=>slotRect(s.p,s.k,st,tp.has(s)?{color:'#202124',weight:2}:null).addTo(slotL));(NEAR.gr||[]).forEach((x,n)=>L.marker(x.c,{icon:L.divIcon({className:'',iconSize:[0,0],html:`<div class="nb">${n+1}</div>`}),interactive:false,zIndexOffset:900}).addTo(slotL));return}
  if(!LINEV.includes(VIEW)||map.getZoom()<17.5)return;const bb=map.getBounds().pad(.15);
  P.forEach(p=>{if(!p.pts.some(c=>bb.contains(c)))return;const s=stat(p),f=focTag(p,s),ex=f==='F'?{color:'#ffb703',weight:2.4}:f==='D'?{fillOpacity:.14,opacity:.25}:f==='M'?{fillOpacity:.3,opacity:.4}:null;p.pts.forEach((c,k)=>{if(bb.contains(c))slotRect(p,k,s,ex).addTo(slotL)})})}
-function syncLines(){const on=LINEV.includes(VIEW);[casL,pieceL].forEach(g=>on?g.addTo(map):g.remove());if(on&&paint.dirty)paint(1);segL.remove();VIEW==='cam'?grp.rule.addTo(map):grp.rule.remove()}
+function syncLines(){const on=LINEV.includes(VIEW)||(VIEW==='tong'&&!!FOC);[casL,pieceL].forEach(g=>on?g.addTo(map):g.remove());if(on&&paint.dirty)paint(1);segL.remove();VIEW==='cam'?grp.rule.addTo(map):grp.rule.remove()}
 function paint(noSlots){paint.dirty=!map.hasLayer(pieceL);if(!paint.dirty){const w=lineW();const FF=[];P.forEach((p,i)=>{const s=stat(p),c=COL[s],f=focTag(p,s),k=c+'|'+w+'|'+f;if(f==='F')FF.push(i);if(lines[i]._pk===k)return;lines[i]._pk=k;
   const lo=f==='D'?.13:f==='M'?.28:1,co=f==='D'?.06:f==='M'?.2:.9;lines[i].setStyle({color:c,weight:w?(f==='F'?w+2:w):0,opacity:w?lo:0});cas[i].setStyle({weight:w?(f==='F'?w+7:w+3):0,opacity:w?(f==='F'?1:co):0})});FF.forEach(i=>{cas[i].bringToFront();lines[i].bringToFront()})}if(!noSlots)drawSlots()}
 let mvT=null;map.on('zoomend',()=>{syncLbl();paint(1)});map.on('moveend',()=>{clearTimeout(mvT);mvT=setTimeout(drawSlots,60)});
@@ -865,7 +865,7 @@ function showBlk(b,ll){if(hovB===b&&hlL.getLayers().length)return;clearBlk(true)
  L.polyline(b.seg.g,{color:'#0b5cad',weight:3,opacity:.6,dashArray:'2 6',interactive:false}).addTo(hlL);
  const st=svState(b.seg.id);L.marker(b.seg.mid,{icon:L.divIcon({className:'',iconSize:[0,0],html:`<div class="sgb ${st}" style="font-size:12.5px;height:24px;line-height:20px">${b.seg.id}</div>`}),interactive:false,zIndexOffset:1200}).addTo(hlL);
  let ok=0,fr=0;b.ps.forEach(p=>{if(usable(stat(p))){ok+=p.pts.length;for(let k=0;k<p.pts.length;k++)fr+=1-occAt(p.i0+k)}});const oc=ok?1-fr/ok:0;b.ps.forEach(p=>{const s=stat(p);p.pts.forEach((c,k)=>L.polygon(rect(c,dirAt(p,k)),{color:'#202124',weight:1.2,fillColor:COL[s],fillOpacity:.95,interactive:false}).addTo(hlL))});
- if(isMobile())return;hlTip=L.tooltip({sticky:true,direction:'top',offset:[0,-10],className:'htip',opacity:1}).setLatLng(ll).setContent(`<b>Đoạn ${b.seg.id} · ${esc(b.seg.road)}</b><span>Từ ${esc(b.fa)} đến ${esc(b.fb)} · ${fmt(Math.round(b.len))} m</span><span style="color:var(--ink);margin-top:3px"><b style="display:inline;color:${ok?COL.allow:COL.ban}">${fmt(ok)}</b> / ${fmt(b.n)} ô đỗ hợp lệ lúc ${hm(T)} ${DAYN[DAY]}</span>${ok?`<span>Ước ~${Math.round(oc*100)}% đã có xe → còn ~${Math.round(ok*(1-oc))} chỗ</span>`:''}`).addTo(hlL)}
+ if(isMobile())return;hlTip=L.tooltip({sticky:true,direction:'top',offset:[0,-10],className:'htip',opacity:1}).setLatLng(ll).setContent(`<b>Đoạn ${b.seg.id} · ${esc(b.seg.road)}</b><span>Từ ${esc(b.fa)} đến ${esc(b.fb)} · ${fmt(Math.round(b.len))} m</span><span style="color:var(--ink);margin-top:3px"><b style="display:inline;color:${ok?COL.allow:COL.ban}">${fmt(ok)}</b> / ${fmt(b.n)} ô đỗ hợp lệ lúc ${hm(T)} ${DAYN[DAY]}</span>${ok?`<span>Ước ~${Math.round(oc*100)}% đã có xe → ước còn ~${Math.round(ok*(1-oc))} chỗ</span>`:''}`).addTo(hlL)}
 let SELB=null;
 function selBlk(b){SELB=b;openPanel();blkBox();if(isMobile()&&panel.classList.contains('full')){panel.classList.remove('full');document.body.classList.remove('sheetfull')}}
 function blkBox(){const b=SELB;const idx=[];let n=0;b.ps.forEach(p=>{n+=p.pts.length;if(usable(stat(p)))for(let k=0;k<p.pts.length;k++)idx.push(p.i0+k)});
@@ -910,6 +910,22 @@ $('legend').innerHTML=Object.entries(LAB).map(([k,v])=>`<div><span class="dot" s
 function byRoad(){const m={};P.forEach(p=>{const s=stat(p);const o=m[p.road]??={n:p.road,allow:0,free:0,small:0,ban:0,bantime:0,check:0};o[s]+=p.pts.length});return Object.values(m)}
 const cnt=()=>{const c={allow:0,free:0,small:0,ban:0,bantime:0,check:0};P.forEach(p=>c[stat(p)]+=p.pts.length);return c};
 const zoomRoad=n=>flyB(L.latLngBounds(P.filter(p=>p.road===n).flatMap(p=>p.pts)));
+/* 29/12 (báo cáo kiểm thử N1, N2): ở Tổng quan, bấm vào đường hoặc chọn tuyến trong ô tìm → mở bảng thông tin tuyến đó */
+function showRoad(n,go){if(!P.some(p=>p.road===n))return;if(VIEW!=='tong'&&VIEW!=='duoc'&&VIEW!=='cam'){setFoc({k:'road',v:n},false);if(go)zoomRoad(n);return}
+ setFoc({k:'road',v:n},false);syncLines();if(VIEW==='tong')paint();openPanel();render();if(go)zoomRoad(n)}
+function roadInfoHTML(n){const o=byRoad().find(x=>x.n===n);if(!o)return'';const tot=o.allow+o.free+o.small+o.ban+o.bantime+o.check;
+ const rids=[...new Set(P.filter(p=>p.road===n).flatMap(p=>p.rids))];
+ const order=['allow','free','check','small','bantime','ban'];
+ return `<div class="rinfo"><div class="bar">${order.map(k=>o[k]?`<i style="width:${o[k]/tot*100}%;background:${COL[k]}"></i>`:'').join('')}</div>
+ <div class="rlist">${order.filter(k=>o[k]).map(k=>`<div class="rli"><i style="background:${COL[k]}"></i><span>${esc(LAB[k])}</span><b>${fmt(o[k])} ô</b></div>`).join('')}</div>
+ <div class="note">Số ô là ước tính theo chiều dài đường, chưa phải số đếm thực tế. Trạng thái tính lúc ${hm(T)}; kéo thanh giờ để xem giờ khác.</div>
+ ${rids.length?`<div class="sec">Quy định áp dụng</div>${rids.map(id=>{const r=RULE[id];return r?`<div class="rrule"><b>${esc(r.title)}</b>${r.url?` · <a href="${esc(r.url)}" target="_blank" rel="noopener">Nguồn</a>`:''}</div>`:''}).join('')}`:'<div class="note">Chưa có quy định cấm đỗ riêng nào được ghi nhận cho tuyến này.</div>'}
+ <div class="acts"><button id="roadX">Bỏ chọn tuyến</button></div></div>`}
+function nearestPiece(ll,px){const pt=map.latLngToLayerPoint(ll);let best=null,bd=px*px;
+ for(const p of P){const q=p.pts;for(let i=0;i<q.length;i++){const a=map.latLngToLayerPoint(q[i]);const d=(a.x-pt.x)**2+(a.y-pt.y)**2;if(d<bd){bd=d;best=p}}}return best}
+map.on('click',e=>{if(VIEW!=='tong'||(typeof ADDING!=='undefined'&&ADDING))return;
+ const T_=window.PDP&&window.PDP.TR;if(T_&&T_.mp)return;const tr=$('trip');if(tr&&tr.offsetParent)return;
+ const p=nearestPiece(e.latlng,map.getZoom()>=16?18:26);if(p)showRoad(p.road,false);else if(FOC&&FOCV==='tong'){setFoc(null);syncLines();render()}});
 
 /* ---------- chips & panel ---------- */
 const CHIPS=[['tong','Tổng quan','area','#46505a'],['hh','Hẹn hò ♡','heart','#ec4899'],['duoc','Được đỗ','P','#17803d'],['cam','Cấm đỗ','ban','#c8231b'],['bai','Bãi đỗ','P','#0b5cad'],['nl','Xăng & sạc','fuel','#d26a00'],['dd','Địa điểm','star','#7b3fd0'],['ks','Khảo sát đoạn','road','#0b5cad']];
@@ -1017,11 +1033,11 @@ function render(){
  if(FOC&&FOCV!==VIEW){FOC=null;paint();focZones()}
  const c=cnt(),R=byRoad();let h='';
  /* 16/12: bỏ bảng tổng số chỗ đỗ; bảng trái chỉ dùng khi chọn đường hoặc địa điểm */
- if(VIEW==='tong'){head('Bảng thông tin','Chọn một tuyến đường hoặc địa điểm trên bản đồ để xem số chỗ đỗ');h=''}
+ if(VIEW==='tong'){if(FOC&&FOC.k==='road'){head(esc(FOC.v),'Tình trạng đỗ xe theo từng đoạn của tuyến');h=roadInfoHTML(FOC.v)}else{head('Bảng thông tin','Bấm vào một tuyến đường trên bản đồ, hoặc tìm tên đường ở ô tìm kiếm');h=''}}
  if(VIEW==='ks'){const LS=SEG.filter(sg=>KSF==='small'?sg.base==='small':sg.base!=='small');const N=LS.length,cs={none:0,ok:0,ban:0,bantime:0};LS.forEach(sg=>cs[svState(sg.id)]++);const done=N-cs.none,nloc=Object.keys(SURVL).length+POIL.length;
   head(`Khảo sát: ${done}/${N} đoạn đã kiểm tra`,'Đi kiểm tra biển báo từng đoạn. Bấm số đoạn trên bản đồ (hoặc trong danh sách) để ghi kết quả.');
   h=`<div class="prog">${['ok','bantime','ban'].map(k=>cs[k]?`<i style="width:${cs[k]/N*100}%;background:${SVC[k]}"></i>`:'').join('')}</div>
-  <div class="acts"><button class="pri" id="cpBtn">Sao chép kết quả gửi Claude${nloc?` (${nloc})`:''}</button><button id="csvBtn">Tải danh sách đoạn (CSV)</button></div><div id="cpBox"></div>
+  <div class="acts"><button class="pri" id="cpBtn">Sao chép kết quả khảo sát${nloc?` (${nloc})`:''}</button><button id="csvBtn">Tải danh sách đoạn (CSV)</button></div><div id="cpBox"></div>
   <div class="flt">${[['all','Đường có tên'],['none','Chưa kiểm tra'],['done','Đã kiểm tra'],['small','Đường nhỏ chưa tên']].map(([k,v])=>`<button data-f="${k}" aria-pressed="${KSF===k}">${v}</button>`).join('')}</div>`;
   let last='';LS.filter(sg=>KSF==='all'||KSF==='small'||(KSF==='none')===(svState(sg.id)==='none')).forEach(sg=>{if(sg.road!==last){h+=`<div class="rd">${esc(sg.road)}</div>`;last=sg.road}const st=svState(sg.id);
    h+=`<button class="row" data-seg="${sg.id}"><span class="seg-n" style="border-color:${SVC[st]}">${sg.id}</span><div class="tx"><div class="t"><span>${esc(sg.frm)} → ${esc(sg.to)}</span>${st!=='none'?`<span class="pill" style="background:${SVC[st]}">${st==='ok'?'Được đỗ':st==='ban'?'Cấm':'Cấm giờ'}</span>`:''}</div><div class="s">${fmt(sg.len)} m · ${sg.ns===2?'2 bên':'1 bên'} · ${fmt(sg.slots)} ô${SURVL[sg.id]?' · <b style="color:#0b5cad">chưa gửi</b>':''}</div></div></button>`});}
@@ -1029,13 +1045,13 @@ function render(){
  if(VIEW==='cam'){head('Đoạn cấm đỗ','Các khu vực đang có quy định cấm đỗ');h=camHTML()}
  if(VIEW==='bai'){head('Bãi đỗ & điểm trông giữ','Chưa có biểu giá ô tô công khai trực tuyến – hỏi giá tại chỗ');h=LOTS.map((l,i)=>info('P',l.k==='free'?C_FREE:C_LOT,esc(l.n),esc(l.fee),l.k==='free'?'Miễn phí':'Thu phí',`data-lot="${i}"`)).join('')+`<div class="sec">Chưa định vị được</div>`+LOTS_UNPLACED.map(x=>info('P','#9aa0a6','',esc(x))).join('')}
  if(VIEW==='trong'){head('Chưa có quy định riêng','Đỗ theo luật chung (Luật TTATGT đường bộ 2024, Điều 18)');h=R.filter(o=>o.free>0).sort((a,b)=>b.free-a.free).map(o=>roadRow(o,'free')).join('')+`<div class="sec">Khu đất trống trên bản đồ</div>`+D.open.map((o,i)=>info('area',C_OPEN,esc(openTitle(o)),fmt(o.area)+' m² · không phải bãi chính thức','≈'+fmt(o.slots)+' xe',`data-open="${i}"`)).join('')+`<div class="sec">Đã đề xuất làm bãi đỗ</div>`+PLANNED.map(x=>info('P','#9aa0a6','',esc(x.n))).join('')}
- if(VIEW==='nl'){head('Cây xăng & trạm sạc','Giá Petrolimex vùng 1 từ '+FUEL_PRICE.eff);h=`<table class="r"><tr><th>Mặt hàng</th><th>đ/lít</th></tr>${FUEL_PRICE.rows.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${fmt(b)}</td></tr>`).join('')}</table><div class="note">Kỳ điều chỉnh tiếp theo ${FUEL_PRICE.next}.</div>${goldHTML()}<div class="sec">Cây xăng</div>`+FUEL.map((f,i)=>info('fuel',C_FUEL,esc(f.n),esc(f.a)+' · '+esc(f.acc),'',`data-fuel="${i}"`)).join('')+FUEL_UNPLACED.map(x=>info('fuel','#9aa0a6','',esc(x)+' – chưa định vị')).join('')+
+ if(VIEW==='nl'){head('Cây xăng & trạm sạc','Giá Petrolimex vùng 1 từ '+FUEL_PRICE.eff);h=`<table class="r"><tr><th>Mặt hàng</th><th>đ/lít</th></tr>${FUEL_PRICE.rows.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${fmt(b)}</td></tr>`).join('')}</table><div class="note">${FUEL_PRICE.nextAt&&Date.now()>Date.parse(FUEL_PRICE.nextAt)?`<b class="gold-old">Giá có thể đã đổi</b> từ kỳ điều chỉnh ${FUEL_PRICE.next.replace(' (dự kiến)','')}. Xem giá mới tại <a href="${FUEL_PRICE.src}" target="_blank" rel="noopener">Petrolimex</a>.`:`Kỳ điều chỉnh tiếp theo ${FUEL_PRICE.next}.`}</div>${goldHTML()}<div class="sec">Cây xăng</div>`+FUEL.map((f,i)=>info('fuel',C_FUEL,esc(f.n),esc(f.a)+' · '+esc(f.acc),'',`data-fuel="${i}"`)).join('')+FUEL_UNPLACED.map(x=>info('fuel','#9aa0a6','',esc(x)+' – chưa định vị')).join('')+
   `<div class="sec">Trạm sạc xe điện</div>`+EV.map((e,i)=>info('ev',C_EV,esc(e.n),esc(e.ports)+' · '+esc(e.h),'3.858 đ/kWh',`data-ev="${i}"`)).join('')+EV_UNPLACED.map(x=>info('ev','#9aa0a6','',esc(x))).join('')}
  if(VIEW==='dd'){const caps=DEST.map(d=>capOf(d));const nb=caps.filter(c=>!c).length;if(isMobile()&&DESTI!==null){const d=DEST[DESTI];head(esc(d.n),esc(CATS[d.cat][0])+(d.rc?' · '+rvTxt(d):''))}else head('Địa điểm đông người',`${DEST.length} địa điểm · ${nb} nơi thiếu chỗ cho 20 xe trong 1 km lúc ${hm(T)}`);
   h=`<div id="destBox"></div>`;const TRIPV=window.TRIPMODE&&typeof TR!=='undefined'&&TR.cur&&DESTI!==null&&DEST[DESTI]&&DEST[DESTI].n===TR.cur.n;if(TRIPV){}else if(isMobile()&&DESTI!==null){h+=`<button class="back" id="ddBack">‹ Xem danh sách địa điểm</button>`}else{h+=`
   <div class="cats"><button data-cat="all" aria-pressed="${DCAT==='all'}">Tất cả</button>${Object.entries(CATS).map(([k,[n,c]])=>`<button data-cat="${k}" aria-pressed="${DCAT===k}"><span class="dot" style="background:${c};margin:0"></span>${n}</button>`).join('')}</div>
   <div class="flt" style="flex-wrap:wrap;align-items:center"><span class="mu" style="font-size:12.5px;margin-right:2px">Mức quan tâm trên Google Maps:</span>${[['all','Tất cả'],['nhieu','Nhiều'],['tb','Trung bình'],['it','Ít'],['none','Chưa đối chiếu']].map(([k,n])=>`<button data-tier="${k}" aria-pressed="${DTIER===k}">${n}</button>`).join('')}</div>
-  <div class="acts"><button id="addPoi">＋ Thêm địa điểm còn thiếu</button>${POIL.length?`<button class="pri" id="cpBtn">Sao chép gửi Claude (${POIL.length+Object.keys(SURVL).length})</button>`:''}</div><div id="cpBox"></div>`;
+  <div class="acts"><button id="addPoi">＋ Thêm địa điểm còn thiếu</button>${POIL.length?`<button class="pri" id="cpBtn">Sao chép để gửi người quản lý bản đồ (${POIL.length+Object.keys(SURVL).length})</button>`:''}</div><div id="cpBox"></div>`;
   let lc='';DEST.map((d,i)=>[d,i]).filter(([d])=>(DCAT==='all'||d.cat===DCAT)&&(DTIER==='all'||DTIER===(d.tier||'none'))).sort((a,b)=>Object.keys(CATS).indexOf(a[0].cat)-Object.keys(CATS).indexOf(b[0].cat)||a[0].n.localeCompare(b[0].n,'vi')).forEach(([d,i])=>{if(d.cat!==lc&&DCAT==='all'){h+=`<div class="rd">${CATS[d.cat][0]}</div>`;lc=d.cat}const cp=caps[i];
    h+=info(CATS[d.cat][2],CATS[d.cat][1],esc(d.n),esc((d.rc?rvTxt(d)+' · ':'')+d.k),cp?`<span class="pill" style="background:${cp<=300?'#188038':'#e37400'}">${cp} m</span>`:'<span class="pill" style="background:#d93025">thiếu chỗ</span>',`data-dest="${i}"`)})}}
  if(VIEW==='nguon'){head('Cách tính & nguồn','Bản dựng thử từ nguồn công khai, chưa phải dữ liệu chính thức');h=`<div class="note">Đường lấy từ OpenStreetMap (09/12/2026), cắt theo ranh giới phường mới. Mỗi tuyến có tên chia đoạn giữa các giao lộ; trừ 10 m mỗi đầu (luật cấm đỗ trong 5 m từ mép giao lộ), trừ 15% cho cổng và lối ra vào, rồi chia ô 6 m. Đường hai chiều cấp chính, phụ tính 2 bên; phố nhỏ và đường một chiều tính 1 bên. Đường nhỏ chưa tên tính 1 bên, trừ 40%.</div><div class="note">Mức đông (bao nhiêu % ô đã có xe) là <b>giả định theo kinh nghiệm</b>, không phải số đo: mỗi loại địa điểm có lịch đông riêng theo giờ và ngày (trường học đông giờ đưa đón, chợ đông sáng sớm – trưa – tan tầm, khu vui chơi đông cuối tuần và vắng tối Chủ nhật, cơ quan – ngân hàng đông giờ hành chính, nhà hàng đông bữa trưa – tối, đường thường: đường lớn gần khu đông người 50%, ngõ nhỏ 30% (giờ đi lại nhiều 40%), ngõ xa khu trung tâm 25%, đường khác 25–30%). Ảnh hưởng mạnh trong 80 m quanh địa điểm, giảm dần đến 250 m. Mức ảnh hưởng còn nhân theo số lượt đánh giá trên Google Maps (đối chiếu 10/12/2026): nhiều người quan tâm (≥200 đánh giá) 100%, trung bình (30–199) 70%, ít (&lt;30) 45%; địa điểm chưa đối chiếu tính 100%. Khi có số liệu thực tế (khảo sát, camera) có thể thay bằng số đo.</div>`+
@@ -1048,7 +1064,7 @@ $('pbody').addEventListener('click',e=>{const t=e.target;
  const g=t.closest('[data-cg]');if(g){const k=g.dataset.cg;CAMX.has(k)?CAMX.delete(k):CAMX.add(k);render();return}
  const cp=t.closest('[data-cpick]');if(cp){const id=cp.dataset.cpick;setFoc(FOC&&FOC.k==='rule'&&FOC.v===id?null:{k:'rule',v:id},true);render();return}
  const cr=t.closest('[data-crr]');if(cr){const id=cr.dataset.crr,n=cr.dataset.road;setFoc(FOC&&FOC.k==='rroad'&&FOC.v===id&&FOC.r===n?null:{k:'rroad',v:id,r:n},true);render();return}
- const rw=t.closest('button.row[data-road]');if(rw&&(VIEW==='duoc'||VIEW==='cam')){const n=rw.dataset.road;setTimeout(()=>{setFoc({k:'road',v:n});render()},0)}});
+ if(t.closest('#roadX')){setFoc(null);syncLines();render();return}const rw=t.closest('button.row[data-road]');if(rw&&(VIEW==='duoc'||VIEW==='cam')){const n=rw.dataset.road;setTimeout(()=>{setFoc({k:'road',v:n});render()},0)}});
 $('pbody').addEventListener('input',e=>{if(e.target.id!=='camQ')return;CAMQ=e.target.value;const l=$('camList');if(l)l.innerHTML=camList()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&FOC&&(VIEW==='cam'||VIEW==='duoc')&&!document.querySelector('.leaflet-popup')){setFoc(null);render()}});
 $('pbody').addEventListener('click',e=>{if(e.target.closest('#ddBack')){DESTI=null;grp.ring.clearLayers();NEAR=null;drawSlots();drawDest();render();return}const f=e.target.closest('[data-f]');if(f){KSF=f.dataset.f;render();return}
@@ -1067,8 +1083,8 @@ $('pbody').addEventListener('click',e=>{if(e.target.closest('#ddBack')){DESTI=nu
 
 function resText(){const ids=Object.keys(SURVL).map(Number).sort((a,b)=>a-b);return POIL.map(p=>`Thêm địa điểm: ${p.n} (${CATS[p.cat][0]}) tại ${p.c[0]}, ${p.c[1]}`).concat(ids.map(id=>{const sg=SEGI[id],v=SURVL[id];return `Đoạn ${id} (${sg.road}: ${sg.frm} → ${sg.to}): ${svDesc(sg,v).replace(' (đã kiểm tra)','')}${v.note?' – ghi chú: '+v.note:''}`})).join('\n')}
 function copyRes(){const t=resText();if(!t){toast('Chưa có kết quả mới nào trên máy này');return}
- const show=()=>{$('cpBox').innerHTML=`<textarea class="cp" readonly>${esc(t)}</textarea><div class="mu" style="padding:0 20px">Chọn toàn bộ chữ ở trên, sao chép rồi dán vào khung chat với Claude.</div>`;const ta=$('cpBox').querySelector('textarea');ta.focus();ta.select()};
- try{navigator.clipboard.writeText(t).then(()=>{toast('Đã sao chép – dán vào khung chat với Claude');show()},show)}catch(_){show()}}
+ const show=()=>{$('cpBox').innerHTML=`<textarea class="cp" readonly>${esc(t)}</textarea><div class="mu" style="padding:0 20px">Chọn toàn bộ chữ ở trên, sao chép rồi gửi cho người quản lý bản đồ (Zalo, Messenger…).</div>`;const ta=$('cpBox').querySelector('textarea');ta.focus();ta.select()};
+ try{navigator.clipboard.writeText(t).then(()=>{toast('Đã sao chép – gửi cho người quản lý bản đồ nhé');show()},show)}catch(_){show()}}
 function csv(){const rows=[['so_doan','duong','tu','den','dai_m','so_ben','o_do_ly_thuyet','ket_qua','ghi_chu']].concat(SEG.map(sg=>{const v=surv(sg.id);return[sg.id,sg.road,sg.frm,sg.to,sg.len,sg.ns,sg.slots,v?svDesc(sg,v):'',v?.note||'']}));
  const t='﻿'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');
  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='doan-duong-phan-dinh-phung.csv';document.body.appendChild(a);a.click();a.remove();toast('Đã tải file CSV')}catch(_){toast('Trình xem này không cho tải file')}}
@@ -1115,11 +1131,11 @@ function destBox(){const d=DEST[DESTI];
  if(lotsNear.length)h+=`<div class="note">Bãi đỗ trong 1 km (chưa tính vì chưa có số chỗ): ${lotsNear.map(x=>esc(x.l.n)+' – '+Math.round(x.d)+' m').join('; ')}.</div>`;
  $('destBox').innerHTML=tripBox()+h;
  grp.ring.clearLayers();const ct=CATS[d.cat][1];L.circle(d.c,{radius:R,color:ct,weight:1.5,dashArray:'6 6',fillColor:ct,fillOpacity:.04,interactive:false}).addTo(grp.ring);
- L.marker(L.latLng(d.c[0]+R/KY,d.c[1]),{icon:L.divIcon({className:'',iconSize:[0,0],html:`<div class="rlab" style="background:${ct}">${R} m · ~${fR} chỗ trống</div>`}),interactive:false}).addTo(grp.ring);
+ L.marker(L.latLng(d.c[0]+R/KY,d.c[1]),{icon:L.divIcon({className:'',iconSize:[0,0],html:`<div class="rlab" style="background:${ct}">${R} m · ~${fR} chỗ trống (ước tính)</div>`}),interactive:false}).addTo(grp.ring);
  drawSlots();if(FLY){FLY=false;flyB(L.latLng(d.c).toBounds(R*2.3))}}
 
 /* ---------- search ---------- */
-const IDX=[...[...new Set(P.map(p=>p.road))].map(n=>({t:n,s:'Tuyến phố',k:'road',c:COL.free,go:()=>zoomRoad(n)})),
+const IDX=[...[...new Set(P.map(p=>p.road))].map(n=>({t:n,s:'Tuyến phố',k:'road',c:COL.free,go:()=>showRoad(n,true)})),
  ...DEST.map((d,i)=>({t:d.n,s:CATS[d.cat][0]+' · '+d.k,k:CATS[d.cat][2],c:CATS[d.cat][1],go:()=>showDest(i)})),
  ...LOTS.map((l,i)=>({t:l.n,s:'Bãi đỗ',k:'P',c:C_LOT,go:()=>{fly(l.c);MK.lot[i].openPopup()}})),
  ...FUEL.map((f,i)=>({t:f.n,s:'Cây xăng · '+f.a,k:'fuel',c:C_FUEL,go:()=>{grp.fuel.addTo(map);fly(f.c);MK.fuel[i].openPopup()}})),
@@ -1204,8 +1220,9 @@ function clDraw(){CLL.clearLayers();if(!clRes)return;const{osm,tt}=clRes;
 function clInfo(){const el=$('clInfo');if(!clOn){el.hidden=true;return}el.hidden=false;
  if(clBusy&&!clRes){el.innerHTML='<b>Đường cấm, đường đóng</b><br>Đang tải dữ liệu…';return}
  const o=clRes&&clRes.osm,n=o?o.ws.length:0,hd=o?o.ws.filter(w=>w.hard).length:0;
- const ttTxt=!TOMTOM_KEY?'TomTom: chưa có API key nên chưa xem được đóng đường thời gian thực.':!clRes||clRes.ttErr?'TomTom: chưa tải được'+(clRes&&clRes.ttErr?' ('+esc(clRes.ttErr)+')':'')+'.':`TomTom: ${(clRes.tt||[]).length} sự cố đóng đường hoặc công trình đang diễn ra trong phường.`;
- el.innerHTML=`<button class="clx" aria-label="Tắt lớp">×</button><b>Đường cấm, đường đóng trong phường</b><br>${o?`OpenStreetMap${o.snap?' (bản lưu sẵn)':''}: ${n} đoạn${n?` (${hd} cấm hoặc đang thi công, ${n-hd} hạn chế)`:', không thấy đoạn nào bị cấm hay đang thi công'}${o.date?', dữ liệu đến '+clFmtD(o.date):''}.`:'OpenStreetMap: chưa tải được, thử lại sau.'}<br>${ttTxt}<div class="clk"><span><i class="h"></i>Cấm, thi công</span><span><i class="s"></i>Hạn chế</span></div>`;
+ /* 29/12: không hiện chữ kỹ thuật (khoá API, lỗi) cho người xem; lỗi ghi ra console */
+ const ttTxt=!TOMTOM_KEY?'':!clRes||clRes.ttErr?(console.warn('TomTom:',clRes&&clRes.ttErr),''):`Sự cố đóng đường, công trình đang diễn ra: ${(clRes.tt||[]).length}.`;
+ el.innerHTML=`<button class="clx" aria-label="Tắt lớp">×</button><b>Đường cấm, đường đóng trong phường</b><br>${o?`Theo OpenStreetMap${o.snap?' (bản lưu sẵn)':''}: ${n} đoạn${n?` (${hd} cấm hoặc đang thi công, ${n-hd} hạn chế)`:', không thấy đoạn nào bị cấm hay đang thi công'}${o.date?', dữ liệu đến '+clFmtD(o.date):''}.`:'Chưa tải được dữ liệu đường cấm, thử lại sau.'}${ttTxt?'<br>'+ttTxt:''}<div class="clk"><span><i class="h"></i>Cấm, thi công</span><span><i class="s"></i>Hạn chế</span></div>`;
  el.querySelector('.clx').onclick=()=>clToggle(false)}
 async function clToggle(on){clOn=on;$('clBtn').setAttribute('aria-pressed',on);if(!on){CLL.remove();clInfo();return}
  CLL.addTo(map);if(clRes&&Date.now()-clRes.at<36e5){clDraw();clInfo();return}
@@ -2119,7 +2136,7 @@ function detailHTML(v){const p=parkNear(v.c);const t=PDP.getT();const isC=Cv()&&
  let h=`<div class="dm-det">${v.sig&&v.sig.length?`<div class="dm-cm">Món nổi bật: ${esc(v.sig.join(', '))}</div>`:''}<div class="dm-cm">Giờ mở cửa: chưa có trong dữ liệu – kiểm tra trước khi đi.</div>
  <div class="dm-acts">${isC?'':`<button class="dm-btn pri full" data-dm="setc" data-id="${v.id}">${svg('heart')}Chọn làm điểm hẹn (C)</button>`}<button class="dm-btn" data-dm="add" data-id="${v.id}">${svg('plus')}${DM.plan.stops.some(s=>s.id===v.id)?'Đã trong lịch':'Thêm điểm sau'}</button><a class="dm-btn" target="_blank" rel="noopener" href="${PDP.gmap(v.c)}">${svg('nav')}Chỉ đường</a></div>`;
  h+=`<div class="dm-sec" style="margin-top:10px">Trợ lý đỗ xe <small>ô tô · ${hm(t)} ${PDP.DAYN[PDP.getDay()]}</small></div>`;
- h+=`<div class="dm-cm">${p.here?'Trong 200 m quanh đây không có ô đỗ lòng đường hay bãi xe nào trong dữ liệu, nên mặc định <b style="color:#22c55e">đỗ xe tại quán</b>.':p.f?`Ước còn <b style="color:${p.lvl===''?'#22c55e':p.lvl==='mid'?'#f59e0b':'#ef4444'}">~${p.f} chỗ trống</b> trên lòng đường trong ${p.R} m (${p.n} ô hợp lệ).`:'Gần như không có ô đỗ lòng đường hợp lệ trong 250 m.'}</div><div class="dm-pk">`;
+ h+=`<div class="dm-cm">${p.here?'Trong 200 m quanh đây không có ô đỗ lòng đường hay bãi xe nào trong dữ liệu, nên mặc định <b style="color:#22c55e">đỗ xe tại quán</b>.':p.f?`Ước còn <b style="color:${p.lvl===''?'#22c55e':p.lvl==='mid'?'#f59e0b':'#ef4444'}">~${p.f} chỗ trống (ước tính)</b> trên lòng đường trong ${p.R} m (${p.n} ô hợp lệ).`:'Gần như không có ô đỗ lòng đường hợp lệ trong 250 m.'}</div><div class="dm-pk">`;
  p.GR.forEach(g=>{h+=`<button data-dm="go" data-c="${g.c[0]},${g.c[1]}"><span class="dm-P g">P</span><span>${esc(g.road)} · đoạn ${g.seg}</span><em>~${Math.round(g.f)}/${g.n} · ${Math.round(g.d)} m</em></button>`});
  p.lots.slice(0,2).forEach(x=>{h+=`<button data-dm="go" data-c="${x.l.c[0]},${x.l.c[1]}" title="${esc(x.l.fee)}"><span class="dm-P">P</span><span>${esc(x.l.n)}<br><small style="color:var(--mute)">${x.l.k==='free'?'Không thu phí':'Thu phí – '+esc(x.l.fee.split(/[.–(]/)[0].slice(0,46))}</small></span><em>${mTxt(x.d)}</em></button>`});
  if(!p.here&&!p.GR.length&&!p.lots.length)h+=`<div class="dm-note warn">Không có bãi đỗ đã biết trong 800 m. Cân nhắc đi xe máy hoặc taxi.</div>`;
@@ -2127,7 +2144,7 @@ function detailHTML(v){const p=parkNear(v.c);const t=PDP.getT();const isC=Cv()&&
  h+=`</div>${best?`<div class="dm-acts"><a class="dm-btn full" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${best.c[0]},${best.c[1]}&destination=${v.c[0]},${v.c[1]}&travelmode=walking">${svg('walk')}Đi bộ từ chỗ đỗ tới quán</a></div>`:''}
  <div class="dm-note">Số chỗ là ước tính theo mô hình của ứng dụng, không phải cảm biến thực tế. Chưa có biểu giá gửi xe công khai.</div>`;
  const alt=POOL.filter(x=>x.k===v.k&&x.id!==v.id&&dist(x.c,v.c)<1500).map(x=>({x,p:parkNear(x.c)})).filter(o=>o.p.f>p.f+3).sort((a,b)=>(b.x.r||0)-(a.x.r||0)).slice(0,2);
- if(p.lvl&&alt.length)h+=`<div class="dm-cm" style="margin-top:6px">Dễ đỗ hơn gần đây: ${alt.map(o=>`<button class="dm-btn sm" data-dm="sel" data-id="${o.x.id}">${esc(o.x.n.slice(0,24))} · ~${o.p.f} chỗ</button>`).join(' ')}</div>`;
+ if(p.lvl&&alt.length)h+=`<div class="dm-cm" style="margin-top:6px">Dễ đỗ hơn gần đây: ${alt.map(o=>`<button class="dm-btn sm" data-dm="sel" data-id="${o.x.id}">${esc(o.x.n.slice(0,24))} · ước ~${o.p.f} chỗ</button>`).join(' ')}</div>`;
  return h+'</div>'}
 function discHTML(){const R=ranked();const ref=Cv()?'điểm hẹn C':DM.B?'người ấy (B)':DM.A?'vị trí của bạn':'tâm bản đồ';
  const fN=[DM.f.price,DM.f.dist,DM.f.rating,DM.f.atm,DM.f.park].filter(Boolean).length;
@@ -2167,7 +2184,7 @@ function planHTML(){const S=DM.plan.stops;if(!DM.plan.date)DM.plan.date=dateDefa
   if(it.k!=='stop'){h+=`<li><span class="dm-t">${hm((it.t+1440)%1440)}</span><span class="dm-dot" style="--c:${it.k==='home'?CA:CB}"></span><div class="dm-stop"><div class="dm-sn">${it.n}</div><div class="dm-cm">${esc(it.sub)}</div></div></li>`;return}
   const v=it.v,i=it.i;h+=`<li><span class="dm-t">${hm(it.t%1440)}</span><span class="dm-dot" style="--c:${CAT[v.k][1]}"></span><div class="dm-stop"><div class="dm-sn"><span>${i===0?'C · ':(i+1)+'. '}${esc(v.n)}</span><span class="dm-ctl"><button class="dm-ic" data-dm="mv" data-i="${i}" data-d="-1" ${i?'':'disabled'} aria-label="Lên">${svg('up')}</button><button class="dm-ic" data-dm="mv" data-i="${i}" data-d="1" ${i<S.length-1?'':'disabled'} aria-label="Xuống">${svg('down')}</button><button class="dm-ic" data-dm="rm" data-i="${i}" aria-label="Bỏ">${svg('x')}</button></span></div>
   <div class="dm-cm">${CAT[v.k][0]} · ${esc(priceTxt(v))}</div><div class="dm-row" style="align-items:center;margin-top:5px"><select class="dm-sel" data-dm-stay="${i}" style="height:30px;width:auto;font-size:12.5px">${[30,45,60,75,90,120,150,180].map(m=>`<option value="${m}" ${m===it.stay?'selected':''}>Ở lại ${m} phút</option>`).join('')}</select><span class="dm-cm">đến ${hm((it.t+it.stay)%1440)}</span></div>
-  <div class="dm-tags"><span class="dm-tag p ${it.p.lvl}">P ${it.p.here?'đỗ tại quán':it.p.f?'~'+it.p.f+' chỗ trống lúc '+hm(it.t%1440):it.p.lots.length?esc(it.p.lots[0].l.n.slice(0,30))+' · '+mTxt(it.p.lots[0].d):'khó đỗ'}</span></div></div></li>`});
+  <div class="dm-tags"><span class="dm-tag p ${it.p.lvl}">P ${it.p.here?'đỗ tại quán':it.p.f?'~'+it.p.f+' chỗ trống (ước tính) lúc '+hm(it.t%1440):it.p.lots.length?esc(it.p.lots[0].l.n.slice(0,30))+' · '+mTxt(it.p.lots[0].d):'khó đỗ'}</span></div></div></li>`});
  h+=`<li style="min-height:0"><span class="dm-t">${hm(T.end%1440)}</span><span class="dm-dot" style="--c:#6b7280"></span><div class="dm-cm" style="padding-top:2px">Kết thúc buổi hẹn</div></li></ol>`;
  const c=costs();
  h+=`<div class="dm-stats"><div><b>${String(Math.round((T.end-T.start)/6)/10).replace('.',',')} giờ</b><span>tổng thời gian</span></div><div><b>${T.tot.km.toFixed(1).replace('.',',')}</b><span>km${RT.planR&&!RT.planR.real?' (ước)':''}</span></div><div><b>${c.hi?kTxt(c.lo)+'–'+kTxt(c.hi):'–'}</b><span>chi phí 2 người</span></div></div>`;
@@ -2647,7 +2664,7 @@ function slotDetail(btn){const i=+btn.dataset.vd;const T=PDP.TR;const S=T.sets&&
  if(x){x.remove();btn.textContent='Xem chi tiết';return}btn.textContent='Ẩn chi tiết';
  const p=parkNear(v.c);const dA=T.pick?dist(T.pick,v.c):null,dB=T.partner?dist(T.partner,v.c):null;
  x=document.createElement('div');x.className='tcx';
- x.innerHTML=`${dA!=null?`<div>Cách điểm xuất phát: <b>${mTxt(dA)}</b> (đường chim bay)</div>`:''}${dB!=null?`<div>Cách nhà người ấy (B): <b>${mTxt(dB)}</b> (đường chim bay)</div>`:''}<div>Chỗ đỗ ô tô lúc ${hm(PDP.getT())}: <b>${p.here?'đỗ tại điểm đến (200 m quanh đây không có ô đỗ khác)':p.f?'~'+p.f+' chỗ trống trong '+p.R+' m':p.lots.length?'bãi '+esc(p.lots[0].l.n)+' · '+mTxt(p.lots[0].d):'khó đỗ'}</b> <small>(ước tính)</small></div><div><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${v.c[0]},${v.c[1]}">Mở trên Google Maps</a> · <button type="button" class="tlink" data-vfly="${v.c[0]},${v.c[1]}">Xem trên bản đồ</button></div>`;
+ x.innerHTML=`${dA!=null?`<div>Cách điểm xuất phát: <b>${mTxt(dA)}</b> (đường chim bay)</div>`:''}${dB!=null?`<div>Cách nhà người ấy (B): <b>${mTxt(dB)}</b> (đường chim bay)</div>`:''}<div>Chỗ đỗ ô tô lúc ${hm(PDP.getT())}: <b>${p.here?'đỗ tại điểm đến (200 m quanh đây không có ô đỗ khác)':p.f?'~'+p.f+' chỗ trống ước tính trong '+p.R+' m':p.lots.length?'bãi '+esc(p.lots[0].l.n)+' · '+mTxt(p.lots[0].d):'khó đỗ'}</b> <small>(ước tính)</small></div><div><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${v.c[0]},${v.c[1]}">Mở trên Google Maps</a> · <button type="button" class="tlink" data-vfly="${v.c[0]},${v.c[1]}">Xem trên bản đồ</button></div>`;
  btn.closest('.tcb').before(x)}
 document.addEventListener('click',e=>{const f=e.target.closest('[data-vfly]');if(!f)return;const c=f.dataset.vfly.split(',').map(Number);map.flyTo(c,16.5,{duration:.6})});
 
@@ -2955,9 +2972,9 @@ html.dark .trip .rvstep,body.dark .trip .rvstep{background:rgba(255,255,255,.04)
 .trip .rvcal{width:100%;min-height:52px;margin:8px 0 6px;font-size:15.5px}
 .trip .rvsend.rvsm{min-height:48px;font-size:15px;margin-top:10px;animation:none}
 .trip .rvacc .rvsteps{margin-top:4px}.trip .rvmore summary{cursor:pointer;font-size:13px;color:#9d174d;margin-top:6px}
-/* 26/12: font cả web = Times New Roman (máy không có thì Tinos – cùng kích thước, đủ dấu tiếng Việt);
+/* 29/12: font giao diện = Be Vietnam Pro (dễ đọc ở cỡ nhỏ, làm riêng cho tiếng Việt; trước đó 26/12 dùng Times New Roman);
    câu mời sến dùng Dancing Script (có bộ dấu tiếng Việt) */
-:root{--font-main:"Times New Roman",Tinos,Times,"Liberation Serif",serif;--font-love:"Dancing Script","Times New Roman",Tinos,serif}
+:root{--font-main:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--font-love:"Dancing Script","Be Vietnam Pro",cursive}
 html body,html body *:not(svg):not(svg *){font-family:var(--font-main)!important;letter-spacing:0!important}
 .trip .rvhi,.trip .rvwhy,.trip .rvsign,.trip .rvh,.trip .rvdone b{font-family:var(--font-love)!important}
 .trip .rvhi{font-size:22px!important;font-weight:700}.trip .rvwhy{font-size:19px!important;line-height:1.45!important}.trip .rvsign{font-size:19px!important}
@@ -2985,6 +3002,7 @@ html body,html body *:not(svg):not(svg *){font-family:var(--font-main)!important
 @keyframes rvSweep{0%{transform:translateX(-70%)}60%,100%{transform:translateX(70%)}}
 @keyframes rvTw{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
 @media (prefers-reduced-motion:reduce){.trip .rvjack,.trip .rvjack::after,.trip .rvsp{animation:none}}
+.rinfo>.bar,.rinfo>.rlist,.rinfo>.rrule{margin-left:20px;margin-right:20px}.rinfo .bar{display:flex;height:8px;border-radius:99px;overflow:hidden;margin-top:4px;margin-bottom:10px;background:rgba(127,127,127,.15)}.rinfo .bar i{display:block;height:100%}.rli{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px}.rli i{width:10px;height:10px;border-radius:3px;flex:none}.rli span{flex:1}.rrule{padding:6px 0;font-size:14px;line-height:1.45}
 .r.gold{width:100%;table-layout:fixed;font-size:13.5px}.r.gold th:first-child,.r.gold td:first-child{width:44%}.r.gold td{vertical-align:top;overflow-wrap:anywhere}.r.gold td small{display:block;font-size:11.5px;opacity:.7;margin-top:2px;white-space:normal}.r.gold td:nth-child(n+2),.r.gold th:nth-child(n+2){text-align:right;white-space:nowrap}.r.gold a{color:inherit;text-decoration:underline;text-underline-offset:2px}.gold-old{color:#d97706;font-weight:600}
 @media (prefers-reduced-motion:reduce){.trip .rvsend,.trip .rvwarn{animation:none}}
 @media (prefers-reduced-motion:reduce){.trip .rvst,.trip .rvhd .rvh{animation:none}}

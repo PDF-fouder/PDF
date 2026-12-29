@@ -1,7 +1,7 @@
 # Hướng dẫn cho Claude khi sửa kho này
 
 Kho này là trang **Bản đồ đỗ xe phường Phan Đình Phùng, Thái Nguyên**
-(web: https://mrhoangchuyensuachua.github.io/bando-doxe-phandinhphung/). Có **2 người cùng sửa**,
+(web: https://pdf-fouder.github.io/PDF/). Có **2 người cùng sửa**,
 mỗi người dùng Claude của mình. Trả lời người dùng bằng tiếng Việt.
 
 ## 0. Mở đầu mỗi phiên – tự làm, không cần người dùng yêu cầu
@@ -56,8 +56,8 @@ Claude của Kniusocute **chỉ sửa trên bản nháp**. Bản nháp luôn đ�
 (nhánh `main`, cũng là bản đang chạy trên web). Chỉ khi **cả Hoàng và Kniusocute cùng đồng ý** thì bản nháp
 mới được xuất bản (gộp vào `main` + `gh-pages`).
 
-- Bản đã xuất bản (web): `main` + `gh-pages` → https://mrhoangchuyensuachua.github.io/bando-doxe-phandinhphung/
-- Bản nháp chung: `ban-nhap` → xem thử: https://raw.githack.com/MrHoangchuyensuachua/bando-doxe-phandinhphung/ban-nhap/index.html
+- Bản đã xuất bản (web): `main` + `gh-pages` → https://pdf-fouder.github.io/PDF/
+- Bản nháp chung: `ban-nhap` → xem thử: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
   (đổi xong có thể mất vài phút mới thấy bản mới; giữ phím Shift khi tải lại trang)
 - Trạng thái duyệt: file `DUYET.md` trên nhánh `ban-nhap`.
 
@@ -95,13 +95,21 @@ mới được xuất bản (gộp vào `main` + `gh-pages`).
   (trên `main`) ghi số của bản đang chạy trên web; số này hiện trong trang (`<meta name="pdp-version">`).
 - Trước khi gộp bản nháp, bản web đang chạy được **lưu nguyên vẹn** vào thư mục `kỳ lân tái sinh/v<số>/`
   (index.html, invite.html, track.html, ảnh, json) bằng `tools/luu-ban.py`. Mỗi bản cũ vẫn mở được trên web:
-  https://mrhoangchuyensuachua.github.io/bando-doxe-phandinhphung/kỳ%20lân%20tái%20sinh/ (trang mục lục liệt kê mọi bản).
+  https://pdf-fouder.github.io/PDF/kỳ%20lân%20tái%20sinh/ (trang mục lục liệt kê mọi bản).
 - **Không sửa, không xoá** bản nào trong `kỳ lân tái sinh/`; không tự tạo hay đổi `PHIEN-BAN` ngoài lúc xuất bản;
   không đụng tới hai thứ này trên `ban-nhap`.
 - Muốn quay về bản cũ: không chép đè. Mở bản cũ để xem, rồi làm thay đổi như bình thường (bản nháp → 2 người duyệt → xuất bản phiên bản mới).
 
 **Áp dụng cho mọi thay đổi** – bản đồ, dữ liệu, và cả quy tắc này (`CLAUDE.md`, `.github/`).
 Chỉ riêng việc giữ chỗ (`DANG-SUA.md`) và ghi `Người chờ` là làm thẳng trên `main`.
+
+## 1d. Ghi chú kho mã (29/12/2026)
+
+- Kho mã đã chuyển sang **github.com/PDF-fouder/PDF** (tên cũ `MrHoangchuyensuachua/bando-doxe-phandinhphung`, địa chỉ web cũ trả 404).
+  Web: https://pdf-fouder.github.io/PDF/ · bản nháp: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
+- Nhánh `du-lieu` chỉ chứa `gia-vang.json` do GitHub Action `gia-vang.yml` ghi lại 30 phút/lần; không sửa tay.
+- Theo báo cáo kiểm thử 28/12: khi sửa lỗi không thêm `!important`, khối `<style>` mới hay `catch` rỗng (bắt lỗi thì ghi ra console);
+  không đưa chữ kỹ thuật (khoá API, "gửi Claude"…) lên giao diện; số chỗ trống luôn ghi rõ là ước tính.
 
 ## 2. Cấu trúc
 
