@@ -16,7 +16,7 @@ Xem bản nháp: https://raw.githack.com/MrHoangchuyensuachua/bando-doxe-phandin
 
 ## Duyệt
 
-- Hoàng: ⏳ chưa duyệt
+- Hoàng: ✅ đồng ý · 29/12 11:09 (gồm cả bảng giá vàng)
 - Kniusocute: ⏳ chưa duyệt
 
 <!--
