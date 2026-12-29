@@ -1,9 +1,9 @@
 # Trạng thái sửa bản đồ
 
 Trạng thái: ĐANG SỬA
-Người sửa: Kniusocute
-Bắt đầu: 2026-12-29 13:46
-Đang sửa phần: Hẹn hò – tinh giản màn chọn quán của người nhận
+Người sửa: Hoàng
+Bắt đầu: 29/12/2026 14:10
+Đang sửa phần: Sửa lỗi trọng yếu theo báo cáo kiểm thử (Tổng quan, tìm kiếm, giá xăng, nhãn ước tính, chữ kỹ thuật, font, link kho mới, Gmail trong link) (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
