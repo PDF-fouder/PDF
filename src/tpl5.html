@@ -3174,6 +3174,87 @@ html body .trip .rvmail button,html body .trip .rvcal{min-height:var(--c-ctl)!im
 html body .trip .rvbig button{white-space:nowrap}
 @media (max-width:440px){html body .trip .rvbig{display:grid!important;grid-template-columns:1fr!important}html body .trip .rvbig button{justify-content:flex-start!important;padding:0 14px!important}}
 @media (max-width:380px){html body .trip{--c-fs:14.5px}html body .trip .tchips[data-name=who] button{min-height:60px!important;font-size:14px!important}}
+/* ---------- 29/12 · Kniusocute: thư mời bên người nhận – thiệp kem hồng (Romantic Minimalism) ---------- */
+html body .trip .ivwrap{--ivp:#E83E91;--ivp2:#c2185b;--ivbg:#fff6f9;--ivink:#3a1b29;--ivmu:#7d5566;--ivln:rgba(232,62,145,.16);padding:14px 14px 0!important;background:none!important;display:flex;flex-direction:column}
+html body .trip .ivwrap>.ivc{flex:1 0 auto}
+html body .trip .ivc,html body .trip .ivc *:not(svg):not(svg *),html body .trip .ivfoot,html body .trip .ivfoot *:not(svg):not(svg *){font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif!important}
+html body .trip .ivc{position:relative;background:var(--ivbg);color:var(--ivink);border:1px solid rgba(232,62,145,.22);border-bottom:0;border-radius:22px 22px 0 0;padding:34px 18px 14px;box-shadow:0 10px 30px -12px rgba(232,62,145,.35)}
+html body .trip .ivin{animation:ivIn .28s var(--ease) both}
+@keyframes ivIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+html body .trip .ivenv{position:absolute;top:-22px;left:50%;width:64px;height:44px;margin-left:-32px;border-radius:10px;background:linear-gradient(180deg,#ffe3ee,#ffd0e2);box-shadow:0 6px 14px -4px rgba(232,62,145,.45);display:grid;place-items:center;transform:rotate(-6deg)}
+html body .trip .ivenv::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(155deg,transparent 49%,rgba(232,62,145,.25) 50%,transparent 51%),linear-gradient(-155deg,transparent 49%,rgba(232,62,145,.25) 50%,transparent 51%)}
+html body .trip .ivenv i{position:relative;font-style:normal;color:var(--ivp);font-size:20px;line-height:1}
+html body .trip .ivc h2.ivt{margin:0;text-align:center;font-family:var(--font-love)!important;font-weight:700;font-size:27px;line-height:1.2;color:var(--ivp)}
+html body .trip .ivc p.ivm{margin:8px 4px 16px;text-align:center;font-family:var(--font-love)!important;font-size:20px;line-height:1.35;color:var(--ivink)}
+html body .trip .ivi{border:1px solid var(--ivln);border-radius:16px;background:#fff;padding:2px 12px}
+html body .trip .ivr{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--ivln)}
+html body .trip .ivr:last-child{border-bottom:0}
+html body .trip .ivic{width:22px;height:22px;flex:none;fill:var(--ivp)}
+html body .trip .ivrv{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+html body .trip .ivrv small{font-size:12.5px;color:var(--ivmu)}
+html body .trip .ivrv b{font-size:15.5px;font-weight:600;color:var(--ivink);line-height:1.3}
+html body .trip .ivrs{font-size:12.5px;color:var(--ivmu)}
+html body .trip .ivmu{color:var(--ivmu);font-weight:500}
+html body .trip .ivchg{flex:none;border:1px solid rgba(232,62,145,.45);background:#fff;color:var(--ivp2);border-radius:12px;padding:6px 10px;font-size:12.5px;font-weight:600;line-height:1.25;text-align:center;cursor:pointer;min-height:36px}
+html body .trip .ivchg.sm{padding:4px 10px;min-height:32px}
+html body .trip .ivchg:active{transform:scale(.97)}
+html body .trip .ivit{padding:0 0 10px 34px;border-bottom:1px solid var(--ivln);font-size:12.5px;color:var(--ivmu)}
+html body .trip .ivask{margin-top:12px;padding:12px;border-radius:14px;background:#fff;border:1px dashed rgba(232,62,145,.45)}
+html body .trip .ivask p{margin:0 0 10px;font-size:13.5px;color:var(--ivmu)}html body .trip .ivask p b{color:var(--ivink)}
+html body .trip .ivask .rvbig button{background:#fff!important;color:var(--ivp2)!important;border:1px solid rgba(232,62,145,.35)!important}
+html body .trip .ivask .rvq input{background:#fff!important;color:var(--ivink)!important;border:1px solid var(--ivln)!important}
+html body .trip .ivask .rvlnk{color:var(--ivmu)!important}
+html body .trip .ivn{margin-top:14px}
+html body .trip .ivn h5{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ivp2)}
+html body .trip .ivn p{margin:2px 0;font-size:14.5px;color:var(--ivink)}
+/* chân thiệp: luôn thấy nút, nối liền với thiệp */
+html body .trip .ivfoot{margin:0 14px 12px!important;padding:6px 18px 12px!important;background:var(--ivbg,#fff6f9)!important;border:1px solid rgba(232,62,145,.22);border-top:0;border-radius:0 0 22px 22px;display:flex;flex-direction:column;gap:8px;box-shadow:0 14px 30px -14px rgba(232,62,145,.4)!important}
+html body .trip .ivfoot::before{display:none!important}
+html body .trip .ivcta{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border:0;border-radius:16px;background:#E83E91;color:#fff;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px -6px rgba(232,62,145,.7);transition:transform .15s var(--ease),opacity .2s}
+html body .trip .ivcta svg{width:18px;height:18px;fill:#fff}
+html body .trip .ivcta:active{transform:scale(.98)}
+html body .trip .ivcta.off,html body .trip .ivcta[aria-disabled]{opacity:.55}
+html body .trip .ivsec{min-height:46px;border:1.5px solid rgba(232,62,145,.55);border-radius:16px;background:transparent;color:#c2185b;font-size:15px;font-weight:600;cursor:pointer}
+html body .trip .ivend{margin:2px 0 0;text-align:center;font-size:12.5px;color:#7d5566}
+html body .trip .ivlinks{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+html body .trip .ivlinks button{border:0;background:none;color:#7d5566;font-size:12.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px}
+/* màn chọn quán */
+html body .trip .ivp{padding:16px 14px 12px}
+html body .trip .ivph{display:flex;align-items:flex-start;gap:6px;margin-bottom:12px}
+html body .trip .ivph>div{flex:1;text-align:center;padding-right:34px}
+html body .trip .ivc .ivph h2.ivt{font-size:25px}
+html body .trip .ivsub{margin:4px 0 0;font-size:14px;color:var(--ivmu)}
+html body .trip .ivib{width:34px;height:34px;flex:none;border:0;border-radius:50%;background:rgba(232,62,145,.1);display:grid;place-items:center;cursor:pointer}
+html body .trip .ivib svg{width:20px;height:20px;fill:var(--ivp2)}
+html body .trip .ivq{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:14px;background:#fff;border:1px solid var(--ivln);margin-bottom:10px}
+html body .trip .ivq svg{width:18px;height:18px;fill:var(--ivmu);flex:none}
+html body .trip .ivq input{flex:1;min-width:0;border:0!important;background:none!important;color:var(--ivink)!important;font-size:15px!important;height:40px!important;padding:0!important;outline:none}
+html body .trip .ivmap{height:170px;border-radius:16px;overflow:hidden;border:1px solid var(--ivln);background:#ece7ea}
+html body .trip .ivmap .leaflet-control-attribution{font-size:9px}
+.ivpin{width:24px;height:30px;background:#E83E91;border:2px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.ivpin.on{width:34px;height:40px;display:grid;place-items:center;color:#fff;font-size:16px}
+html body .trip .ivlh{display:flex;align-items:center;gap:6px;margin:14px 0 4px;font-size:14px;font-weight:600;color:var(--ivink)}
+html body .trip .ivlh svg{width:16px;height:16px;fill:var(--ivp)}
+html body .trip .ivl{list-style:none;margin:0;padding:0}
+html body .trip .ivl li+li{border-top:1px solid var(--ivln)}
+html body .trip .ivli{display:flex;align-items:center;gap:12px;width:100%;padding:9px 2px;border:0;background:none;text-align:left;cursor:pointer;border-radius:12px}
+html body .trip .ivli.on{background:rgba(232,62,145,.08)}
+html body .trip .ivth{width:46px;height:46px;flex:none;border-radius:12px;background:#ffe3ee;display:grid;place-items:center;font-size:22px}
+html body .trip .ivlt{flex:1;min-width:0;display:flex;flex-direction:column}
+html body .trip .ivlt b{font-size:15px;color:var(--ivink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .trip .ivlt small{font-size:12.5px;color:var(--ivmu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .trip .ivplus{width:32px;height:32px;flex:none;border-radius:50%;background:#E83E91;display:grid;place-items:center}
+html body .trip .ivplus svg{width:18px;height:18px;fill:#fff}
+html body .trip .ivli.on .ivplus{background:#c2185b}
+html body .trip .ivempty{padding:14px 4px;font-size:13.5px;color:var(--ivmu)}
+html body .trip .ivf{margin-top:10px;border-top:1px solid var(--ivln);padding-top:8px}
+html body .trip .ivf summary{font-size:13.5px;font-weight:600;color:var(--ivp2);cursor:pointer;padding:6px 0}
+html body .trip .ivf .rvs h6{color:var(--ivmu)!important}
+html body .trip .ivf .tchips button{background:#fff!important;color:var(--ivink)!important;border:1px solid var(--ivln)!important}
+html body .trip .ivf .tchips button[aria-pressed=true]{background:#ffe3ee!important;border-color:#E83E91!important;color:#c2185b!important}
+html body .trip .ivjk{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;min-height:40px;border:0;background:none;color:var(--ivp2);font-size:14px;font-weight:600;cursor:pointer}
+html body .trip .ivjk svg{width:16px;height:16px;fill:currentColor}
+@media (prefers-reduced-motion:reduce){html body .trip .ivin{animation:none}}
 </style>
 <script>
 /* 16/12: nút "Hôm nay Chơi zì" nổi phía trên bản đồ (máy tính), thay cho mục trên thanh ngang; bấm = bấm mục cũ */

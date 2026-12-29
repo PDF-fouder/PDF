@@ -9,6 +9,11 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2026-12-29 13:55 · Kniusocute
+- [Bản nháp] Thư mời bên người nhận làm lại thành một tấm thiệp kem hồng: phong bì nhỏ ở trên, tiêu đề "Có người muốn hẹn bạn đi chơi!", lời nhắn, rồi các dòng Thời gian · Địa điểm · Chi phí dự kiến · Đón bạn có biểu tượng, cuối cùng là "Lưu ý nhỏ" (món người ấy không ăn, phong cách món người ấy thích). Thay cho các bước đánh số nhiều khung viền.
+- Hai nút ở cuối luôn thấy: "♡ Đồng ý đi cùng mình" (nếu người gửi đã chọn sẵn quán thì bấm một lần là đồng ý luôn) và "Để mình suy nghĩ thêm" (đóng thư, mở lại link lúc nào cũng được). Chưa có chỗ đón thì khung chọn chỗ đón hiện ngay trong thiệp.
+- Cạnh địa điểm có nút nhỏ "Mình muốn đi chỗ khác ♡" mở màn "Bạn muốn đi đâu nhỉ? ♡": ô tìm quán, bản đồ nhỏ có ghim, danh sách gợi ý theo đúng bộ lọc của vòng quay (bấm + để chọn), lọc theo món, vẫn có thể để máy quay jackpot; nút "Xác nhận địa điểm này" quay về thiệp.
+
 ## 2026-12-29 11:30 · Kniusocute
 - [Bản nháp] Bảng Chơi zì và thư mời: nút và chữ đồng nhất – mọi ô lựa chọn cao như nhau, nút/ô nhập cùng một cỡ, nút chính cuối bảng cùng một cỡ; chữ trong nút to hơn (15px), cùng bo góc.
 - Ô "Đi với ai" thấp lại, chữ to hơn; "Ăn uống / Cà phê / Vui chơi" chia đều 3 cột. Thư mời trên điện thoại: "Chỗ tôi đang đứng" và "Chạm chọn trên bản đồ" xếp thành 2 hàng ngang, chữ không bị xuống dòng.

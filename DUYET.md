@@ -14,6 +14,7 @@ Xem bản nháp: https://raw.githack.com/MrHoangchuyensuachua/bando-doxe-phandin
 - 29/12 · Hoàng: mục Xăng & sạc thêm bảng giá vàng 9999 (BTMC, PNJ, Kim Tín – khu vực Thái Nguyên), tự cập nhật 30 phút/lần bằng GitHub Action (nhánh du-lieu).
 - 29/12 · Kniusocute: Hẹn hò – người gửi chọn "Để người ấy chọn" hoặc "Tôi chọn sẵn" quán; người nhận thấy quán chọn sẵn, đồng ý hoặc tự chọn quán khác
 - 29/12 · Kniusocute: bảng Chơi zì và thư mời – cỡ nút, cỡ chữ, bo góc thống nhất, gọn hơn
+- 29/12 · Kniusocute: thư mời bên người nhận – giao diện thiệp kem hồng, nút Đồng ý / Để mình suy nghĩ thêm, màn "Bạn muốn đi đâu nhỉ?" (tìm quán, bản đồ nhỏ, danh sách gợi ý)
 
 ## Duyệt
 
