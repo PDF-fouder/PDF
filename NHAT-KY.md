@@ -9,6 +9,11 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2026-12-29 14:15 · Kniusocute
+- [Bản nháp] Màn "Bạn muốn đi đâu nhỉ? ♡" gọn hơn: tiêu đề và ô tìm luôn ở trên khi cuộn; bản đồ thấp lại (có nút Phóng to / Thu nhỏ); mặc định chỉ 3 quán "Gợi ý dành cho hai bạn ♡", bấm "Xem tất cả địa điểm" mở danh sách cuộn riêng, "Thu gọn" để đóng.
+- Mỗi quán chỉ còn tên, loại món, giá, khoảng cách và nút tròn: chưa chọn là "+" hồng, đang chọn là dấu ✓ màu đậm, cả dòng nền hồng đậm hơn; chỉ chọn được một quán.
+- "Công cụ chọn địa điểm" gom lại: "Bộ lọc địa điểm" đóng/mở được (ghi đang lọc mấy mục) và nút riêng "✨ Để máy quay jackpot giúp mình". Nút "Xác nhận địa điểm này" luôn ở đáy, ghi tên quán đang chọn, mờ khi chưa chọn.
+
 ## 2026-12-29 13:55 · Kniusocute
 - [Bản nháp] Thư mời bên người nhận làm lại thành một tấm thiệp kem hồng: phong bì nhỏ ở trên, tiêu đề "Có người muốn hẹn bạn đi chơi!", lời nhắn, rồi các dòng Thời gian · Địa điểm · Chi phí dự kiến · Đón bạn có biểu tượng, cuối cùng là "Lưu ý nhỏ" (món người ấy không ăn, phong cách món người ấy thích). Thay cho các bước đánh số nhiều khung viền.
 - Hai nút ở cuối luôn thấy: "♡ Đồng ý đi cùng mình" (nếu người gửi đã chọn sẵn quán thì bấm một lần là đồng ý luôn) và "Để mình suy nghĩ thêm" (đóng thư, mở lại link lúc nào cũng được). Chưa có chỗ đón thì khung chọn chỗ đón hiện ngay trong thiệp.

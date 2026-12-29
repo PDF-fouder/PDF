@@ -15,6 +15,7 @@ Xem bản nháp: https://raw.githack.com/MrHoangchuyensuachua/bando-doxe-phandin
 - 29/12 · Kniusocute: Hẹn hò – người gửi chọn "Để người ấy chọn" hoặc "Tôi chọn sẵn" quán; người nhận thấy quán chọn sẵn, đồng ý hoặc tự chọn quán khác
 - 29/12 · Kniusocute: bảng Chơi zì và thư mời – cỡ nút, cỡ chữ, bo góc thống nhất, gọn hơn
 - 29/12 · Kniusocute: thư mời bên người nhận – giao diện thiệp kem hồng, nút Đồng ý / Để mình suy nghĩ thêm, màn "Bạn muốn đi đâu nhỉ?" (tìm quán, bản đồ nhỏ, danh sách gợi ý)
+- 29/12 · Kniusocute: màn chọn quán của người nhận gọn hơn – 3 gợi ý + Xem tất cả, bản đồ nhỏ, nút chọn rõ, bộ lọc và jackpot gom vào Công cụ chọn địa điểm, nút xác nhận luôn ở đáy
 
 ## Duyệt
 

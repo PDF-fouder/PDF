@@ -158,7 +158,7 @@ const IVI={cal:'M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0
  car:'M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11a2 2 0 0 1 2 2v5h-2v2h-2.5v-2h-9v2H5v-2H3v-5a2 2 0 0 1 2-2zm2.1 0h9.8l-1.1-3.5a.7.7 0 0 0-.7-.5H8.9a.7.7 0 0 0-.7.5z',
  srch:'M10 2a8 8 0 0 1 6.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z',
  back:'M15.4 6.4 14 5l-7 7 7 7 1.4-1.4L9.8 12z',x:'M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z',
- plus:'M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z',ok:'M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L21 7.5 19.6 6z',spark:'M9.5 2l1.7 4.6a3 3 0 0 0 1.8 1.8L17.5 10l-4.5 1.6a3 3 0 0 0-1.8 1.8L9.5 18l-1.7-4.6a3 3 0 0 0-1.8-1.8L1.5 10l4.5-1.6a3 3 0 0 0 1.8-1.8z',
+ plus:'M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z',filt:'M3 5h18v2l-7 7v5l-4 2v-7L3 7z',ok:'M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L21 7.5 19.6 6z',spark:'M9.5 2l1.7 4.6a3 3 0 0 0 1.8 1.8L17.5 10l-4.5 1.6a3 3 0 0 0-1.8 1.8L9.5 18l-1.7-4.6a3 3 0 0 0-1.8-1.8L1.5 10l4.5-1.6a3 3 0 0 0 1.8-1.8z',
  heart:'M12 21s-7.5-4.6-9.6-9.3C.9 8.4 3 4.5 6.7 4.5c2 0 3.4 1.1 5.3 3 1.9-1.9 3.3-3 5.3-3 3.7 0 5.8 3.9 4.3 7.2C19.5 16.4 12 21 12 21z'};
 const ivS=(k,c)=>`<svg class="${c||''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IVI[k]}"/></svg>`;
 const KEM={viet:'🍜',han:'🍲',nhat:'🍣',thai:'🌶️',trung:'🥟',au:'🍔',chay:'🥗'};
@@ -166,20 +166,26 @@ const vEmo=v=>v.k==='food'?(KEM[v.cu]||'🍽️'):v.k==='cafe'?'☕':v.k==='cine
 /* danh sách gợi ý: dùng đúng bộ lọc của vòng quay (buildPool); có chữ tìm thì tìm theo tên trong cùng loại địa điểm */
 function rvList(){const q=(TR.rvQ||'').trim().toLowerCase();
  if(q){const nq=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase();const qq=nq(q);return VEN.filter(v=>kindOk(v,TR.first)&&nq(v.n).includes(qq)).slice(0,12)}
- const P=buildPool();return [...P.full,...P.sug].sort((a,b)=>(b.r||0)*Math.log10((b.rc||1)+1)-(a.r||0)*Math.log10((a.rc||1)+1)).slice(0,8)}
+ const P=buildPool();return [...P.full,...P.sug].sort((a,b)=>(b.r||0)*Math.log10((b.rc||1)+1)-(a.r||0)*Math.log10((a.rc||1)+1)).slice(0,20)}
 function rvPickHTML(){const L2=rvList();TR.rvL=L2;const sel=TR.rvSel;
  return `<div class="thead rvhd"><div class="thtx"><h3>${rvTh()==='letter'?'Thư mời':'Lời mời nhỏ'} <span class="rvh" aria-hidden="true">♥</span></h3></div><button class="tclose" id="tClose" aria-label="Đóng">${ivS('x')}</button></div>
  <div class="tbody rv ivwrap"><section class="ivc ivp ivin">
-  <div class="ivph"><button type="button" class="ivib" id="tRvPickBack" aria-label="Quay lại thư mời">${ivS('back')}</button><div><h2 class="ivt">Bạn muốn đi đâu nhỉ? ♡</h2><p class="ivsub">Chọn một nơi mà cả hai sẽ thích nhé!</p></div></div>
-  <label class="ivq">${ivS('srch')}<input id="rvQ" type="search" autocomplete="off" placeholder="Tìm quán ăn, địa điểm…" value="${esc(TR.rvQ||'')}" aria-label="Tìm quán ăn, địa điểm"></label>
-  <div class="ivmap" id="rvMap" aria-label="Bản đồ các quán gợi ý"></div>
-  <h4 class="ivlh">${ivS('spark')}${TR.rvQ?'Kết quả tìm':'Gợi ý địa điểm phù hợp'}</h4>
-  <ul class="ivl" id="rvL">${rvLi(L2,sel)}</ul>
-  ${TR.first==='food'?`<details class="ivf"><summary>Lọc theo món · món bạn không ăn được</summary>${rvOpts()}</details>`:''}
-  <button type="button" class="ivjk" id="tSpin">${ivS('spark')}Hoặc để máy quay jackpot giúp</button>
+  <div class="ivtop"><div class="ivph"><button type="button" class="ivib" id="tRvPickBack" aria-label="Quay lại thư mời">${ivS('back')}</button><div><h2 class="ivt">Bạn muốn đi đâu nhỉ? ♡</h2></div></div>
+  <label class="ivq">${ivS('srch')}<input id="rvQ" type="search" autocomplete="off" placeholder="Tìm quán ăn, địa điểm…" value="${esc(TR.rvQ||'')}" aria-label="Tìm quán ăn, địa điểm"></label></div>
+  <div class="ivmap${TR.rvBig?' big':''}" id="rvMap" aria-label="Bản đồ các quán gợi ý"><button type="button" class="ivmx" id="rvMapX" aria-label="${TR.rvBig?'Thu nhỏ bản đồ':'Phóng to bản đồ'}">${TR.rvBig?'Thu nhỏ':'Phóng to'}</button></div>
+  <h4 class="ivlh" id="rvLh">${TR.rvQ?'Kết quả tìm':'Gợi ý dành cho hai bạn ♡'}</h4>
+  <div id="rvLw">${rvLw()}</div>
+  <div class="ivtools"><h5>Công cụ chọn địa điểm</h5>
+   ${TR.first==='food'?`<details class="ivf"${TR.rvF?' open':''}><summary><span>${ivS('filt')}Bộ lọc địa điểm</span><small>${rvFsum()}</small></summary>${rvOpts()}</details>`:''}
+   <button type="button" class="ivjk" id="tSpin">${ivS('spark')}<span><b>Để máy quay jackpot giúp mình</b><small>Quay ngẫu nhiên trong các quán hợp bộ lọc</small></span></button></div>
  </section></div>
- <div class="tfoot ivfoot"><button type="button" class="ivcta" id="tRvPickOk"${sel?'':' aria-disabled="true"'}>${ivS('ok')}Xác nhận địa điểm này</button></div>`}
-const rvLi=(L2,sel)=>L2.length?L2.map((v,i)=>{const on=sel&&sel.n===v.n;return `<li><button type="button" class="ivli${on?' on':''}" data-rvsel="${i}" aria-pressed="${!!on}"><span class="ivth" aria-hidden="true">${vEmo(v)}</span><span class="ivlt"><b>${esc(v.n)}</b><small>${esc(vSub(v))}</small></span><span class="ivplus">${ivS(on?'ok':'plus')}</span></button></li>`}).join(''):`<li class="ivempty">${TR.rvQ?'Không thấy quán nào tên như vậy – thử gõ ngắn hơn nhé.':'Chưa có quán khớp – thử bỏ bớt bộ lọc món.'}</li>`;
+ <div class="tfoot ivfoot ivpf"><p class="ivsel" id="rvSelT">${sel?`Đã chọn: <b>${esc(sel.n)}</b>`:'Chạm + để chọn một quán'}</p><button type="button" class="ivcta" id="tRvPickOk"${sel?'':' aria-disabled="true"'}>${ivS('ok')}Xác nhận địa điểm này</button></div>`}
+/* danh sách: mặc định 3 quán, "Xem tất cả" mở vùng cuộn riêng */
+function rvLw(){const L2=TR.rvL||[],all=TR.rvAll||!!TR.rvQ,si=TR.rvSel?L2.findIndex(v=>v.n===TR.rvSel.n):-1;
+ let show=all?L2:L2.slice(0,3);if(!all&&si>2)show=[...L2.slice(0,2),L2[si]];
+ return `<ul class="ivl${all&&L2.length>3?' all':''}" id="rvL">${rvLi(show,TR.rvSel,L2)}</ul>${!TR.rvQ&&L2.length>3?`<button type="button" class="ivmore" id="rvAll">${all?'Thu gọn':`Xem tất cả địa điểm (${L2.length})`}</button>`:''}`}
+const rvFsum=()=>{const n=(TR.cuAny?0:(TR.cu||[]).length)+(TR.dishAny?0:(TR.dish||[]).length)+(TR.avoid||[]).length;return n?`Đang lọc ${n} mục`:'Món, phong cách, món không ăn được'};
+const rvLi=(L2,sel,FULL)=>L2.length?L2.map(v=>{const on=sel&&sel.n===v.n,i=(FULL||L2).indexOf(v);return `<li><button type="button" class="ivli${on?' on':''}" data-rvsel="${i}" aria-pressed="${!!on}" aria-label="${on?'Đã chọn':'Chọn'} ${esc(v.n)}"><span class="ivth" aria-hidden="true">${vEmo(v)}</span><span class="ivlt"><b>${esc(v.n)}</b><small>${esc(vSub(v))}</small></span><span class="ivplus">${ivS(on?'ok':'plus')}</span></button></li>`}).join(''):`<li class="ivempty">${TR.rvQ?'Không thấy quán nào tên như vậy – thử gõ ngắn hơn nhé.':'Chưa có quán khớp – thử bỏ bớt bộ lọc món.'}</li>`;
 function rvOpts(){const f=TR.first;const ANY=[['_any','Zì cũng đượt']];
  return `${f==='food'?`<div class="rvs"><h6>Phong cách món bạn thích</h6>${chipRow('cu',[...ANY,...Object.entries(CUN)],TR.cuAny?['_any']:TR.cu,1)}</div><div class="rvs"><h6>Bạn thèm món gì?</h6>${chipRow('dish',[...ANY,...['Lẩu','Nướng','Hải sản','Gà','Bò','Dê','Cá','Phở','Bún/miến','Cơm/món Việt','Buffet','Pizza/mì Ý','Sushi','Ăn vặt'].map(x=>[x,x])],TR.dishAny?['_any']:TR.dish,1)}</div><div class="rvs"><h6>Bạn không ăn được</h6>${chipRow('avoid',AVL,TR.avoid,1)}</div>`:''}`}
 function rvCardHTML(){const f=TR.first,w=TR.when,th=rvTh(),done=rvDone(),P=TR.partner,ask=!!TR.needB&&!P&&!TR.noPick;
@@ -222,12 +228,15 @@ function rvMapInit(){const el=$('rvMap');if(!el||el._m)return;if(RVM){try{RVM.re
  const m=L.map(el,{zoomControl:false,attributionControl:true,scrollWheelZoom:false,tap:true});el._m=1;RVM=m;
  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:16,maxZoom:19,attribution:'© Esri'}).addTo(m);
  m._g=L.layerGroup().addTo(m);rvMapDraw();setTimeout(()=>m.invalidateSize(),60)}
-function rvMapDraw(){const m=RVM;if(!m||!m._g)return;m._g.clearLayers();const L2=TR.rvL||[],sel=TR.rvSel,B=[];
+function rvMapDraw(){const m=RVM;if(!m||!m._g)return;m._g.clearLayers();const L2=TR.rvL||[],sel=TR.rvSel,B=[];const vis=TR.rvAll||TR.rvQ?null:new Set([...L2.slice(0,3),...(sel?[sel]:[])].map(v=>v.n));
  const me=TR.partner||null;if(me){L.circleMarker(me,{radius:7,color:'#fff',weight:2,fillColor:'#1689E8',fillOpacity:1}).bindTooltip('Chỗ đón bạn').addTo(m._g);B.push(me)}
- L2.forEach((v,i)=>{const on=sel&&sel.n===v.n;const ic=L.divIcon({className:'',iconSize:on?[34,40]:[24,30],iconAnchor:on?[17,40]:[12,30],html:`<div class="ivpin${on?' on':''}">${on?'♥':''}</div>`});
+ L2.forEach((v,i)=>{if(vis&&!vis.has(v.n))return;const on=sel&&sel.n===v.n;const ic=L.divIcon({className:'',iconSize:on?[34,40]:[24,30],iconAnchor:on?[17,40]:[12,30],html:`<div class="ivpin${on?' on':''}">${on?'♥':''}</div>`});
   L.marker(v.c,{icon:ic,title:v.n,zIndexOffset:on?1000:0}).on('click',()=>rvSelect(i)).addTo(m._g);B.push(v.c)});
  if(B.length){if(sel&&!m._fit)m.setView(sel.c,15);else m.fitBounds(L.latLngBounds(B),{padding:[22,22],maxZoom:15})}}
-function rvSelect(i){const v=(TR.rvL||[])[i];if(!v)return;TR.rvSel=TR.rvSel&&TR.rvSel.n===v.n?null:v;const l=$('rvL');if(l)l.innerHTML=rvLi(TR.rvL,TR.rvSel);const b=$('tRvPickOk');if(b)b.toggleAttribute('aria-disabled',!TR.rvSel);rvMapDraw();if(TR.rvSel&&RVM)RVM.panTo(TR.rvSel.c)}
+function rvLRe(){const w=$('rvLw'),l=$('rvL'),sc=l?l.scrollTop:0;if(w)w.innerHTML=rvLw();const l2=$('rvL');if(l2)l2.scrollTop=sc;const h=$('rvLh');if(h)h.textContent=TR.rvQ?'Kết quả tìm':'Gợi ý dành cho hai bạn ♡'}
+function rvSelect(i){const v=(TR.rvL||[])[i];if(!v)return;TR.rvSel=TR.rvSel&&TR.rvSel.n===v.n?null:v;rvLRe();const b=$('tRvPickOk');if(b)b.toggleAttribute('aria-disabled',!TR.rvSel);const st=$('rvSelT');if(st)st.innerHTML=TR.rvSel?`Đã chọn: <b>${esc(TR.rvSel.n)}</b>`:'Chạm + để chọn một quán';rvMapDraw();if(TR.rvSel&&RVM)RVM.panTo(TR.rvSel.c)}
+/* đổi bộ lọc trong màn chọn quán → cập nhật danh sách, ghim, dòng tóm tắt */
+document.addEventListener('click',e=>{if(e.target.closest('.ivf .tchips button'))setTimeout(()=>{if(!TR.rvPick)return;TR.rvL=rvList();rvLRe();rvMapDraw();const sm=document.querySelector('.ivf summary small');if(sm)sm.textContent=rvFsum()},0)});
 new MutationObserver(()=>{if($('rvMap'))rvMapInit();else if(RVM){try{RVM.remove()}catch(_){}RVM=null}}).observe($('trip'),{childList:true});
 function pvFind(){const p=TR.preV;if(!p)return null;return NML().find(x=>x&&x.n===p.n&&x.c&&dist(x.c,p.c)<120)||null}
 function rvHTML(){const f=TR.first,w=TR.when,th=rvTh(),done=rvDone(),P=TR.partner,ask=!!TR.needB&&!P&&!TR.noPick;
@@ -525,6 +534,9 @@ document.addEventListener('click',async e=>{const t=e.target;
  if(t.closest('#rvAskGo')){toast('Chọn chỗ đón bạn trước đã nhé');const s=$('rvS1');if(s)s.scrollIntoView({block:'center',behavior:'smooth'});return}
  if(t.closest('[data-rvpick]')){if(TR.needB&&!TR.partner&&!TR.noPick){toast('Chọn chỗ đón bạn trước đã nhé');const s=$('rvS1');if(s)s.scrollIntoView({block:'center',behavior:'smooth'});return}TR.rvPick=true;TR.rvSel=null;TR.rvQ='';reTrip();return}
  if(t.closest('#tRvPickBack')){TR.rvPick=false;reTrip();return}
+ if(t.closest('#rvAll')){TR.rvAll=!TR.rvAll;rvLRe();rvMapDraw();return}
+ if(t.closest('#rvMapX')){e.stopPropagation();TR.rvBig=!TR.rvBig;const m=$('rvMap'),b=$('rvMapX');if(m)m.classList.toggle('big',TR.rvBig);if(b){b.textContent=TR.rvBig?'Thu nhỏ':'Phóng to';b.setAttribute('aria-label',TR.rvBig?'Thu nhỏ bản đồ':'Phóng to bản đồ')}setTimeout(()=>{if(RVM){RVM.invalidateSize();rvMapDraw()}},280);return}
+ if(t.closest('.ivf summary')){setTimeout(()=>{const d=document.querySelector('.ivf');TR.rvF=!!(d&&d.open)},0)}
  {const rs=t.closest('[data-rvsel]');if(rs){rvSelect(+rs.dataset.rvsel);return}}
  if(t.closest('#tRvPickOk')){const v=TR.rvSel;if(!v){toast('Chạm chọn một quán trong danh sách trước nhé');return}TR.rvPick=false;TR.preSkip=true;chooseVenue(v);reTrip();return}
  if(t.closest('#tSend')){if(!TR.pick){toast('Chọn điểm xuất phát (A) trước đã');return}if(TR.pickBy==='me'&&!TR.preV){toast('Quay chọn quán trước đã');return}
@@ -566,7 +578,7 @@ document.addEventListener('click',async e=>{const t=e.target;
  const nk=t.closest('[data-nk]');if(nk){TR.nk=nk.dataset.nk;startNext(TR.nk);return}
  const nx=t.closest('[data-next]');if(nx){const v=VEN.find(x=>x.n===nx.dataset.next);if(v){const from=TR.cur.c;TR.nk=null;chooseVenue(v,from)}return}
 });
-document.addEventListener('input',e=>{if(e.target.id==='rvQ'){TR.rvQ=e.target.value;TR.rvL=rvList();const l=$('rvL');if(l)l.innerHTML=rvLi(TR.rvL,TR.rvSel);const h=document.querySelector('.ivlh');if(h)h.lastChild.textContent=TR.rvQ?'Kết quả tìm':'Gợi ý địa điểm phù hợp';rvMapDraw();return}if(e.target.matches('.tother'))TR.x[e.target.dataset.xname]=e.target.value;if(e.target.matches('.tsearch input'))geoSuggest(e.target);if(e.target.id==='tRad'){TR.rad=+e.target.value;$('tRadV').textContent=String(TR.rad).replace('.',',')+' km'}});
+document.addEventListener('input',e=>{if(e.target.id==='rvQ'){TR.rvQ=e.target.value;TR.rvL=rvList();rvLRe();rvMapDraw();return}if(e.target.matches('.tother'))TR.x[e.target.dataset.xname]=e.target.value;if(e.target.matches('.tsearch input'))geoSuggest(e.target);if(e.target.id==='tRad'){TR.rad=+e.target.value;$('tRadV').textContent=String(TR.rad).replace('.',',')+' km'}});
 /* lớp hiển thị các quán top 80% */
 const VCOL={food:'#e65100',cafe:'#8d5524',fun:'#6a1b9a',hotel:'#00838f',park:'#2e7d32',cinema:'#ad1457'};
 const VENL=L.layerGroup();VEN.forEach(v=>L.circleMarker(v.c,{radius:4.5,color:'#fff',weight:1.5,fillColor:VCOL[v.k],fillOpacity:.95}).bindTooltip(`<b>${esc(v.n)}</b><br>${v.r?`★ ${String(v.r).replace('.',',')} (${fmt(v.rc)} đánh giá) · `:''}${esc(v.k==='food'?CUN[v.cu]+' · '+prTxt(v):KN[v.k])}${v.sig&&v.sig.length?'<br>Món nổi bật: '+esc(v.sig.join(', ')):''}`,{direction:'top',className:'htip'}).on('click',()=>{TR.nk=null;chooseVenue(v,TR.pick)}).addTo(VENL));
