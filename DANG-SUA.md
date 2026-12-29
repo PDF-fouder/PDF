@@ -2,8 +2,8 @@
 
 Trạng thái: ĐANG SỬA
 Người sửa: Hoàng
-Bắt đầu: 29/12/2026 15:30
-Đang sửa phần: Thư mời người nhận – chỗ đón trước, jackpot theo phong cách người gửi, bấm ô jackpot để chọn, lỗi khung lời mời, tim đập, rà điện thoại, link quán trong thư trả lời (bản nháp)
+Bắt đầu: 29/12/2026 15:48
+Đang sửa phần: Tiện ích – đổi tên Xăng & sạc, thẻ giá xăng + vàng gọn trên bản đồ, sửa bảng giá vàng (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
