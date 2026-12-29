@@ -1,6 +1,9 @@
 # Trạng thái sửa bản đồ
 
-Trạng thái: TRỐNG
+Trạng thái: ĐANG SỬA
+Người sửa: Kniusocute
+Bắt đầu: 2026-12-29 11:18
+Đang sửa phần: bảng Chơi zì / thư mời – cỡ nút và chữ thống nhất, gọn hơn
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
