@@ -9,6 +9,12 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2026-12-29 16:40 · Hoàng
+- [Bản nháp] Mục "Xăng & sạc" đổi tên thành "Tiện ích": bấm vào hiện 3 mục Trạm xăng, Trạm sạc xe điện, Giá vàng 9999; bấm từng mục mới hiện giá và danh sách nơi bán (có nút "‹ Tiện ích" để quay lại, bản đồ chỉ hiện đúng loại đang xem).
+- Mở bản đồ là thấy ngay thẻ giá gọn ở góc trên bên phải: xăng RON 95 và vàng 9999 (giá bán Bảo Tín Minh Châu); bấm vào mở thẳng mục tương ứng.
+- Trạm xăng, trạm sạc có thêm mức đông ước tính 2–5 sao kèm lý do (gần trung tâm, trên trục đường chính, gần khu đông người, nhiều lượt đánh giá), xếp từ ít đông đến hay đông; ghi rõ chưa phải số đo thực tế.
+- Giá vàng trình bày lại thành danh sách gọn (Bán / Mua, nghìn đồng/chỉ), không còn số đè lên nhau trên máy tính.
+
 ## 2026-12-29 16:20 · Hoàng
 - [Bản nháp] Thư mời bên người nhận: mục "Đón bạn" lên trước "Địa điểm" – chọn chỗ đón xong mới chọn quán. Màn "Bạn muốn đi đâu nhỉ?" bỏ danh sách gợi ý sẵn; nút "Quay jackpot chọn quán" lên đầu, lượt quay đầu ra 3 quán đúng phong cách người gửi đã chọn (nếu người nhận không chọn phong cách khác); vẫn tìm được quán theo tên.
 - Bấm thẳng vào ô tên quán trên máy jackpot là chọn quán đó (không cần bấm "Chọn địa điểm này").
