@@ -72,6 +72,22 @@ html[data-theme=dark] .cwin span,html[data-theme=dark] .cgt b i{color:#f8c46a}
 .crs button[aria-pressed=true]{border-color:#f29900;background:rgba(242,153,0,.16)}
 .cnote{color:var(--mute);font-size:11.5px;padding-top:8px}
 #pbody .row[aria-current=true]{background:rgba(var(--acc-rgb),.12);box-shadow:inset 3px 0 0 var(--acc)}
+
+/* ---------- Hẹn hò: "Ai chọn quán?" (người gửi) và "Người ấy đã chọn sẵn quán" (người nhận) ---------- */
+.trip .tpby{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
+.trip .tpby>span{font-size:12.5px;font-weight:600;color:var(--mute);white-space:nowrap}
+.trip .tpbs{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border-radius:11px;background:var(--hover);border:1px solid var(--line);flex:1;max-width:280px}
+.trip .tpbs button{height:30px;border:0;border-radius:8px;background:none;color:var(--mute);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.trip .tpbs button[aria-checked=true]{background:var(--bg);color:var(--acc-ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.trip .tpbs button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.trip .tpv{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:8px 8px 8px 10px;border-radius:12px;background:rgba(var(--acc-rgb),.08);border:1px solid rgba(var(--acc-rgb),.25)}
+.trip .tpvi{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:50%;background:rgba(var(--acc-rgb),.16);color:var(--acc-ink);font-size:14px}
+.trip .tpvt{flex:1;min-width:0;display:flex;flex-direction:column}
+.trip .tpvt small{font-size:11px;color:var(--mute)}
+.trip .tpvt b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trip .tpv button{flex:none;border:0;background:none;color:var(--acc-ink);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;padding:6px}
+.trip .rvpv{display:flex;flex-direction:column;gap:2px;margin:6px 0 10px;padding:10px 12px;border-radius:12px;background:var(--hover);border:1px solid var(--line)}
+.trip .rvpv b{font-size:15px}.trip .rvpv small{font-size:12px;color:var(--mute)}
 </style>
 </head>
 <body>

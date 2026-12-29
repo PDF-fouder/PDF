@@ -9,6 +9,11 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2026-12-29 11:15 · Kniusocute
+- [Bản nháp] Hẹn hò – người gửi chọn được "Ai chọn quán?" ngay trên nút gửi: "Để người ấy chọn" (như cũ, người ấy quay jackpot) hoặc "Tôi chọn sẵn". Máy nhớ lựa chọn cho lần sau.
+- Chọn "Tôi chọn sẵn": nút chính thành "Quay chọn quán"; chọn xong hiện ô "Quán bạn chọn · Đổi quán" và nút "Tạo link gửi người ấy (kèm quán bạn đã chọn)". Lúc nào cũng chỉ có một nút chính.
+- Người nhận mở thư thấy bước 2 "Người ấy đã chọn sẵn quán" (tên quán, loại món, số sao) với nút "♡ Đồng ý quán này", hoặc "Muốn đổi? Tự chọn quán khác" để quay lại cách cũ. Link cũ vẫn mở bình thường.
+
 ## 2026-12-29 11:20 · Hoàng
 - [Bản nháp] Mục "Xăng & sạc" thêm bảng giá vàng 9999 (nhẫn tròn trơn) của Bảo Tín Minh Châu (223 Lương Ngọc Quyến), PNJ (chi nhánh Thái Nguyên) và Kim Tín (25 Hoàng Văn Thụ, giá khu vực Thái Nguyên): giá mua vào, bán ra theo đồng/chỉ, giờ cập nhật và link tới bảng giá của từng hãng.
 - Giá tự cập nhật 30 phút/lần từ 7h đến 20h bằng GitHub (không cần máy chủ riêng); quá 1 ngày chưa cập nhật thì ghi "có thể đã cũ". Phần tự cập nhật chỉ bắt đầu chạy sau khi bản nháp được xuất bản; hiện đang hiện giá đọc lúc 29/12 sáng.

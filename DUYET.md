@@ -12,6 +12,7 @@ Xem bản nháp: https://raw.githack.com/MrHoangchuyensuachua/bando-doxe-phandin
 - 25/12 · Hoàng: bỏ nút Tạo lịch hẹn; người ấy bấm "Đồng ý & gửi lại" → lên lịch iPhone (nhắc trước 12 tiếng) hoặc Google Lịch (mời luôn người gửi); thư đồng ý có nút thêm vào Lịch cho người gửi; máy chủ Apps Script thêm báo Gmail + mail nhắc 12 tiếng (chưa triển khai).
 - 26/12 · Hoàng: mục Nhà người ấy riêng (không bắt buộc); mục Đi bằng gì? (ưu tiên quán hợp phương tiện, thẻ quán ghi Đặc điểm + phương tiện); font Times New Roman cả web, câu mời Dancing Script; hết khựng sau chọn vị trí; nút gợi ý quán lấp lánh trong bước 3; sửa góc vuông do thanh cuộn.
 - 29/12 · Hoàng: mục Xăng & sạc thêm bảng giá vàng 9999 (BTMC, PNJ, Kim Tín – khu vực Thái Nguyên), tự cập nhật 30 phút/lần bằng GitHub Action (nhánh du-lieu).
+- 29/12 · Kniusocute: Hẹn hò – người gửi chọn "Để người ấy chọn" hoặc "Tôi chọn sẵn" quán; người nhận thấy quán chọn sẵn, đồng ý hoặc tự chọn quán khác
 
 ## Duyệt
 
