@@ -14,7 +14,7 @@ Xem bản nháp: https://raw.githack.com/MrHoangchuyensuachua/bando-doxe-phandin
 
 ## Duyệt
 
-- Hoàng: ⏳ chưa duyệt
+- Hoàng: ✅ đồng ý · 29/12 10:25 (nhờ Kniusocute duyệt giúp, sau đó sẽ sửa lỗi trọng yếu theo báo cáo kiểm thử)
 - Kniusocute: ⏳ chưa duyệt
 
 <!--

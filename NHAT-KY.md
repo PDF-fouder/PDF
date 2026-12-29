@@ -9,6 +9,10 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2026-12-29 10:25 · Hoàng
+- [Bản nháp] Hoàng đã duyệt bản nháp (6 thay đổi 23–26/12). Nhờ Kniusocute vào xem bản nháp và duyệt: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
+- Sau khi xuất bản sẽ sửa các lỗi trọng yếu theo báo cáo kiểm thử 28/12: tab Tổng quan không phản hồi, tìm kiếm không mở thông tin, giá xăng cũ, nhãn "ước tính" cho số chỗ trống, ẩn chữ kỹ thuật, font dễ đọc hơn.
+
 ## 2026-12-26 11:50 · Hoàng
 - [Bản nháp] Chơi zì: nhà người ấy thành mục riêng "4. Nhà người ấy (B)" có nhãn "Không bắt buộc" và lời giải thích; Gmail người gửi chuyển xuống cuối mục Sở thích.
 - Thêm mục "Đi bằng gì?" (Ô tô, Xe máy, Xe đạp, Đi bộ), máy nhớ cho lần sau và gửi kèm thư mời. Khi quay, quán hợp phương tiện được ưu tiên (ô tô: có chỗ đỗ trong 200 m hoặc bãi xe gần; xe đạp ≤ 4 km; đi bộ ≤ 1,5 km). Thẻ quán ghi "Đặc điểm:" trước các nhãn (Vui nhộn…) và thêm dòng phương tiện (VD "🚗 Đỗ ô tô: nhiều chỗ trong 200 m").
