@@ -24,7 +24,7 @@ Xem bản nháp: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
 
 ## Duyệt
 
-- Hoàng: ⏳ chưa duyệt
+- Hoàng: ✅ đồng ý · 29/12 17:12 (toàn bộ bản nháp đến "nút quay lại Tiện ích") – nhờ Kniusocute vào xem và duyệt
 - Kniusocute: ⏳ chưa duyệt
 
 <!--

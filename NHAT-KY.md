@@ -9,6 +9,9 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2026-12-29 17:12 · Hoàng
+- [Bản nháp] Hoàng đã duyệt toàn bộ bản nháp. @Kniusocute vào xem và duyệt giúp nhé: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html – có thêm Tiện ích (trạm xăng, trạm sạc có sao mức đông, giá vàng), thẻ giá xăng + vàng trên bản đồ, Tổng quan bấm đường xem thông tin, thư mời chọn chỗ đón trước rồi quay jackpot chọn quán, sửa giao diện điện thoại, font Be Vietnam Pro.
+
 ## 2026-12-29 16:30 · Hoàng
 - [Bản nháp] Tiện ích: nút "‹ Tiện ích" chuyển lên đầu bảng, ngay trên tiêu đề, nên luôn thấy dù đã cuộn xuống cuối danh sách trạm xăng, trạm sạc hay giá vàng.
 
