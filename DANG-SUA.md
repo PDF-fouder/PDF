@@ -1,6 +1,9 @@
 # Trạng thái sửa bản đồ
 
-Trạng thái: TRỐNG
+Trạng thái: ĐANG SỬA
+Người sửa: Hoàng
+Bắt đầu: 29/12/2026 15:48
+Đang sửa phần: Tiện ích – đổi tên Xăng & sạc, thẻ giá xăng + vàng gọn trên bản đồ, sửa bảng giá vàng (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
