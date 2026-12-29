@@ -1,9 +1,6 @@
 # Trạng thái sửa bản đồ
 
-Trạng thái: ĐANG SỬA
-Người sửa: Kniusocute
-Bắt đầu: 2026-12-29 14:18
-Đang sửa phần: Hẹn hò – jackpot tự tick quán, nút "Để mình suy nghĩ thêm" vui, font Nunito cho popup Hẹn hò
+Trạng thái: TRỐNG
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
