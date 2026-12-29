@@ -1,6 +1,9 @@
 # Trạng thái sửa bản đồ
 
-Trạng thái: TRỐNG
+Trạng thái: ĐANG SỬA
+Người sửa: Hoàng
+Bắt đầu: 29/12/2026 16:25
+Đang sửa phần: Tiện ích – nút quay lại luôn hiện ở đầu bảng (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
