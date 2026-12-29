@@ -2,8 +2,8 @@
 
 Trạng thái: ĐANG SỬA
 Người sửa: Kniusocute
-Bắt đầu: 2026-12-29 11:00
-Đang sửa phần: Hẹn hò – người gửi chọn kiểu thư mời (để người ấy chọn quán / tôi chọn sẵn quán)
+Bắt đầu: 2026-12-29 11:18
+Đang sửa phần: bảng Chơi zì / thư mời – cỡ nút và chữ thống nhất, gọn hơn
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
