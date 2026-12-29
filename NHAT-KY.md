@@ -9,6 +9,12 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2026-12-29 16:20 · Hoàng
+- [Bản nháp] Thư mời bên người nhận: mục "Đón bạn" lên trước "Địa điểm" – chọn chỗ đón xong mới chọn quán. Màn "Bạn muốn đi đâu nhỉ?" bỏ danh sách gợi ý sẵn; nút "Quay jackpot chọn quán" lên đầu, lượt quay đầu ra 3 quán đúng phong cách người gửi đã chọn (nếu người nhận không chọn phong cách khác); vẫn tìm được quán theo tên.
+- Bấm thẳng vào ô tên quán trên máy jackpot là chọn quán đó (không cần bấm "Chọn địa điểm này").
+- Sửa dải trắng thừa phía trên màn chọn quán. Thư trả lời: link quán thành "chỉ đường tới quán" (mở Google Maps đúng tên quán), link chỗ đón ghi "xem chỗ đón".
+- Trái tim trong thư luôn đập (trước đây máy bật "giảm hiệu ứng chuyển động" thì tim đứng yên), đập rõ hơn, không xoay lệch khi mở thư. Điện thoại: "Ai chọn quán?" không còn đè chữ ở màn hẹp, chân thư mời gọn hơn trên màn thấp, nút nhỏ đủ to để chạm, bảng giá vàng không tràn mép.
+
 ## 2026-12-29 14:40 · Kniusocute
 - [Bản nháp] Người nhận thư mời: quay jackpot ở màn "Bạn muốn đi đâu nhỉ?" mà chọn được quán (hoặc bấm "Chọn giúp tôi 1 nơi" rồi đóng vòng quay) thì quán đó được tự tick sẵn trong danh sách, chỉ cần bấm "Xác nhận địa điểm này".
 - Nút "Để mình suy nghĩ thêm" thành trò vui: mỗi lần bấm đổi sang một câu dí dỏm (10 câu), câu cuối "Thôi, mình chờ câu trả lời của cậu ♡" giữ nguyên; bấm thêm lần nữa thì mới đóng thư như cũ. Không tự đồng ý hay từ chối hộ ai.

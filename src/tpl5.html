@@ -2507,7 +2507,7 @@ function ivHTML(){const v=RT.iv,st=RT.ivStep||'form';const[S,R]=ivPron(v);
  ${IV_API?`<label class="iv-f">Email báo cho bạn khi người ấy trả lời<input class="dm-ip" id="ivEmail" type="email" value="${esc(v.email)}" maxlength="120" placeholder="ban@gmail.com"></label>`:''}</details></section>
  ${IV_API?'':`<div class="dm-note warn">Chưa kết nối máy chủ lời mời: sẽ tạo <b>thiệp đơn giản</b> (chỉ có lời nhắn, không có giờ & địa điểm, không theo dõi trạng thái). Xem cách bật trong tools/loi-moi.gs.</div>`}
  </div><div class="tfoot"><button class="tspin" data-dm="ivgen" ${RT.ivBusy?'disabled':''}>${RT.ivBusy?'Đang viết…':RCV()?'✨ Viết thư phản hồi':'✨ Viết lời mời'}</button></div>`}
-function openInvite(){if(!active()){PDP.toast('Thiệp mời chỉ có trong chế độ Hẹn hò');return}if(!Cv()){PDP.toast('Chọn điểm hẹn (C) trước');return}RT.iv=ivNew();if(RCV()){const T=PDP.TR,c=Cv(),g=p=>'https://www.google.com/maps/search/?api=1&query='+p[0]+','+p[1];const L=[];if(T.needB&&DM.B)L.push('Đón mình ở: '+DM.B.n+' '+g(DM.B.c));if(c)L.push('Mình chọn: '+c.n);RT.iv.note=L.join('\n');RT.ivStep='form';ivGenerate();return}RT.ivStep='form';rpShow('invite',ivHTML())}
+function openInvite(){if(!active()){PDP.toast('Thiệp mời chỉ có trong chế độ Hẹn hò');return}if(!Cv()){PDP.toast('Chọn điểm hẹn (C) trước');return}RT.iv=ivNew();if(RCV()){const T=PDP.TR,c=Cv(),g=p=>'https://www.google.com/maps/search/?api=1&query='+p[0]+','+p[1];const L=[];if(T.needB&&DM.B)L.push('Đón mình ở: '+DM.B.n+' '+g(DM.B.c));if(c)L.push('Mình chọn: '+c.n+' https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(c.n+', Thái Nguyên'));RT.iv.note=L.join('\n');RT.ivStep='form';ivGenerate();return}RT.ivStep='form';rpShow('invite',ivHTML())}
 document.addEventListener('input',e=>{if(!RT.iv)return;const m={ivCustom:'custom',ivCS:'cS',ivCR:'cR',ivSN:'sn',ivRN:'rn',ivRel:'rel',ivIns:'ins',ivNote:'note',ivMNote:'mnote',ivEmail:'email',ivMsg:'msg'}[e.target.id];if(m)RT.iv[m]=e.target.value});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-dm]');if(!b)return;const a=b.dataset.dm,ds=b.dataset;if(!/^iv|^appinv$/.test(a))return;
  const find=()=>ivList().find(z=>z.id===ds.id)||RT.ivCur;
@@ -3003,7 +3003,7 @@ html body,html body *:not(svg):not(svg *){font-family:var(--font-main)!important
 @keyframes rvTw{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
 @media (prefers-reduced-motion:reduce){.trip .rvjack,.trip .rvjack::after,.trip .rvsp{animation:none}}
 .rinfo>.bar,.rinfo>.rlist,.rinfo>.rrule{margin-left:20px;margin-right:20px}.rinfo .bar{display:flex;height:8px;border-radius:99px;overflow:hidden;margin-top:4px;margin-bottom:10px;background:rgba(127,127,127,.15)}.rinfo .bar i{display:block;height:100%}.rli{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px}.rli i{width:10px;height:10px;border-radius:3px;flex:none}.rli span{flex:1}.rrule{padding:6px 0;font-size:14px;line-height:1.45}
-.r.gold{width:100%;table-layout:fixed;font-size:13.5px}.r.gold th:first-child,.r.gold td:first-child{width:44%}.r.gold td{vertical-align:top;overflow-wrap:anywhere}.r.gold td small{display:block;font-size:11.5px;opacity:.7;margin-top:2px;white-space:normal}.r.gold td:nth-child(n+2),.r.gold th:nth-child(n+2){text-align:right;white-space:nowrap}.r.gold a{color:inherit;text-decoration:underline;text-underline-offset:2px}.gold-old{color:#d97706;font-weight:600}
+.r.gold{table-layout:fixed;font-size:13.5px}.r.gold th:first-child,.r.gold td:first-child{width:44%}.r.gold td{vertical-align:top;overflow-wrap:anywhere}.r.gold td small{display:block;font-size:11.5px;opacity:.7;margin-top:2px;white-space:normal}.r.gold td:nth-child(n+2),.r.gold th:nth-child(n+2){text-align:right;white-space:nowrap}.r.gold a{color:inherit;text-decoration:underline;text-underline-offset:2px}.gold-old{color:#d97706;font-weight:600}
 @media (prefers-reduced-motion:reduce){.trip .rvsend,.trip .rvwarn{animation:none}}
 @media (prefers-reduced-motion:reduce){.trip .rvst,.trip .rvhd .rvh{animation:none}}
 </style>
@@ -3172,7 +3172,7 @@ html body .trip .tnum button{width:38px;height:38px;font-size:18px}html body .tr
 /* "Ai chọn quán?" */
 html body .trip .tpby>span{font-size:var(--c-fs2)!important}
 html body .trip .tpbs{border-radius:12px}
-html body .trip .tpbs button{height:34px;font-size:14px!important;border-radius:9px}
+html body .trip .tpbs button{height:34px;font-size:clamp(12.5px,3.5vw,14px)!important;border-radius:9px}
 html body .trip .tpv b{font-size:15px}html body .trip .tpv small{font-size:12px}html body .trip .tpv button{font-size:14px}
 /* nút chính cuối bảng */
 html body .trip .tspin{min-height:54px!important}
@@ -3314,7 +3314,11 @@ html body .trip .ivpf .ivcta{min-height:46px!important;font-size:15.5px!importan
 html body .trip .ivpf .ivcta[aria-disabled]{opacity:.5;box-shadow:none}
 html body .trip .ivwrap:has(.ivp){padding-top:0!important}
 html body .trip .ivwrap>.ivp{margin-top:14px}
-html body .trip .ivtop{box-shadow:0 -24px 0 var(--ivbg)}
+html body .trip .ivtop{box-shadow:none}
+/* 29/12: điện thoại – "Ai chọn quán?" xuống dòng riêng khi màn hẹp; chân thư mời gọn hơn trên màn thấp; nút nhỏ đủ 40px để dễ chạm */
+@media (max-width:420px){.trip .tpby{flex-wrap:wrap;gap:6px}.trip .tpbs{max-width:none;flex:1 1 100%}html body .trip .ivf summary small{display:none}}
+@media (max-height:780px){html body .trip .ivfoot .ivend{display:none}html body .trip .ivfoot{gap:6px}html body .trip .ivfoot .ivcta{min-height:46px}}
+html body .trip #tRvSelf,html body .trip .ivlinks button,html body .trip #rvMapX{min-height:40px;display:inline-flex;align-items:center;justify-content:center}
 html body .trip .ivf .rvs h6{font-size:13px!important;font-weight:600;margin:10px 0 6px!important}
 
 /* 29/12 Kniusocute: chữ trong popup Hẹn hò = Nunito (tròn, dễ thương, đủ dấu tiếng Việt).

@@ -175,17 +175,15 @@ function rvPickHTML(){const L2=rvList();const sel=TR.rvSel;if(sel&&!TR.rvQ&&!L2.
   <div class="ivtop"><div class="ivph"><button type="button" class="ivib" id="tRvPickBack" aria-label="Quay lại thư mời">${ivS('back')}</button><div><h2 class="ivt">Bạn muốn đi đâu nhỉ? ♡</h2></div></div>
   <label class="ivq">${ivS('srch')}<input id="rvQ" type="search" autocomplete="off" placeholder="Tìm quán ăn, địa điểm…" value="${esc(TR.rvQ||'')}" aria-label="Tìm quán ăn, địa điểm"></label></div>
   <div class="ivmap${TR.rvBig?' big':''}" id="rvMap" aria-label="Bản đồ các quán gợi ý"><button type="button" class="ivmx" id="rvMapX" aria-label="${TR.rvBig?'Thu nhỏ bản đồ':'Phóng to bản đồ'}">${TR.rvBig?'Thu nhỏ':'Phóng to'}</button></div>
-  <h4 class="ivlh" id="rvLh">${TR.rvQ?'Kết quả tìm':'Gợi ý dành cho hai bạn ♡'}</h4>
-  <div id="rvLw">${rvLw()}</div>
-  <div class="ivtools"><h5>Công cụ chọn địa điểm</h5>
-   ${TR.first==='food'?`<details class="ivf"${TR.rvF?' open':''}><summary><span>${ivS('filt')}Bộ lọc địa điểm</span><small>${rvFsum()}</small></summary>${rvOpts()}</details>`:''}
-   <button type="button" class="ivjk" id="tSpin">${ivS('spark')}<span><b>Để máy quay jackpot giúp mình</b><small>Quay ngẫu nhiên trong các quán hợp bộ lọc</small></span></button></div>
+  <div class="ivtools"><button type="button" class="ivjk" id="tSpin">${ivS('spark')}<span><b>Quay jackpot chọn quán</b><small>${(TR.cuS||[]).length&&!(TR.cu||[]).length?'Lượt đầu ưu tiên '+esc(TR.cuS.map(c=>CUN[c]).filter(Boolean).join(', '))+' như người ấy chọn':'Quay ngẫu nhiên trong các quán hợp bộ lọc'}</small></span></button>
+   ${TR.first==='food'?`<details class="ivf"${TR.rvF?' open':''}><summary><span>${ivS('filt')}Muốn chọn món khác?</span><small>${rvFsum()}</small></summary>${rvOpts()}</details>`:''}</div>
+  <div id="rvLwrap"${TR.rvQ||TR.rvSel?'':' hidden'}><h4 class="ivlh" id="rvLh">${TR.rvQ?'Kết quả tìm':'Quán bạn chọn'}</h4><div id="rvLw">${rvLw()}</div></div>
  </section></div>
- <div class="tfoot ivfoot ivpf"><p class="ivsel" id="rvSelT">${sel?`Đã chọn: <b>${esc(sel.n)}</b>`:'Chạm + để chọn một quán'}</p><button type="button" class="ivcta" id="tRvPickOk"${sel?'':' aria-disabled="true"'}>${ivS('ok')}Xác nhận địa điểm này</button></div>`}
+ <div class="tfoot ivfoot ivpf"><p class="ivsel" id="rvSelT">${sel?`Đã chọn: <b>${esc(sel.n)}</b>`:'Quay jackpot hoặc tìm tên quán để chọn'}</p><button type="button" class="ivcta" id="tRvPickOk"${sel?'':' aria-disabled="true"'}>${ivS('ok')}Xác nhận địa điểm này</button></div>`}
 /* danh sách: mặc định 3 quán, "Xem tất cả" mở vùng cuộn riêng */
 function rvLw(){const L2=TR.rvL||[],all=TR.rvAll||!!TR.rvQ,si=TR.rvSel?L2.findIndex(v=>v.n===TR.rvSel.n):-1;
- let show=all?L2:L2.slice(0,3);if(!all&&si>2)show=[...L2.slice(0,2),L2[si]];
- return `<ul class="ivl${all&&L2.length>3?' all':''}" id="rvL">${rvLi(show,TR.rvSel,L2)}</ul>${!TR.rvQ&&L2.length>3?`<button type="button" class="ivmore" id="rvAll">${all?'Thu gọn':`Xem tất cả địa điểm (${L2.length})`}</button>`:''}`}
+ let show=TR.rvQ?L2:si>=0?[L2[si]]:[];
+ return `<ul class="ivl${all&&L2.length>3?' all':''}" id="rvL">${rvLi(show,TR.rvSel,L2)}</ul>`}
 const rvFsum=()=>{const n=(TR.cuAny?0:(TR.cu||[]).length)+(TR.dishAny?0:(TR.dish||[]).length)+(TR.avoid||[]).length;return n?`Đang lọc ${n} mục`:'Món, phong cách, món không ăn được'};
 const rvLi=(L2,sel,FULL)=>L2.length?L2.map(v=>{const on=sel&&sel.n===v.n,i=(FULL||L2).indexOf(v);return `<li><button type="button" class="ivli${on?' on':''}" data-rvsel="${i}" aria-pressed="${!!on}" aria-label="${on?'Đã chọn':'Chọn'} ${esc(v.n)}"><span class="ivth" aria-hidden="true">${vEmo(v)}</span><span class="ivlt"><b>${esc(v.n)}</b><small>${esc(vSub(v))}</small></span><span class="ivplus">${ivS(on?'ok':'plus')}</span></button></li>`}).join(''):`<li class="ivempty">${TR.rvQ?'Không thấy quán nào tên như vậy – thử gõ ngắn hơn nhé.':'Chưa có quán khớp – thử bỏ bớt bộ lọc món.'}</li>`;
 function rvOpts(){const f=TR.first;const ANY=[['_any','Zì cũng đượt']];
@@ -214,11 +212,13 @@ function rvCardHTML(){const f=TR.first,w=TR.when,th=rvTh(),done=rvDone(),P=TR.pa
   <p class="ivm">“${esc(rvWhy().normalize('NFC'))}. Đi cùng mình nhé?” ♡</p>
   <div class="ivi">
    ${w?row('cal','Thời gian',esc(whenTxt(w).replace(' lúc ',' · '))):''}
+   ${ask?'':row('car','Đón bạn',P?esc(TR.partnerN||'Điểm đón'):'Bạn tự đến quán',`<button type="button" class="ivchg sm" id="tRvRe">${P?'Đổi':'Nhờ đón'}</button>`)}
+  </div>${pick}
+  <div class="ivi${ask?' ivoff':''}">
    ${row('pin','Địa điểm',place?esc(place):'<span class="ivmu">Bạn chọn giúp nhé</span>',chg,placeSub?`<span class="ivrs">${esc(placeSub)}</span>`:'')}
    ${done?`<div class="rvit ivit" id="rvIt">${window.DATING.rvItin()}</div>`:''}
    ${pr?row('wal','Chi phí dự kiến',esc(pr)+'/người'):''}
-   ${ask?'':row('car','Đón bạn',P?esc(TR.partnerN||'Điểm đón'):'Bạn tự đến quán',`<button type="button" class="ivchg sm" id="tRvRe">${P?'Đổi':'Nhờ đón'}</button>`)}
-  </div>${pick}
+  </div>
   ${notes.length?`<div class="ivn"><h5>! Lưu ý nhỏ</h5>${notes.map(n=>`<p>${n}</p>`).join('')}</div>`:''}
  </article></div>
  <div class="tfoot ivfoot">${cta}<button type="button" class="ivsec" id="tRvThink" aria-live="polite"><span class="ivtk">${TR.rvTk?RV_TK[Math.min(TR.rvTk,RV_TK.length)-1]:'Để mình suy nghĩ thêm'}</span></button>
@@ -230,12 +230,12 @@ function rvMapInit(){const el=$('rvMap');if(!el||el._m)return;if(RVM){try{RVM.re
  const m=L.map(el,{zoomControl:false,attributionControl:true,scrollWheelZoom:false,tap:true});el._m=1;RVM=m;
  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:16,maxZoom:19,attribution:'© Esri'}).addTo(m);
  m._g=L.layerGroup().addTo(m);rvMapDraw();setTimeout(()=>m.invalidateSize(),60)}
-function rvMapDraw(){const m=RVM;if(!m||!m._g)return;m._g.clearLayers();const L2=TR.rvL||[],sel=TR.rvSel,B=[];const vis=TR.rvAll||TR.rvQ?null:new Set([...L2.slice(0,3),...(sel?[sel]:[])].map(v=>v.n));
+function rvMapDraw(){const m=RVM;if(!m||!m._g)return;m._g.clearLayers();const L2=TR.rvL||[],sel=TR.rvSel,B=[];const vis=TR.rvQ?null:new Set(sel?[sel.n]:[]);
  const me=TR.partner||null;if(me){L.circleMarker(me,{radius:7,color:'#fff',weight:2,fillColor:'#1689E8',fillOpacity:1}).bindTooltip('Chỗ đón bạn').addTo(m._g);B.push(me)}
  L2.forEach((v,i)=>{if(vis&&!vis.has(v.n))return;const on=sel&&sel.n===v.n;const ic=L.divIcon({className:'',iconSize:on?[34,40]:[24,30],iconAnchor:on?[17,40]:[12,30],html:`<div class="ivpin${on?' on':''}">${on?'♥':''}</div>`});
   L.marker(v.c,{icon:ic,title:v.n,zIndexOffset:on?1000:0}).on('click',()=>rvSelect(i)).addTo(m._g);B.push(v.c)});
  if(B.length){if(sel&&!m._fit)m.setView(sel.c,15);else m.fitBounds(L.latLngBounds(B),{padding:[22,22],maxZoom:15})}}
-function rvLRe(){const w=$('rvLw'),l=$('rvL'),sc=l?l.scrollTop:0;if(w)w.innerHTML=rvLw();const l2=$('rvL');if(l2)l2.scrollTop=sc;const h=$('rvLh');if(h)h.textContent=TR.rvQ?'Kết quả tìm':'Gợi ý dành cho hai bạn ♡'}
+function rvLRe(){const w=$('rvLw'),l=$('rvL'),sc=l?l.scrollTop:0;if(w)w.innerHTML=rvLw();const l2=$('rvL');if(l2)l2.scrollTop=sc;const h=$('rvLh');if(h)h.textContent=TR.rvQ?'Kết quả tìm':'Quán bạn chọn';const wr=$('rvLwrap');if(wr)wr.hidden=!(TR.rvQ||TR.rvSel)}
 function rvSelect(i){const v=(TR.rvL||[])[i];if(!v)return;TR.rvSel=TR.rvSel&&TR.rvSel.n===v.n?null:v;rvLRe();const b=$('tRvPickOk');if(b)b.toggleAttribute('aria-disabled',!TR.rvSel);const st=$('rvSelT');if(st)st.innerHTML=TR.rvSel?`Đã chọn: <b>${esc(TR.rvSel.n)}</b>`:'Chạm + để chọn một quán';rvMapDraw();if(TR.rvSel&&RVM)RVM.panTo(TR.rvSel.c)}
 /* đổi bộ lọc trong màn chọn quán → cập nhật danh sách, ghim, dòng tóm tắt */
 document.addEventListener('click',e=>{if(e.target.closest('.ivf .tchips button'))setTimeout(()=>{if(!TR.rvPick)return;TR.rvL=rvList();rvLRe();rvMapDraw();const sm=document.querySelector('.ivf summary small');if(sm)sm.textContent=rvFsum()},0)});
@@ -382,7 +382,10 @@ function pick3(){const P=TR.pool||buildPool();const k=TR.sets.length;const used=
  const prev=TR.prevUse?TR.prevShown:[];const ex=new Set([...used,...(k<2?prev:[])]);
  if(prev.length&&k===2){const cand=prev.filter(n=>!used.has(n)).map(n=>VEN.find(v=>v.n===n)).filter(Boolean);for(let i=cand.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cand[i],cand[j]]=[cand[j],cand[i]]}
   if(cand.length>=3)return{out:cand.slice(0,3).map(v=>({...v,_prev:1})),relax:'Lần quay cuối: 3 nơi chọn ngẫu nhiên trong 9 nơi đã gợi ý ở lần lên kế hoạch trước.',n:P.full.length,r:P.r}}
- const left=P.full.filter(v=>!ex.has(v.n));const top=TR.next?0:Math.max(0,...left.map(tierR));let pool=left.filter(v=>TR.next||tierR(v)===top).map(v=>({v,s:TR.next?(v.r||3.5)*1.2+Math.log10((v.rc||0)+1)*.9-tKm(TR.next.from,v.c)*.35:score(v,areaFrom(v))})).sort((a,b)=>b.s-a.s).slice(0,14);const out=[];
+ const left=P.full.filter(v=>!ex.has(v.n));
+ if(TR.role==='recv'&&k===0&&!TR.next&&!(TR.cu||[]).length&&(TR.cuS||[]).length){const ss=left.filter(v=>TR.cuS.includes(v.cu)).map(v=>({v,s:score(v,areaFrom(v))+tierR(v)*5})).sort((a,b)=>b.s-a.s).slice(0,3).map(x=>x.v);
+  if(ss.length===3)return{out:ss,relax:'Lượt đầu: 3 quán hợp phong cách người ấy đã chọn ('+TR.cuS.map(c=>CUN[c]).filter(Boolean).join(', ')+').',n:P.full.length,r:P.r}}
+ const top=TR.next?0:Math.max(0,...left.map(tierR));let pool=left.filter(v=>TR.next||tierR(v)===top).map(v=>({v,s:TR.next?(v.r||3.5)*1.2+Math.log10((v.rc||0)+1)*.9-tKm(TR.next.from,v.c)*.35:score(v,areaFrom(v))})).sort((a,b)=>b.s-a.s).slice(0,14);const out=[];
  const rest=TR.next?[]:left.filter(v=>tierR(v)<top).map(v=>({v,s:score(v,areaFrom(v))+tierR(v)*5})).sort((a,b)=>b.s-a.s);
  while(out.length<3&&pool.length){const w=pool.map((x,i)=>1/(i+2));const tot=w.reduce((a,b)=>a+b,0);let r=Math.random()*tot,i=0;for(;i<w.length;i++){r-=w[i];if(r<=0)break}out.push(pool.splice(Math.min(i,pool.length-1),1)[0].v)}
  for(const x of rest){if(out.length>=3)break;out.push(x.v)}
@@ -438,7 +441,7 @@ function spinView(mode='spin'){const S=TR.sets[TR.si];if(mode!=='idle')S._shown=
   st.style.transition='none';st.style.transform='translateY(0)';void st.offsetHeight;
   st.style.transition=reduce?'none':`transform ${2+i*.5}s cubic-bezier(.15,.85,.25,1)`;st.style.transform=`translateY(-${(names.length-1)*72}px)`});
  if(!reduce){const lv=$('sLever');lv&&lv.classList.add('pull')}
- setTimeout(()=>{$('tCards').innerHTML=S.out.map(vCard).join('');$('tActs').hidden=false;drawTripPins(S.out);if(!reduce)m.querySelector('.slot').classList.add('win')},reduce?30:3050)}
+ setTimeout(()=>{$('tCards').innerHTML=S.out.map(vCard).join('');$('tActs').hidden=false;const sc=m.querySelector('.slotc');if(sc)sc.dataset.state='done';m.querySelectorAll('.reel').forEach((r,i)=>{if(S.out[i]){r.setAttribute('role','button');r.tabIndex=0;r.title='Chọn '+S.out[i].n;r.setAttribute('aria-label','Chọn '+S.out[i].n)}});drawTripPins(S.out);if(!reduce)m.querySelector('.slot').classList.add('win')},reduce?30:3050)}
 const pinI=(cls,lab,inner)=>L.divIcon({className:'',iconSize:[0,0],html:`<div class="tpin ${cls}"><span class="tp-ring"></span><span class="tp-pin"><svg viewBox="0 0 38 50"><path d="M19 1C9.1 1 1 9 1 18.9 1 32 19 49 19 49s18-17 18-30.1C37 9 28.9 1 19 1z" fill="var(--pc)" stroke="#fff" stroke-width="2"/><circle cx="19" cy="18.5" r="11" fill="#fff"/>${inner}</svg></span>${lab?`<span class="tp-lab">${lab}</span>`:''}</div>`});
 const IC_START='<path d="M19 10.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm-5.5 15c0-3 2.5-5 5.5-5s5.5 2 5.5 5z" fill="var(--pc)"/>',IC_LOVE='<path d="M19 27s-7.5-4.6-7.5-9.4A4 4 0 0 1 19 15a4 4 0 0 1 7.5 2.6C26.5 22.4 19 27 19 27z" fill="var(--pc)"/>',IC_NUM=n=>`<text x="19" y="23.5" text-anchor="middle" font-size="14" font-weight="800" fill="var(--pc)" font-family="Be Vietnam Pro,system-ui,sans-serif">${n}</text>`;
 const startLab=()=>TR.role==='recv'&&TR.who==='date'?'Người ấy xuất phát':'Xuất phát'+(TR.pickN&&!/^Vị trí của tôi|Điểm chọn/.test(TR.pickN)?': '+esc(TR.pickN):'');
@@ -571,6 +574,7 @@ document.addEventListener('click',async e=>{const t=e.target;
  if(t.closest('#tPrev')){TR.si=TR.si?0:TR.sets.length-1;spinView('show');return}
  if(t.closest('#tEdit')){closeSlot();openTrip();return}
  if(t.closest('#tOne')){const cs=[...document.querySelectorAll('#tCards .tcard')];if(cs.filter(c=>!c.classList.contains('out')).length<=1)return;const keep=Math.floor(Math.random()*cs.length);cs.forEach((c,i)=>{if(i!==keep)c.classList.add('out')});cs[keep].classList.add('win');toast('Chốt: '+TR.sets[TR.si].out[keep].n);return}
+ const rl=t.closest('#slotM .slotc:not([data-state="spinning"]):not([data-state="idle"]) .reel');if(rl){const i=[...rl.parentNode.children].indexOf(rl);const b=$('slotM').querySelector('.tgo[data-go="'+i+'"]');if(b){b.click();return}}
  const go=t.closest('[data-go]');if(go&&t.closest('#slotM')){closeSlot();const v=TR.sets[TR.si].out[+go.dataset.go];if(TR.next){const f=TR.next.from;TR.next=null;TR.nk=null;chooseVenue(v,f)}else chooseVenue(v);return}
  if(t.closest('[data-trip="exit"]')){exitTrip();return}
  const jg=t.closest('.tripbox [data-go]');if(jg){const[a,b,z]=jg.dataset.go.split(',').map(Number);map.flyTo([a,b],z||18,{duration:.6});return}

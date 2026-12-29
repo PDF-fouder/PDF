@@ -18,6 +18,7 @@ Xem bản nháp: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
 - 29/12 · Kniusocute: màn chọn quán của người nhận gọn hơn – 3 gợi ý + Xem tất cả, bản đồ nhỏ, nút chọn rõ, bộ lọc và jackpot gom vào Công cụ chọn địa điểm, nút xác nhận luôn ở đáy
 - 29/12 · Hoàng: sửa lỗi theo báo cáo kiểm thử – Tổng quan bấm đường/tìm đường mở bảng thông tin tuyến; giá xăng kỳ 24/12 + cảnh báo khi quá kỳ; nhãn "ước tính" cho số chỗ trống; bỏ chữ kỹ thuật; font Be Vietnam Pro; link kho mới PDF-fouder/PDF; bỏ Gmail khỏi link thư mời.
 - 29/12 · Kniusocute: Hẹn hò – quay jackpot tự tick quán ở màn chọn quán người nhận; nút "Để mình suy nghĩ thêm" đổi 10 câu vui; chữ popup Hẹn hò dùng Nunito
+- 29/12 · Hoàng: thư mời người nhận – chỗ đón trước rồi mới chọn quán; bỏ danh sách gợi ý, jackpot lượt đầu theo phong cách người gửi; bấm ô jackpot để chọn quán; sửa dải trắng màn chọn quán; link chỉ đường tới quán trong thư trả lời; tim luôn đập; sửa giao diện điện thoại (Ai chọn quán, chân thư mời, nút nhỏ, bảng giá vàng).
 
 ## Duyệt
 
