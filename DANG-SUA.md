@@ -1,9 +1,9 @@
 # Trạng thái sửa bản đồ
 
 Trạng thái: ĐANG SỬA
-Người sửa: Kniusocute
-Bắt đầu: 2026-12-29 14:18
-Đang sửa phần: Hẹn hò – jackpot tự tick quán, nút "Để mình suy nghĩ thêm" vui, font Nunito cho popup Hẹn hò
+Người sửa: Hoàng
+Bắt đầu: 29/12/2026 15:30
+Đang sửa phần: Thư mời người nhận – chỗ đón trước, jackpot theo phong cách người gửi, bấm ô jackpot để chọn, lỗi khung lời mời, tim đập, rà điện thoại, link quán trong thư trả lời (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
