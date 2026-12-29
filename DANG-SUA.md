@@ -1,6 +1,9 @@
 # Trạng thái sửa bản đồ
 
-Trạng thái: TRỐNG
+Trạng thái: ĐANG SỬA
+Người sửa: Kniusocute
+Bắt đầu: 2026-12-29 13:46
+Đang sửa phần: Hẹn hò – tinh giản màn chọn quán của người nhận
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
