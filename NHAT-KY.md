@@ -9,6 +9,11 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2026-12-29 11:20 · Hoàng
+- [Bản nháp] Mục "Xăng & sạc" thêm bảng giá vàng 9999 (nhẫn tròn trơn) của Bảo Tín Minh Châu (223 Lương Ngọc Quyến), PNJ (chi nhánh Thái Nguyên) và Kim Tín (25 Hoàng Văn Thụ, giá khu vực Thái Nguyên): giá mua vào, bán ra theo đồng/chỉ, giờ cập nhật và link tới bảng giá của từng hãng.
+- Giá tự cập nhật 30 phút/lần từ 7h đến 20h bằng GitHub (không cần máy chủ riêng); quá 1 ngày chưa cập nhật thì ghi "có thể đã cũ". Phần tự cập nhật chỉ bắt đầu chạy sau khi bản nháp được xuất bản; hiện đang hiện giá đọc lúc 29/12 sáng.
+- Vì bản nháp có thay đổi mới nên cần duyệt lại từ đầu (cả Hoàng và Kniusocute).
+
 ## 2026-12-29 10:25 · Hoàng
 - [Bản nháp] Hoàng đã duyệt bản nháp (6 thay đổi 23–26/12). Nhờ Kniusocute vào xem bản nháp và duyệt: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
 - Sau khi xuất bản sẽ sửa các lỗi trọng yếu theo báo cáo kiểm thử 28/12: tab Tổng quan không phản hồi, tìm kiếm không mở thông tin, giá xăng cũ, nhãn "ước tính" cho số chỗ trống, ẩn chữ kỹ thuật, font dễ đọc hơn.

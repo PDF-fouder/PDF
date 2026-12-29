@@ -1055,6 +1055,20 @@ function camHTML(){return `<div class="csrch"><input id="camQ" type="search" pla
 function onPiecePick(p){if(VIEW==='cam'&&p.rids.length){const id=p.rids[0],g=camGroups().find(g=>g.items.some(r=>r.id===id));if(g)CAMX.add(g.k);setFoc({k:'rule',v:id});render();openPanel&&openPanel();setTimeout(()=>{const el=document.querySelector(`#pbody .ci[data-rid="${id}"]`);el&&el.scrollIntoView({block:'nearest',behavior:'smooth'})},60)}
  else if(VIEW==='duoc'){setFoc({k:'road',v:p.road});render();setTimeout(()=>{const el=document.querySelector(`#pbody .row[data-road="${CSS.escape(p.road)}"]`);el&&el.scrollIntoView({block:'nearest',behavior:'smooth'})},60)}}
 
+/* 29/12: giá vàng 9999 (nhẫn tròn trơn) của 3 hãng có cửa hàng ở TP Thái Nguyên – GitHub Action
+   (tools/gia-vang.mjs) lấy từ web hãng 30 phút/lần, ghi vào nhánh du-lieu; trang chỉ đọc file đó */
+const GOLD_URL='https://raw.githubusercontent.com/PDF-fouder/PDF/du-lieu/gia-vang.json';
+let GOLD=null,GOLD_ERR=false;
+const goldTime=s=>{const m=/^(\d\d)\/(\d\d)\/(\d{4}) (\d\d):(\d\d)/.exec(s||'');return m?new Date(+m[3],m[2]-1,+m[1],+m[4],+m[5]).getTime():0};
+function goldLoad(){fetch(GOLD_URL+'?t='+Math.floor(Date.now()/3e5),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+ .then(j=>{if(!j||!Array.isArray(j.shops))throw new Error('sai định dạng');GOLD=j;GOLD_ERR=false;if(VIEW==='nl')render()})
+ .catch(e=>{console.warn('Không tải được giá vàng:',e);GOLD_ERR=true;if(VIEW==='nl')render()})}
+setTimeout(goldLoad,1200);
+function goldHTML(){const vnd=k=>fmt(Math.round(k*1000));
+ if(!GOLD)return `<div class="sec">Giá vàng 9999</div><div class="note">${GOLD_ERR?'Chưa tải được giá vàng. Xem trực tiếp: <a href="https://btmc.vn/" target="_blank" rel="noopener">Bảo Tín Minh Châu</a>, <a href="https://giavang.pnj.com.vn/" target="_blank" rel="noopener">PNJ</a>, <a href="https://kimtin.com.vn/" target="_blank" rel="noopener">Kim Tín</a>.':'Đang tải giá vàng…'}</div>`;
+ const now=Date.now();
+ return `<div class="sec">Giá vàng 9999 · nhẫn tròn trơn</div><table class="r gold"><tr><th>Tiệm vàng</th><th>Mua vào</th><th>Bán ra</th></tr>${GOLD.shops.map(s=>{const t=goldTime(s.at)||goldTime(GOLD.checked),old=!t||now-t>864e5;
+  return `<tr><td><a href="${esc(s.src)}" target="_blank" rel="noopener">${esc(s.n)}</a><small>${esc(s.addr)} · ${old?'<b class="gold-old">có thể đã cũ</b>, ':''}cập nhật ${esc((s.at||GOLD.checked||'').slice(11,16))} ${esc((s.at||GOLD.checked||'').slice(0,5))}</small></td><td>${vnd(s.buy)}</td><td><b>${vnd(s.sell)}</b></td></tr>`}).join('')}</table><div class="note">Đồng/chỉ, theo bảng giá niêm yết trên web từng hãng (Kim Tín lấy giá khu vực Thái Nguyên); giá tại quầy có thể chênh. Tự cập nhật 30 phút/lần từ 7h đến 20h.</div>`}
 function render(){
  if(SELB){document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===VIEW));blkBox();return}
  document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===VIEW));
@@ -1074,7 +1088,7 @@ function render(){
  if(VIEW==='cam'){head('Đoạn cấm đỗ','Các khu vực đang có quy định cấm đỗ');h=camHTML()}
  if(VIEW==='bai'){head('Bãi đỗ & điểm trông giữ','Chưa có biểu giá ô tô công khai trực tuyến – hỏi giá tại chỗ');h=LOTS.map((l,i)=>info('P',l.k==='free'?C_FREE:C_LOT,esc(l.n),esc(l.fee),l.k==='free'?'Miễn phí':'Thu phí',`data-lot="${i}"`)).join('')+`<div class="sec">Chưa định vị được</div>`+LOTS_UNPLACED.map(x=>info('P','#9aa0a6','',esc(x))).join('')}
  if(VIEW==='trong'){head('Chưa có quy định riêng','Đỗ theo luật chung (Luật TTATGT đường bộ 2024, Điều 18)');h=R.filter(o=>o.free>0).sort((a,b)=>b.free-a.free).map(o=>roadRow(o,'free')).join('')+`<div class="sec">Khu đất trống trên bản đồ</div>`+D.open.map((o,i)=>info('area',C_OPEN,esc(openTitle(o)),fmt(o.area)+' m² · không phải bãi chính thức','≈'+fmt(o.slots)+' xe',`data-open="${i}"`)).join('')+`<div class="sec">Đã đề xuất làm bãi đỗ</div>`+PLANNED.map(x=>info('P','#9aa0a6','',esc(x.n))).join('')}
- if(VIEW==='nl'){head('Cây xăng & trạm sạc','Giá Petrolimex vùng 1 từ '+FUEL_PRICE.eff);h=`<table class="r"><tr><th>Mặt hàng</th><th>đ/lít</th></tr>${FUEL_PRICE.rows.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${fmt(b)}</td></tr>`).join('')}</table><div class="note">Kỳ điều chỉnh tiếp theo ${FUEL_PRICE.next}.</div><div class="sec">Cây xăng</div>`+FUEL.map((f,i)=>info('fuel',C_FUEL,esc(f.n),esc(f.a)+' · '+esc(f.acc),'',`data-fuel="${i}"`)).join('')+FUEL_UNPLACED.map(x=>info('fuel','#9aa0a6','',esc(x)+' – chưa định vị')).join('')+
+ if(VIEW==='nl'){head('Cây xăng & trạm sạc','Giá Petrolimex vùng 1 từ '+FUEL_PRICE.eff);h=`<table class="r"><tr><th>Mặt hàng</th><th>đ/lít</th></tr>${FUEL_PRICE.rows.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${fmt(b)}</td></tr>`).join('')}</table><div class="note">Kỳ điều chỉnh tiếp theo ${FUEL_PRICE.next}.</div>${goldHTML()}<div class="sec">Cây xăng</div>`+FUEL.map((f,i)=>info('fuel',C_FUEL,esc(f.n),esc(f.a)+' · '+esc(f.acc),'',`data-fuel="${i}"`)).join('')+FUEL_UNPLACED.map(x=>info('fuel','#9aa0a6','',esc(x)+' – chưa định vị')).join('')+
   `<div class="sec">Trạm sạc xe điện</div>`+EV.map((e,i)=>info('ev',C_EV,esc(e.n),esc(e.ports)+' · '+esc(e.h),'3.858 đ/kWh',`data-ev="${i}"`)).join('')+EV_UNPLACED.map(x=>info('ev','#9aa0a6','',esc(x))).join('')}
  if(VIEW==='dd'){const caps=DEST.map(d=>capOf(d));const nb=caps.filter(c=>!c).length;if(isMobile()&&DESTI!==null){const d=DEST[DESTI];head(esc(d.n),esc(CATS[d.cat][0])+(d.rc?' · '+rvTxt(d):''))}else head('Địa điểm đông người',`${DEST.length} địa điểm · ${nb} nơi thiếu chỗ cho 20 xe trong 1 km lúc ${hm(T)}`);
   h=`<div id="destBox"></div>`;const TRIPV=window.TRIPMODE&&typeof TR!=='undefined'&&TR.cur&&DESTI!==null&&DEST[DESTI]&&DEST[DESTI].n===TR.cur.n;if(TRIPV){}else if(isMobile()&&DESTI!==null){h+=`<button class="back" id="ddBack">‹ Xem danh sách địa điểm</button>`}else{h+=`
@@ -3666,6 +3680,7 @@ html body,html body *:not(svg):not(svg *){font-family:var(--font-main)!important
 @keyframes rvSweep{0%{transform:translateX(-70%)}60%,100%{transform:translateX(70%)}}
 @keyframes rvTw{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
 @media (prefers-reduced-motion:reduce){.trip .rvjack,.trip .rvjack::after,.trip .rvsp{animation:none}}
+.r.gold{width:100%;table-layout:fixed;font-size:13.5px}.r.gold th:first-child,.r.gold td:first-child{width:44%}.r.gold td{vertical-align:top;overflow-wrap:anywhere}.r.gold td small{display:block;font-size:11.5px;opacity:.7;margin-top:2px;white-space:normal}.r.gold td:nth-child(n+2),.r.gold th:nth-child(n+2){text-align:right;white-space:nowrap}.r.gold a{color:inherit;text-decoration:underline;text-underline-offset:2px}.gold-old{color:#d97706;font-weight:600}
 @media (prefers-reduced-motion:reduce){.trip .rvsend,.trip .rvwarn{animation:none}}
 @media (prefers-reduced-motion:reduce){.trip .rvst,.trip .rvhd .rvh{animation:none}}
 </style>

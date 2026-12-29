@@ -1,0 +1,32 @@
+# 29/12/2026: lấy giá vàng 9999 (Bảo Tín Minh Châu, PNJ, Kim Tín) 30 phút/lần từ 7h đến 20h giờ Việt Nam,
+# ghi vào nhánh du-lieu (file gia-vang.json, chỉ giữ 1 commit). Trang web đọc file này, không cần máy chủ riêng.
+name: Cap nhat gia vang
+on:
+  schedule:
+    - cron: '7,37 0-13 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: gia-vang
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Lấy giá
+        run: |
+          mkdir -p /tmp/dl
+          git fetch --depth=1 origin du-lieu && git show origin/du-lieu:gia-vang.json > /tmp/dl/gia-vang.json || echo "chưa có file cũ"
+          node tools/gia-vang.mjs /tmp/dl/gia-vang.json
+      - name: Ghi vào nhánh du-lieu
+        run: |
+          cd /tmp/dl
+          git init -q -b du-lieu
+          git config user.name "cap-nhat-gia-vang"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gia-vang.json
+          git commit -qm "Cập nhật giá vàng $(date -u -d '+7 hours' '+%d/%m/%Y %H:%M')"
+          git push -fq "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" du-lieu
