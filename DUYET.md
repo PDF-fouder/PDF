@@ -17,7 +17,7 @@ Xem bản nháp: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
 - 29/12 · Kniusocute: thư mời bên người nhận – giao diện thiệp kem hồng, nút Đồng ý / Để mình suy nghĩ thêm, màn "Bạn muốn đi đâu nhỉ?" (tìm quán, bản đồ nhỏ, danh sách gợi ý)
 - 29/12 · Kniusocute: màn chọn quán của người nhận gọn hơn – 3 gợi ý + Xem tất cả, bản đồ nhỏ, nút chọn rõ, bộ lọc và jackpot gom vào Công cụ chọn địa điểm, nút xác nhận luôn ở đáy
 - 29/12 · Hoàng: sửa lỗi theo báo cáo kiểm thử – Tổng quan bấm đường/tìm đường mở bảng thông tin tuyến; giá xăng kỳ 24/12 + cảnh báo khi quá kỳ; nhãn "ước tính" cho số chỗ trống; bỏ chữ kỹ thuật; font Be Vietnam Pro; link kho mới PDF-fouder/PDF; bỏ Gmail khỏi link thư mời.
-- Kniusocute 29/12 14:40: Hẹn hò – quay jackpot tự tick quán ở màn chọn quán người nhận; nút "Để mình suy nghĩ thêm" đổi 10 câu vui; chữ popup Hẹn hò dùng Nunito
+- 29/12 · Kniusocute: Hẹn hò – quay jackpot tự tick quán ở màn chọn quán người nhận; nút "Để mình suy nghĩ thêm" đổi 10 câu vui; chữ popup Hẹn hò dùng Nunito
 
 ## Duyệt
 
