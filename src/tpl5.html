@@ -3128,6 +3128,52 @@ body.rp-on #twFab::after,body.sloton #twFab::after,body.rp-on #twFab *,body.slot
 /* thư mời gửi người ấy: hiện gọn 1 dòng, link đầy đủ để trong "Xem link" */
 .trip .thqa{display:block;padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,rgba(255,95,168,.16),rgba(168,85,247,.16));border:1px solid rgba(255,95,168,.45);color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
 .trip .thqd{margin:6px 0 2px;font-size:12.5px;color:var(--mute)}.trip .thqd summary{cursor:pointer}.trip .thqd .dm-ip{margin-top:6px;font-size:12px}
+/* ---------- 29/12 · Kniusocute: bảng Chơi zì & thư mời – cỡ nút, cỡ chữ thống nhất ----------
+   Trước: nhiều lớp sửa chồng nhau nên mỗi loại nút một cỡ (chip 28–38px, chữ 12–13,5px, nút chọn ai 78px
+   chữ 12px, ô nhập 38px…), chữ Times New Roman lại nhỏ mắt hơn → nút to mà chữ bé.
+   Nay 3 cỡ duy nhất: ô lựa chọn (chip) cao 38px, nút / ô nhập cao 42px, nút chính cuối bảng cao 54px;
+   chữ trong mọi nút/ô 15px, nhãn phụ 13,5px; cùng bo góc 10px. */
+html body .trip{--c-chip:38px;--c-ctl:42px;--c-r:10px;--c-fs:15px;--c-fs2:13.5px}
+html body .trip .tsec h4{font-size:16.5px!important;line-height:1.3;margin:0 0 10px!important}
+html body .trip .tlab,html body .trip .rvsb h6{font-size:var(--c-fs2)!important;margin:12px 0 6px!important}
+html body .trip .tsel,html body .trip .tnote,html body .trip .rvhint,html body .trip .rvfrom{font-size:var(--c-fs2)!important;line-height:1.45}
+/* chip lựa chọn */
+html body .trip .tchips{gap:8px!important}
+html body .trip .tchips button{min-height:var(--c-chip)!important;height:auto!important;padding:6px 14px!important;border-radius:var(--c-r)!important;font-size:var(--c-fs)!important;font-weight:500;line-height:1.25}
+html body .trip .tchips button[aria-pressed=true]{font-weight:600}
+html body .trip .tchips[data-name=first]{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}
+html body .trip .tchips[data-name=first] button,html body .trip .tchips[data-name=pmax] button{justify-content:center;min-height:var(--c-ctl)!important}
+/* chọn "Đi với ai": thấp lại, chữ to hơn */
+html body .trip .tchips[data-name=who] button{height:auto!important;min-height:66px!important;padding:8px 4px!important;gap:5px;font-size:var(--c-fs)!important;border-radius:12px!important}
+html body .trip .tchips[data-name=who] button::before{width:22px!important;height:22px!important}
+/* nút phụ, ô nhập, chọn ngày giờ */
+html body .trip .tpick{gap:8px!important}
+html body .trip .tpick button,html body .trip .tren button{min-height:var(--c-ctl)!important;padding:0 14px!important;border-radius:var(--c-r)!important;font-size:var(--c-fs)!important;font-weight:600}
+html body .trip .tsearch input,html body .trip .tother,html body .trip .tren input,html body .trip .twhen input,html body .trip .twhen select,html body .trip .rvq input,html body .trip .rvmail input{height:var(--c-ctl)!important;min-height:var(--c-ctl)!important;box-sizing:border-box;padding:0 12px!important;border-radius:var(--c-r)!important;font-size:var(--c-fs)!important}
+html body .trip .tnum button{width:38px;height:38px;font-size:18px}html body .trip .tnum b{font-size:17px}
+/* "Ai chọn quán?" */
+html body .trip .tpby>span{font-size:var(--c-fs2)!important}
+html body .trip .tpbs{border-radius:12px}
+html body .trip .tpbs button{height:34px;font-size:14px!important;border-radius:9px}
+html body .trip .tpv b{font-size:15px}html body .trip .tpv small{font-size:12px}html body .trip .tpv button{font-size:14px}
+/* nút chính cuối bảng */
+html body .trip .tspin{min-height:54px!important}
+html body .trip .tspin .tsl b{font-size:16.5px!important}
+html body .trip .tspin small{font-size:13px!important}
+html body .trip .tself,html body .trip .rvlnk{font-size:14px!important}
+/* thư mời bên người nhận */
+html body .trip .rvbig{gap:8px}
+html body .trip .rvbig button{min-height:var(--c-ctl)!important;height:auto!important;padding:8px 12px!important;flex-direction:row!important;gap:8px!important;justify-content:center;border-radius:var(--c-r)!important;font-size:var(--c-fs)!important}
+html body .trip .rvbig button i{font-size:17px!important;margin:0!important}
+html body .trip .rvsb h5{font-size:16px!important}
+html body .trip .rved button,html body .trip .rvnb button{min-height:34px;font-size:14px!important;border-radius:var(--c-r)!important}
+html body .trip .rvjack{min-height:54px!important;border-radius:12px!important}
+html body .trip .rvjack .rvjt{font-size:16px!important}html body .trip .rvjack .rvjs{font-size:13px!important}
+html body .trip .rvsend{min-height:54px!important;font-size:16.5px!important;border-radius:12px!important}
+html body .trip .rvmail button,html body .trip .rvcal{min-height:var(--c-ctl)!important;font-size:var(--c-fs)!important;border-radius:var(--c-r)!important}
+html body .trip .rvbig button{white-space:nowrap}
+@media (max-width:440px){html body .trip .rvbig{display:grid!important;grid-template-columns:1fr!important}html body .trip .rvbig button{justify-content:flex-start!important;padding:0 14px!important}}
+@media (max-width:380px){html body .trip{--c-fs:14.5px}html body .trip .tchips[data-name=who] button{min-height:60px!important;font-size:14px!important}}
 </style>
 <script>
 /* 16/12: nút "Hôm nay Chơi zì" nổi phía trên bản đồ (máy tính), thay cho mục trên thanh ngang; bấm = bấm mục cũ */

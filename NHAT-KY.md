@@ -9,6 +9,10 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2026-12-29 11:30 · Kniusocute
+- [Bản nháp] Bảng Chơi zì và thư mời: nút và chữ đồng nhất – mọi ô lựa chọn cao như nhau, nút/ô nhập cùng một cỡ, nút chính cuối bảng cùng một cỡ; chữ trong nút to hơn (15px), cùng bo góc.
+- Ô "Đi với ai" thấp lại, chữ to hơn; "Ăn uống / Cà phê / Vui chơi" chia đều 3 cột. Thư mời trên điện thoại: "Chỗ tôi đang đứng" và "Chạm chọn trên bản đồ" xếp thành 2 hàng ngang, chữ không bị xuống dòng.
+
 ## 2026-12-29 11:15 · Kniusocute
 - [Bản nháp] Hẹn hò – người gửi chọn được "Ai chọn quán?" ngay trên nút gửi: "Để người ấy chọn" (như cũ, người ấy quay jackpot) hoặc "Tôi chọn sẵn". Máy nhớ lựa chọn cho lần sau.
 - Chọn "Tôi chọn sẵn": nút chính thành "Quay chọn quán"; chọn xong hiện ô "Quán bạn chọn · Đổi quán" và nút "Tạo link gửi người ấy (kèm quán bạn đã chọn)". Lúc nào cũng chỉ có một nút chính.
