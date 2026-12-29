@@ -1,9 +1,6 @@
 # Trạng thái sửa bản đồ
 
-Trạng thái: ĐANG SỬA
-Người sửa: Hoàng
-Bắt đầu: 29/12/2026 17:20
-Đang sửa phần: Thẻ giá – chuyển sang trái dưới ô tìm, thêm trạm sạc, mũi tên mở bảng tổng hợp (bản nháp)
+Trạng thái: TRỐNG
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
