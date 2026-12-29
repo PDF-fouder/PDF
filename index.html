@@ -1140,17 +1140,17 @@ function render(){
  if(VIEW==='bai'){head('Bãi đỗ & điểm trông giữ','Chưa có biểu giá ô tô công khai trực tuyến – hỏi giá tại chỗ');h=LOTS.map((l,i)=>info('P',l.k==='free'?C_FREE:C_LOT,esc(l.n),esc(l.fee),l.k==='free'?'Miễn phí':'Thu phí',`data-lot="${i}"`)).join('')+`<div class="sec">Chưa định vị được</div>`+LOTS_UNPLACED.map(x=>info('P','#9aa0a6','',esc(x))).join('')}
  if(VIEW==='trong'){head('Chưa có quy định riêng','Đỗ theo luật chung (Luật TTATGT đường bộ 2024, Điều 18)');h=R.filter(o=>o.free>0).sort((a,b)=>b.free-a.free).map(o=>roadRow(o,'free')).join('')+`<div class="sec">Khu đất trống trên bản đồ</div>`+D.open.map((o,i)=>info('area',C_OPEN,esc(openTitle(o)),fmt(o.area)+' m² · không phải bãi chính thức','≈'+fmt(o.slots)+' xe',`data-open="${i}"`)).join('')+`<div class="sec">Đã đề xuất làm bãi đỗ</div>`+PLANNED.map(x=>info('P','#9aa0a6','',esc(x.n))).join('')}
  if(VIEW==='nl'){const ron=(FUEL_PRICE.rows.find(r=>/95-III/.test(r[0]))||FUEL_PRICE.rows[0]),g0=GOLD&&GOLD.shops&&GOLD.shops.length?GOLD.shops.reduce((a,b)=>b.sell<a.sell?b:a):null;
-  const back=`<button class="nlback" id="nlBack">‹ Tiện ích</button>`;
-  if(!NLS){head('Tiện ích','Trạm xăng, trạm sạc và giá vàng quanh Thái Nguyên');
+  const back='';const nlHead=(t,s)=>{head(t,s);const ph=$('phead');ph.classList.add('nlh');ph.insertAdjacentHTML('afterbegin','<button class="nlback" id="nlBack" aria-label="Quay lại Tiện ích"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 6.4 14 5l-7 7 7 7 1.4-1.4L9.8 12z"/></svg><span>Tiện ích</span></button>')};
+  if(!NLS){$('phead').classList.remove('nlh');head('Tiện ích','Trạm xăng, trạm sạc và giá vàng quanh Thái Nguyên');
    h=`<div class="nlmenu">${[['fuel','⛽','Trạm xăng',`${FUEL.length} trạm · RON 95-III ${fmt(ron[1])} đ/lít`],['ev','⚡','Trạm sạc xe điện',`${EV.length} trạm VinFast · 3.858 đ/kWh`],['gold','🥇','Giá vàng 9999',g0?`Nhẫn trơn từ ${goldTr(g0.sell)} tr/chỉ (${esc(g0.n)})`:'Bảo Tín Minh Châu, PNJ, Kim Tín']].map(([k,ic,t,s])=>`<button class="nlit" data-nls="${k}"><i aria-hidden="true">${ic}</i><span><b>${t}</b><small>${s}</small></span><em aria-hidden="true">›</em></button>`).join('')}</div>`}
-  else if(NLS==='fuel'){head('Trạm xăng','Giá Petrolimex vùng 1 từ '+FUEL_PRICE.eff);
+  else if(NLS==='fuel'){nlHead('Trạm xăng','Giá Petrolimex vùng 1 từ '+FUEL_PRICE.eff);
    h=back+`<table class="r"><tr><th>Mặt hàng</th><th>đ/lít</th></tr>${FUEL_PRICE.rows.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${fmt(b)}</td></tr>`).join('')}</table><div class="note">${FUEL_PRICE.nextAt&&Date.now()>Date.parse(FUEL_PRICE.nextAt)?`<b class="gold-old">Giá có thể đã đổi</b> từ kỳ điều chỉnh ${FUEL_PRICE.next.replace(' (dự kiến)','')}. Xem giá mới tại <a href="${FUEL_PRICE.src}" target="_blank" rel="noopener">Petrolimex</a>.`:`Kỳ điều chỉnh tiếp theo ${FUEL_PRICE.next}.`}</div>
    <div class="sec">Các trạm · mức đông ước tính</div>`+FUEL.map((f,i)=>({f,i,c:crowd(f,'fuel')})).sort((a,b)=>a.c.s-b.c.s).map(({f,i,c})=>info('fuel',C_FUEL,esc(f.n),esc(f.a)+' · '+esc(f.acc)+`<br><span class="crowd" title="${esc(c.why)}">${starTxt(c.s)} <small>${c.s<=2.5?'ít đông':c.s<=3.5?'đông vừa':'hay đông'} · ${esc(c.why)}</small></span>`,'',`data-fuel="${i}"`)).join('')+FUEL_UNPLACED.map(x=>info('fuel','#9aa0a6','',esc(x)+' – chưa định vị')).join('')+
    `<div class="note">Mức đông chấm 2–5 sao (càng nhiều sao càng dễ phải chờ), ước tính từ vị trí: gần trung tâm, nằm trên trục đường chính đi làm, gần khu đông người, số lượt đánh giá trên Google. Chưa phải số đo thực tế; giờ cao điểm thường 6h30–8h và 17h–18h30.</div>`}
-  else if(NLS==='ev'){head('Trạm sạc xe điện','VinFast · 3.858 đ/kWh');
+  else if(NLS==='ev'){nlHead('Trạm sạc xe điện','VinFast · 3.858 đ/kWh');
    h=back+`<div class="sec">Các trạm · mức đông ước tính</div>`+EV.map((e,i)=>({e,i,c:crowd(e,'ev')})).sort((a,b)=>a.c.s-b.c.s).map(({e,i,c})=>info('ev',C_EV,esc(e.n),esc(e.ports)+' · '+esc(e.h)+`<br><span class="crowd" title="${esc(c.why)}">${starTxt(c.s)} <small>${c.s<=2.5?'ít đông':c.s<=3.5?'đông vừa':'hay đông'} · ${esc(c.why)}</small></span>`,'3.858 đ/kWh',`data-ev="${i}"`)).join('')+EV_UNPLACED.map(x=>info('ev','#9aa0a6','',esc(x))).join('')+
    `<div class="note">Mức đông chấm 2–5 sao, ước tính từ vị trí (trung tâm, trục đường chính, khu đông người) và giờ mở cửa; VinFast chưa công bố số cổng nên chưa tính được. Chưa phải số đo thực tế.</div>`}
-  else{head('Giá vàng 9999','Nhẫn tròn trơn · nghìn đồng/chỉ');h=back+goldHTML()}}
+  else{nlHead('Giá vàng 9999','Nhẫn tròn trơn · nghìn đồng/chỉ');h=back+goldHTML()}}
  if(VIEW==='dd'){const caps=DEST.map(d=>capOf(d));const nb=caps.filter(c=>!c).length;if(isMobile()&&DESTI!==null){const d=DEST[DESTI];head(esc(d.n),esc(CATS[d.cat][0])+(d.rc?' · '+rvTxt(d):''))}else head('Địa điểm đông người',`${DEST.length} địa điểm · ${nb} nơi thiếu chỗ cho 20 xe trong 1 km lúc ${hm(T)}`);
   h=`<div id="destBox"></div>`;const TRIPV=window.TRIPMODE&&typeof TR!=='undefined'&&TR.cur&&DESTI!==null&&DEST[DESTI]&&DEST[DESTI].n===TR.cur.n;if(TRIPV){}else if(isMobile()&&DESTI!==null){h+=`<button class="back" id="ddBack">‹ Xem danh sách địa điểm</button>`}else{h+=`
   <div class="cats"><button data-cat="all" aria-pressed="${DCAT==='all'}">Tất cả</button>${Object.entries(CATS).map(([k,[n,c]])=>`<button data-cat="${k}" aria-pressed="${DCAT===k}"><span class="dot" style="background:${c};margin:0"></span>${n}</button>`).join('')}</div>
@@ -1163,6 +1163,7 @@ function render(){
  $('pbody').innerHTML=h;
  if(VIEW==='dd'&&DESTI!==null)destBox()}
 /* Được đỗ / Cấm đỗ: chọn để làm nổi trên bản đồ */
+$('phead').addEventListener('click',e=>{if(e.target.closest('#nlBack')){NLS=null;setView('nl')}});
 $('pbody').addEventListener('click',e=>{const t=e.target;
  if(t.closest('[data-unfoc]')){setFoc(null);render();return}
  const g=t.closest('[data-cg]');if(g){const k=g.dataset.cg;CAMX.has(k)?CAMX.delete(k):CAMX.add(k);render();return}
@@ -4180,7 +4181,7 @@ html body .trip .ivtop{box-shadow:none}
 .nlit i{font-style:normal;font-size:22px;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:var(--bg)}
 .nlit span{flex:1;display:flex;flex-direction:column;gap:2px}.nlit b{font-size:15px}.nlit small{font-size:12.5px;color:var(--mute)}.nlit em{font-style:normal;font-size:22px;color:var(--mute)}
 .nlit:hover{border-color:var(--acc)}
-.nlback{margin:2px 16px 6px;padding:6px 10px;min-height:36px;border:0;border-radius:10px;background:var(--hover);color:var(--acc);font:inherit;font-weight:600;cursor:pointer}
+#phead .nlback{display:inline-flex;align-items:center;gap:2px;margin:0 0 6px -6px;padding:4px 10px 4px 4px;min-height:34px;border:0;border-radius:10px;background:var(--hover);color:var(--acc);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}#phead .nlback svg{width:20px;height:20px;fill:currentColor}#phead .nlback:hover{background:color-mix(in srgb,var(--acc) 14%,transparent)}
 .crowd{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:baseline;margin-top:3px}.crowd small{font-size:11.5px;color:var(--mute)}
 .stars{color:#f5a524;letter-spacing:1px;font-size:12.5px}.stars i{font-style:normal;color:var(--line)}
 .glist{padding:0 16px}.gl{display:flex;gap:10px;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}

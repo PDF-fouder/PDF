@@ -9,6 +9,9 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2026-12-29 16:30 · Hoàng
+- [Bản nháp] Tiện ích: nút "‹ Tiện ích" chuyển lên đầu bảng, ngay trên tiêu đề, nên luôn thấy dù đã cuộn xuống cuối danh sách trạm xăng, trạm sạc hay giá vàng.
+
 ## 2026-12-29 16:40 · Hoàng
 - [Bản nháp] Mục "Xăng & sạc" đổi tên thành "Tiện ích": bấm vào hiện 3 mục Trạm xăng, Trạm sạc xe điện, Giá vàng 9999; bấm từng mục mới hiện giá và danh sách nơi bán (có nút "‹ Tiện ích" để quay lại, bản đồ chỉ hiện đúng loại đang xem).
 - Mở bản đồ là thấy ngay thẻ giá gọn ở góc trên bên phải: xăng RON 95 và vàng 9999 (giá bán Bảo Tín Minh Châu); bấm vào mở thẳng mục tương ứng.
