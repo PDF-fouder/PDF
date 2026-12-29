@@ -1,7 +1,9 @@
 # Trạng thái sửa bản đồ
 
-Trạng thái: TRỐNG
-Người chờ: Kniusocute · từ 10:52 · muốn sửa: Hẹn hò – người gửi chọn kiểu thư mời (để người ấy chọn quán / tôi chọn sẵn quán)
+Trạng thái: ĐANG SỬA
+Người sửa: Kniusocute
+Bắt đầu: 2026-12-29 11:00
+Đang sửa phần: Hẹn hò – người gửi chọn kiểu thư mời (để người ấy chọn quán / tôi chọn sẵn quán)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
