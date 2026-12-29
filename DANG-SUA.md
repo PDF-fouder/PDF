@@ -1,9 +1,9 @@
 # Trạng thái sửa bản đồ
 
 Trạng thái: ĐANG SỬA
-Người sửa: Hoàng
-Bắt đầu: 29/12/2026 10:45
-Đang sửa phần: Xăng & sạc – thêm bảng giá vàng 9999 (BTMC, PNJ, Kim Tín) tự cập nhật (bản nháp)
+Người sửa: Kniusocute
+Bắt đầu: 2026-12-29 11:00
+Đang sửa phần: Hẹn hò – người gửi chọn kiểu thư mời (để người ấy chọn quán / tôi chọn sẵn quán)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
