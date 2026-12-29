@@ -3,6 +3,12 @@
 Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của người sửa thêm 1 mục theo mẫu:
 
 ```
+## 2026-12-29 17:30 · Hoàng
+- [Bản nháp] Thẻ giá trên bản đồ chuyển sang bên trái, ngay dưới ô tìm kiếm (máy tính); trên điện thoại nằm dưới nút giờ.
+- Thẻ có 3 biểu tượng: ⛽ giá xăng (bấm → mục Trạm xăng), 🥇 giá vàng (→ mục Giá vàng), ⚡ sạc điện (→ mục Trạm sạc); nút mũi tên › bên phải mở bảng tổng hợp Tiện ích: 3 mục + giá đầy đủ xăng dầu, sạc điện, vàng.
+- Máy tính: khi bảng bên trái mở thì thẻ giá tạm ẩn, bỏ nút mũi tên thu/mở bảng lúc bảng đã đóng (thẻ giá thay chỗ đó). Dời số % zoom trên điện thoại xuống dưới thẻ cho khỏi đè.
+- Đã thử trên máy tính 1440px và điện thoại 390/360px: bấm từng biểu tượng mở đúng mục, không tràn mép, không lỗi.
+
 ## 2026-12-15 11:20 · <Tên người sửa>
 - Tóm tắt dễ hiểu, 1–4 gạch đầu dòng, nói người dùng sẽ thấy gì khác trên bản đồ.
 ```

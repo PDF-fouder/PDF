@@ -22,9 +22,11 @@ Xem bản nháp: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
 - 29/12 · Hoàng: "Xăng & sạc" thành "Tiện ích" (Trạm xăng / Trạm sạc / Giá vàng); thẻ giá xăng + vàng gọn trên bản đồ; mức đông ước tính 2–5 sao cho trạm xăng, trạm sạc; giá vàng dạng danh sách gọn.
 - 29/12 · Hoàng: nút quay lại Tiện ích luôn hiện ở đầu bảng.
 
+- 29/12 · Hoàng: thẻ giá chuyển sang trái dưới ô tìm, thêm ⚡ trạm sạc, mũi tên mở bảng tổng hợp Tiện ích
+
 ## Duyệt
 
-- Hoàng: ✅ đồng ý · 29/12 17:12 (toàn bộ bản nháp đến "nút quay lại Tiện ích") – nhờ Kniusocute vào xem và duyệt
+- Hoàng: ⏳ chưa duyệt
 - Kniusocute: ⏳ chưa duyệt
 
 <!--
