@@ -142,6 +142,11 @@ Sửa dữ liệu quán: sửa `tools/det_manual.py` (chi tiết từ trang Goog
 - Kiểm tra cú pháp JS: `node -e "const s=require('fs').readFileSync('index.html','utf8');for(const x of s.matchAll(/<script>([\s\S]*?)<\/script>/g)){new Function(x[1])}"`
 - Nếu có Playwright + Chrome: `npm pack leaflet@1.9.4 && mkdir -p .leaflet && tar xzf leaflet-1.9.4.tgz -C .leaflet`,
   `python3 build.py --test`, mở `test.html` ở cỡ 1440×900 và 390×844, xem không có lỗi `pageerror`.
+- **Mọi thay đổi trên web đều phải thử cả bản điện thoại** (yêu cầu của Hoàng, 30/12/2026), không chỉ máy tính:
+  mở ở cỡ 390×844 và 360×740 (bật `is_mobile`, `has_touch`), bấm thử đúng các thao tác vừa sửa;
+  xem trang có tràn ngang không, chữ/nút có đè nhau, bị che (thanh trên, bảng dưới, thanh điều hướng) hay bị cắt không,
+  nút bấm có đủ lớn (khoảng 40px) không; chụp ảnh màn hình từng bước và tự xem. Có lỗi thì sửa xong mới báo xong,
+  và ghi vào nhật ký là đã thử trên điện thoại.
   (Ảnh nền vệ tinh, chỉ đường OSRM, tìm địa chỉ có thể không chạy được trong máy thử – bình thường.)
 - `test.html`, `.leaflet/` không được commit (đã có trong `.gitignore`).
 

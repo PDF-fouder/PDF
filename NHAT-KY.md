@@ -3,6 +3,9 @@
 Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của người sửa thêm 1 mục theo mẫu:
 
 ```
+## 2026-12-30 11:02 · Hoàng
+- [Bản nháp] CLAUDE.md mục 3: thêm quy tắc mọi thay đổi trên web đều phải thử cả bản điện thoại (390×844, 360×740) – thao tác, tràn mép, đè/che/cắt chữ, nút đủ lớn – sửa xong mới báo xong. Nhờ Kniusocute xem và duyệt.
+
 ## 2026-12-30 08:55 · Hoàng
 - Xuất bản phiên bản 3 lên web (Hoàng và Kniusocute đã đồng ý): Hẹn hò thư mời mới (người nhận tự chọn chỗ đón, quán, phong cách món, jackpot), mục Đi bằng gì, Tiện ích (trạm xăng, trạm sạc, giá vàng, thẻ giá trên bản đồ), sửa lỗi theo báo cáo kiểm thử, giao diện điện thoại.
 

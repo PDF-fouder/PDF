@@ -1,15 +1,15 @@
 # Duyệt bản nháp
 
-Bản nháp: TRỐNG
+Bản nháp: CÓ THAY ĐỔI CHỜ DUYỆT
 Xem bản nháp: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
 
 ## Thay đổi đang chờ
 
-(chưa có)
+- 30/12 · Hoàng: CLAUDE.md – quy tắc mọi thay đổi trên web phải thử cả bản điện thoại (390/360px) trước khi báo xong
 
 ## Duyệt
 
-- Hoàng: ⏳ chưa duyệt
+- Hoàng: ✅ đồng ý · 30/12/2026 11:00 (người đề xuất)
 - Kniusocute: ⏳ chưa duyệt
 
 <!--
