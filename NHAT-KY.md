@@ -3,6 +3,11 @@
 Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của người sửa thêm 1 mục theo mẫu:
 
 ```
+## 2026-12-30 15:35 · Hoàng
+- [Bản nháp] Chơi zì: ô điểm xuất phát ghi "Nhập địa chỉ xuất phát" (không điền chữ "Điểm chọn trên bản đồ" vào ô nữa); "Đi bằng gì?" đổi thành "Phương tiện di chuyển", bỏ dòng "Máy ưu tiên…"; Phong cách món bỏ chữ "bỏ trống = tất cả", thêm "Zì cũng đượt" (không chọn gì = Zì cũng đượt); "Không ăn được" tách khỏi Nâng cao, đặt trên Nâng cao, đổi tên "Không muốn ăn/Dị ứng" (cả thư mời người nhận).
+- [Bản nháp] Xoá 10 khu đất trống tính là chỗ đỗ ở Công viên Sông Cầu và sân cạnh đường Hùng Vương (~589 chỗ ước tính) – thực tế không được đỗ xe.
+- Đã thử máy tính 1440px, điện thoại 390/360px: các mục hiện đúng thứ tự, chọn/bỏ Zì cũng đượt đúng, jackpot, thư mời người nhận, nút quay lại vẫn chạy.
+
 ## 2026-12-30 15:15 · Hoàng
 - [Bản nháp] Phong cách món: tách "Món Âu / đồ ăn nhanh" thành 2 mục – Món Âu (pizza, khoai chiên, bít tết, gà rán kiểu Âu: 9 quán) và Đồ ăn nhanh (ăn vặt, bánh mì, bánh bao, tào phớ…: hiện có 3 quán – Nem 68, Bánh tráng Madame Ly, BanhmeeNgon). Link thư mời cũ vẫn đọc đúng. Lọc món "Ăn vặt" nhận cả bánh mì, bánh bao, tào phớ, xiên. Cập nhật tools/venues.py để lần quét quán sau tự xếp đúng.
 - Đã thử máy tính 1440px, điện thoại 390/360px: chip hiện đủ, chọn Đồ ăn nhanh quay ra đúng 3 quán + 6 quán gợi ý; thư mời người nhận và nút quay lại vẫn chạy đúng.
