@@ -1,7 +1,7 @@
 /* ---------- Vòng quay chọn quán ---------- */
 const VEN=D.venues||[];
 const TRIPL=L.layerGroup().addTo(map);
-const CUN={viet:'Món Việt',han:'Món Hàn',nhat:'Món Nhật',thai:'Món Thái',trung:'Món Hoa',au:'Món Âu / đồ ăn nhanh',chay:'Món chay'};
+const CUN={viet:'Món Việt',han:'Món Hàn',nhat:'Món Nhật',thai:'Món Thái',trung:'Món Hoa',au:'Món Âu',nhanh:'Đồ ăn nhanh',chay:'Món chay'};
 const prTxt=v=>v.prt||(PRN[v.pr]+(v.pe?' (ước tính)':''));
 const PRN={1:'Dưới 100k',2:'100–200k',3:'200–300k',4:'300–500k',5:'Trên 500k'};
 const KN={food:'Ăn uống',cafe:'Cà phê',fun:'Vui chơi',hotel:'Khách sạn / nhà nghỉ',park:'Công viên / đi dạo',cinema:'Rạp phim'};
@@ -161,7 +161,7 @@ const IVI={cal:'M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0
  plus:'M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z',filt:'M3 5h18v2l-7 7v5l-4 2v-7L3 7z',ok:'M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L21 7.5 19.6 6z',spark:'M9.5 2l1.7 4.6a3 3 0 0 0 1.8 1.8L17.5 10l-4.5 1.6a3 3 0 0 0-1.8 1.8L9.5 18l-1.7-4.6a3 3 0 0 0-1.8-1.8L1.5 10l4.5-1.6a3 3 0 0 0 1.8-1.8z',
  heart:'M12 21s-7.5-4.6-9.6-9.3C.9 8.4 3 4.5 6.7 4.5c2 0 3.4 1.1 5.3 3 1.9-1.9 3.3-3 5.3-3 3.7 0 5.8 3.9 4.3 7.2C19.5 16.4 12 21 12 21z'};
 const ivS=(k,c)=>`<svg class="${c||''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IVI[k]}"/></svg>`;
-const KEM={viet:'🍜',han:'🍲',nhat:'🍣',thai:'🌶️',trung:'🥟',au:'🍔',chay:'🥗'};
+const KEM={viet:'🍜',han:'🍲',nhat:'🍣',thai:'🌶️',trung:'🥟',au:'🍕',nhanh:'🥖',chay:'🥗'};
 const vEmo=v=>v.k==='food'?(KEM[v.cu]||'🍽️'):v.k==='cafe'?'☕':v.k==='cinema'?'🎬':v.k==='park'?'🌳':'🎡';
 /* danh sách gợi ý: dùng đúng bộ lọc của vòng quay (buildPool); có chữ tìm thì tìm theo tên trong cùng loại địa điểm */
 function rvList(){const q=(TR.rvQ||'').trim().toLowerCase();
@@ -323,7 +323,7 @@ function score(v,from){let s=(xHit(v,'dish')||xHit(v,'cu')?.8:0)+(xHit(v,'sp')||
   if(big)s+=v.grp*.6+(v.sp.includes('Rộng rãi')?.4:0);if(TR.sp.length)s+=TR.sp.filter(x=>v.sp.includes(x)).length*.3}
  else if(TR.who==='date'&&v.sp)s+=(v.sp.includes('Ấm cúng')||v.sp.includes('Thoáng mát'))?.4:0;
  return s}
-const DKW={'Lẩu':['lau','hotpot','hot pot'],'Nướng':['nuong','bbq','grill'],'Hải sản':['hai san','tom','cua','ghe','muc','hau','oc '],'Gà':['ga '],'Bò':['bo '],'Dê':['de '],'Cá':['ca '],'Phở':['pho'],'Bún/miến':['bun','mien'],'Cơm/món Việt':['com '],'Buffet':['buffet'],'Pizza/mì Ý':['pizza','mi y','spaghetti'],'Sushi':['sushi'],'Ăn vặt':['an vat','tokbokki','banh trang','nem ']};
+const DKW={'Lẩu':['lau','hotpot','hot pot'],'Nướng':['nuong','bbq','grill'],'Hải sản':['hai san','tom','cua','ghe','muc','hau','oc '],'Gà':['ga '],'Bò':['bo '],'Dê':['de '],'Cá':['ca '],'Phở':['pho'],'Bún/miến':['bun','mien'],'Cơm/món Việt':['com '],'Buffet':['buffet'],'Pizza/mì Ý':['pizza','mi y','spaghetti'],'Sushi':['sushi'],'Ăn vặt':['an vat','tokbokki','banh trang','nem ','banh mi','banh bao','tao pho','xien']};
 const hayW=v=>' '+hay(v).replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ')+' ';
 const cuL=()=>{const S=TR.role==='recv'?(TR.cuS||[]):[];return TR.cu.length?[...new Set([...TR.cu,...S])]:S.length?S:TR.cu};
 const cuTier=v=>TR.role==='recv'&&TR.cu.length&&(TR.cuS||[]).length?(TR.cu.includes(v.cu)?1:0):0;

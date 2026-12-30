@@ -3,6 +3,10 @@
 Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của người sửa thêm 1 mục theo mẫu:
 
 ```
+## 2026-12-30 15:15 · Hoàng
+- [Bản nháp] Phong cách món: tách "Món Âu / đồ ăn nhanh" thành 2 mục – Món Âu (pizza, khoai chiên, bít tết, gà rán kiểu Âu: 9 quán) và Đồ ăn nhanh (ăn vặt, bánh mì, bánh bao, tào phớ…: hiện có 3 quán – Nem 68, Bánh tráng Madame Ly, BanhmeeNgon). Link thư mời cũ vẫn đọc đúng. Lọc món "Ăn vặt" nhận cả bánh mì, bánh bao, tào phớ, xiên. Cập nhật tools/venues.py để lần quét quán sau tự xếp đúng.
+- Đã thử máy tính 1440px, điện thoại 390/360px: chip hiện đủ, chọn Đồ ăn nhanh quay ra đúng 3 quán + 6 quán gợi ý; thư mời người nhận và nút quay lại vẫn chạy đúng.
+
 ## 2026-12-30 12:05 · Hoàng
 - [Bản nháp] Mở trang nhanh hơn: dữ liệu bản đồ nhúng dạng JSON (trình duyệt đọc nhanh hơn), tính "điểm đến gần ô đỗ" nhanh hơn ~3 lần, nét các đoạn đỗ xe chỉ dựng khi cần hiện, popup trạm xăng/sạc/bãi chỉ dựng khi bấm, chấm địa điểm dựng 1 lần rồi dùng lại (không dựng lại ~300 chấm mỗi lần đổi mục/zoom), font tải không chặn trang. Đo ở máy chậm (CPU ×6): thời gian chạy mã lúc mở giảm ~44%, trang sẵn sàng sớm hơn ~25%.
 - [Bản nháp] Chuyển động mượt hơn: bỏ hiệu ứng làm mờ nền (blur) sau các thanh/bảng – rất nặng khi kéo bản đồ; nền thanh/bảng đặc hẳn để chữ phía sau không lộ ra (hết đè chữ).

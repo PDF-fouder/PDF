@@ -7,6 +7,7 @@ Xem bản nháp: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
 
 - 30/12 · Hoàng: CLAUDE.md – quy tắc mọi thay đổi trên web phải thử cả bản điện thoại (390/360px) trước khi báo xong
 - 30/12 · Hoàng: mở trang nhanh hơn, bỏ blur cho chuyển động mượt; trạng thái nền chung (tắt/bỏ dở chức năng nào cũng về nền, thẻ giá luôn quay lại); nút ‹ quay lại ở mọi bảng, Esc và nút Back điện thoại lùi 1 bước
+- 30/12 · Hoàng: tách phong cách món Món Âu (pizza, khoai chiên, bít tết…) và Đồ ăn nhanh (ăn vặt, bánh mì, bánh bao, tào phớ…)
 
 ## Duyệt
 
