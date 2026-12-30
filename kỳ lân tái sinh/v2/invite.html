@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Có một bất ngờ nhỏ dành cho bạn 💗</title>
+<meta name="description" content="Có một lời mời đặc biệt đang chờ bạn mở...">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0710">
+<!-- Ảnh xem trước khi gửi qua Messenger: không chứa ngày giờ, địa điểm hay thông tin riêng -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Someone has a little surprise for you 💗">
+<meta property="og:description" content="Có một lời mời đặc biệt đang chờ bạn mở...">
+<meta property="og:image" content="https://mrhoangchuyensuachua.github.io/bando-doxe-phandinhphung/invite-og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://mrhoangchuyensuachua.github.io/bando-doxe-phandinhphung/invite.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23E83E91' d='M12 21s-7.5-4.6-9.6-9.4C.9 8.1 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6l1 1.6 1-1.6c.8-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.6 4.2 7.1C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E">
+<style>
+:root{--pink:#E83E91;--pink2:#ff8cc6;--ink:#fff6fb;--mute:rgba(255,236,246,.72);--glass:rgba(30,10,24,.42);--line:rgba(255,190,225,.22)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{height:100%;background:#0b0710;color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+#gl,#fb{position:fixed;inset:0;width:100%;height:100%;display:block}
+#fb{display:none;place-items:center;background:radial-gradient(70% 60% at 50% 38%,#3a0d28,#0b0710 75%)}
+#fb .h{width:180px;height:180px;position:relative;transform:rotate(-45deg);margin-top:-18vh;filter:drop-shadow(0 0 40px rgba(232,62,145,.6))}
+#fb .h::before,#fb .h::after{content:"";position:absolute;inset:0;border-radius:50% 50% 0 50%;background:radial-gradient(circle at 30% 30%,#ffd1e8,#ff6fb3 35%,#c2185b 80%)}
+#fb .h::after{border-radius:0;inset:0 0 0 0;clip-path:none;display:none}
+.wrap{position:relative;z-index:2;min-height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:24px 18px calc(28px + env(safe-area-inset-bottom))}
+.card{width:min(440px,100%);text-align:center;padding:22px 20px 20px;border-radius:26px;background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);transition:opacity .5s,transform .5s}
+.card.out{opacity:0;transform:translateY(16px)}
+.eyebrow{font-size:11.5px;letter-spacing:.24em;font-weight:700;color:var(--pink2);text-transform:uppercase}
+h1{font-size:clamp(26px,7.4vw,34px);line-height:1.12;margin:8px 0 10px;font-weight:750;letter-spacing:-.02em}
+h2{font-size:clamp(22px,6vw,28px);line-height:1.15;margin:4px 0 8px;font-weight:720;letter-spacing:-.015em}
+.lead{color:var(--mute);font-size:16px}
+.msg{white-space:pre-line;text-align:left;font-size:16px;line-height:1.65;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid var(--line);margin:12px 0 14px;max-height:38vh;overflow:auto}
+.from{display:block;text-align:right;color:var(--pink2);font-size:14px;margin-top:6px}
+.btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:16px;min-height:52px;padding:0 22px;width:100%;transition:transform .15s,box-shadow .2s,background .2s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.97)}
+.pri{background:linear-gradient(135deg,#ff7ab8,#E83E91 55%,#b8176a);color:#fff;font-size:17px;box-shadow:0 12px 30px rgba(232,62,145,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.pri:hover{box-shadow:0 14px 38px rgba(232,62,145,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+.sec{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid var(--line);margin-top:10px;font-weight:600}
+.lnk{background:none;border:0;color:var(--mute);font:inherit;font-size:13.5px;text-decoration:underline;margin-top:14px;cursor:pointer}
+.btn[disabled]{opacity:.6;cursor:default}
+.q{font-size:18px;font-weight:650;margin-top:2px}
+.ip{width:100%;margin-top:10px;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:var(--ink);font:inherit;font-size:15px}.ip::placeholder{color:rgba(255,255,255,.45)}
+.small{font-size:12.5px;color:var(--mute);margin-top:12px;line-height:1.5}
+/* thẻ buổi hẹn sau khi đồng ý */
+.date{width:min(440px,100%);margin-top:14px;text-align:left;padding:18px;border-radius:24px;background:rgba(20,8,16,.72);border:1px solid var(--line);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);animation:rise .6s ease-out}
+.date h3{font-size:20px;margin:2px 0 12px;letter-spacing:-.01em}
+.row{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:9px 0;border-top:1px solid rgba(255,190,225,.12);font-size:15px}
+.row:first-of-type{border-top:0}
+.row small{display:block;color:var(--mute);font-size:13px}
+.legs{margin:8px 0 4px;padding:12px;border-radius:16px;background:rgba(255,255,255,.05)}
+.leg{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center;padding:6px 0;font-size:14.5px}
+.leg i{width:14px;height:4px;border-radius:2px}
+.leg b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tot{display:flex;justify-content:space-between;border-top:1px dashed rgba(255,190,225,.25);margin-top:6px;padding-top:8px;font-size:14px;color:var(--mute)}
+.tot b{color:var(--ink)}
+.acts{display:grid;gap:10px;margin-top:14px}
+.acts a{display:flex;align-items:center;justify-content:center;text-decoration:none}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+/* hạt tim bay khi đồng ý */
+.burst{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.burst span{position:absolute;bottom:-30px;font-size:22px;animation:fly var(--d) ease-out forwards;opacity:0}
+@keyframes fly{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),-105vh) scale(1.1) rotate(var(--r))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="fb" aria-hidden="true"><div class="h"></div></div>
+<main class="wrap"><section class="card" id="card" aria-live="polite"><p class="lead">Đang mở lời mời…</p></section><div id="more"></div></main>
+<div class="burst" id="burst" aria-hidden="true"></div>
+<script>
+{
+/* ============ cấu hình (build.py điền địa chỉ máy chủ lời mời) ============ */
+const API="";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+const hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const km=x=>(+x).toFixed(1).replace('.',',')+' km';
+const WD=['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+async function api(body){const r=await fetch(API,{method:'POST',body:JSON.stringify(body)});return r.json()}
+
+/* ============ TRÁI TIM 3D – WebGL thuần, tự viết (không dùng tài nguyên có bản quyền) ============ */
+const H={mode:0,open:0,target:0,beat:1,t0:performance.now(),ok:false};
+(function(){const cv=$('gl');let gl;try{gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'})}catch(_){}
+ if(!gl){cv.style.display='none';$('fb').style.display='grid';return}
+ const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+ const fs=`precision highp float;uniform vec2 R;uniform float T,O,M,B;
+ float hash(float n){return fract(sin(n)*43758.5453);}
+ float heart(vec3 p){float k=.5*(1.+.055*B);p.y-=.1;p/=k;vec3 q=p*15.;q.x=abs(q.x);
+  q.y=4.+q.y*1.2-q.x*sqrt(max((20.-q.x)/15.,0.));q.z*=2.-q.y/15.;return(length(q)-15.)/15.*.3*k;}
+ vec3 nrm(vec3 p){vec2 e=vec2(.0015,0.);return normalize(vec3(heart(p+e.xyy)-heart(p-e.xyy),heart(p+e.yxy)-heart(p-e.yxy),heart(p+e.yyx)-heart(p-e.yyx)));}
+ vec3 env(vec3 d){float g=.5+.5*d.y;vec3 c=mix(vec3(.05,.01,.04),vec3(.55,.12,.32),g*g);
+  c+=vec3(1.,.85,.95)*smoothstep(.93,.995,dot(d,normalize(vec3(-.5,.75,.45))))*2.2;
+  c+=vec3(1.,.6,.8)*smoothstep(.96,1.,dot(d,normalize(vec3(.75,.2,.6))))*1.1;
+  c+=vec3(.9,.3,.6)*pow(max(0.,1.-abs(d.y+.15)*3.),3.)*.35;return c;}
+ void main(){float mn=min(R.x,R.y);vec2 uv=(gl_FragCoord.xy-.5*R)/mn;float por=step(R.x,R.y);
+  float a=.38*sin(T*.23)+O*.6, el=.08*sin(T*.31)-.03;
+  float dist=mix(3.4,3.0,O)-M*.12;vec3 ro=vec3(sin(a)*dist,el+.05,cos(a)*dist);
+  vec3 ta=vec3(0.,.02,0.);vec3 ww=normalize(ta-ro),uu=normalize(cross(ww,vec3(0,1,0))),vv=cross(uu,ww);
+  vec2 sv=uv;sv.y-=por*mix(.42,.5,O)*(R.y/R.x-1.)/max(R.y/R.x-1.,.01)+(1.-por)*.1;vec3 rd=normalize(sv.x*uu+sv.y*vv+1.9*ww);
+  // nền: tối, ánh hồng, hạt sáng bay
+  vec3 col=mix(vec3(.04,.012,.035),vec3(.2,.03,.12),smoothstep(1.2,0.,length(sv)));
+  for(int i=0;i<26;i++){float fi=float(i);vec2 c=vec2(hash(fi)*2.-1.,mod(hash(fi+7.)*2.+T*(.015+.03*hash(fi+3.)),2.4)-1.2);c.x*=R.x/R.y*.55;
+   float s=.004+.012*hash(fi+11.);float tw=.6+.4*sin(T*1.7+fi);col+=vec3(1.,.55,.8)*smoothstep(s,0.,length(uv-c))*tw*(.5+M*.8);}
+  float t=0.,dm=9.,h;vec3 p;bool hit=false;
+  for(int i=0;i<140;i++){p=ro+rd*t;h=heart(p);dm=min(dm,h*1.6);if(h<.0008){hit=true;break;}t+=h;if(t>6.)break;}
+  col+=vec3(1.,.3,.62)*exp(-dm*14.)*(.55+.35*B+M*.5);           // quầng sáng
+  if(hit){vec3 n=nrm(p);float fr=pow(1.-max(dot(n,-rd),0.),3.);
+   vec3 rf=env(reflect(rd,n));vec3 rr=env(refract(rd,n,.72));
+   vec3 body=mix(vec3(1.,.26,.6),vec3(1.,.62,.82),.5+.5*n.y)*(.7+.5*rr);
+   float sss=pow(max(0.,dot(-rd,normalize(vec3(0.,-.3,-1.)))),2.)*.35;
+   col=mix(body+sss*vec3(1.,.4,.7),rf,.25+.65*fr);
+   col+=pow(max(dot(reflect(rd,n),normalize(vec3(-.5,.75,.45))),0.),60.)*vec3(1.)*1.6;
+   col+=pow(max(dot(reflect(rd,n),normalize(vec3(.75,.2,.6))),0.),24.)*vec3(1.,.8,.9)*.4;
+   col+=vec3(1.,.4,.7)*M*.18;}
+  col*=1.-.35*dot(uv*.7,uv*.7);col=col/(1.+col*.18);col=pow(col,vec3(.92));
+  gl_FragColor=vec4(col,1.);}`;
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
+ let pr;try{pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw 0}catch(e){console.warn(e);cv.style.display='none';$('fb').style.display='grid';return}
+ gl.useProgram(pr);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ const U={R:gl.getUniformLocation(pr,'R'),T:gl.getUniformLocation(pr,'T'),O:gl.getUniformLocation(pr,'O'),M:gl.getUniformLocation(pr,'M'),B:gl.getUniformLocation(pr,'B')};
+ // giới hạn số điểm ảnh để mượt trên điện thoại
+ function size(){const dpr=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;let s=dpr*.8;const maxPx=1.1e6;if(w*h*s*s>maxPx)s=Math.sqrt(maxPx/(w*h));cv.width=Math.round(w*s);cv.height=Math.round(h*s);gl.viewport(0,0,cv.width,cv.height)}
+ size();addEventListener('resize',size);
+ let last=0,ft=[];
+ function frame(now){const t=(now-H.t0)/1000;H.open+=(H.target-H.open)*.045;
+  const bp=H.mode===2?1.6:1.05,x=(t*bp)%1;H.beat=reduce?0:Math.max(0,Math.exp(-x*14)*1.)+.6*Math.max(0,Math.exp(-Math.max(0,x-.18)*16))*(x>.18?1:0);
+  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,reduce?2.:t);gl.uniform1f(U.O,H.open);gl.uniform1f(U.M,H.mode===2?1:0);gl.uniform1f(U.B,H.beat);gl.drawArrays(gl.TRIANGLES,0,3);
+  // tự giảm độ phân giải nếu máy chậm
+  if(last){ft.push(now-last);if(ft.length>40){const avg=ft.reduce((a,b)=>a+b)/ft.length;ft=[];if(avg>34&&cv.width>360){cv.width=Math.round(cv.width*.8);cv.height=Math.round(cv.height*.8);gl.viewport(0,0,cv.width,cv.height)}}}last=now;
+  if(!reduce&&!document.hidden)requestAnimationFrame(frame)}
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!reduce){last=0;requestAnimationFrame(frame)}});
+ H.ok=true;H.draw=()=>{if(reduce)frame(performance.now())};requestAnimationFrame(frame)})();
+
+/* ============ DỮ LIỆU LỜI MỜI ============ */
+const hp=new URLSearchParams(location.hash.slice(1));
+const TOKEN=hp.get('t'),SIMPLE=hp.get('m'),XS=hp.get('x'),ZS=hp.get('z');
+/*IVTPL-START*/
+/* Dùng chung cho bản đồ và thiệp mời (build.py chép khối này sang invite.html) */
+const IV_TPL={
+ romantic:['{call}, dạo này mỗi lần thấy điều gì đẹp, {S} đều muốn kể cho {R} nghe đầu tiên. Nên {S} muốn rủ {R} {act} vào {when} sắp tới – chỉ hai đứa mình thôi. {Rc} cho {S} cơ hội đó nhé? 💗',
+  '{call}, có những người chỉ cần ngồi cạnh thôi là thấy bình yên – với {S}, người đó là {R}. {Sc} muốn dành {when} để {act} cùng {R}. {Rc} đi với {S} nha?',
+  '{Sc} đã nghĩ khá lâu mới dám viết mấy dòng này 🌷 {Sc} muốn mời {R} {act} vào {when}, để mình có thêm một kỷ niệm thật đẹp cùng nhau. {Rc} đồng ý không?'],
+ funny:['{call}, {S} vừa phát hiện một chuyện nghiêm trọng: lịch của {S} đang trống đúng {when}, mà chỗ trống đó vừa khít với {R} 😌 {Rc} có muốn lấp đầy nó bằng việc {act} cùng {S} không?',
+  'Thông báo khẩn 📢 {Sc} xin trân trọng mời {R} {act} vào {when}. Bao vui, bao chuyện trò, bao luôn tiếng cười. Bấm đồng ý để nhận ưu đãi nhé 😆',
+  '{call}, {S} đã tập nói câu này trước gương ba lần rồi đó: {R} đi hẹn hò với {S} nha? 🙈 Từ chối thì {S} buồn năm phút thôi, mà đồng ý thì {S} vui cả tuần.'],
+ cute:['{call} ơi 🥺 {Sc} muốn rủ {R} {act} vào {when} nè. Có đồ ngon, có chuyện vui, và có {S} ngồi cạnh nữa. {Rc} đi với {S} nhaaa? 💕',
+  'Hôm nay {S} có một món quà nhỏ: một buổi hẹn dành riêng cho {R} 🎀 Mình cùng {act} vào {when} nhé, {S} hứa sẽ làm {R} cười thật nhiều.',
+  '{call}, {S} muốn hỏi một câu nhỏ xíu thôi: {R} có muốn cùng {S} {act} vào {when} không? 💗 {Sc} để dành cả một ngày vui cho {R} rồi đó.'],
+ luxury:['{call}, {S} muốn trân trọng mời {R} cùng {act} vào {when}. Một không gian đẹp, một chút thời gian chậm lại, và một người đồng hành mà {S} thật sự quý. Mong {R} nhận lời.',
+  'Có những cuộc hẹn đáng được chuẩn bị thật chu đáo – và {S} muốn dành điều đó cho {R}. {Rc} có sẵn lòng cùng {S} {act} vào {when} không? 🥂',
+  '{call}, {S} đã chuẩn bị {when} thật chỉn chu, chỉ còn thiếu {R}. {Sc} rất mong được cùng {R} {act}.'],
+ poetic:['Nếu {when} là một thước phim, {S} muốn cảnh đẹp nhất có {R} trong đó 🎞️ Mình cùng {act}, để thành phố lên đèn và câu chuyện tự kể tiếp. {Rc} nhé?',
+  '{call}, có một khoảnh khắc {S} cứ hình dung mãi: {R} cười, đèn vàng, và mình chẳng vội đi đâu cả 🌙 {Sc} muốn biến nó thành thật – {R} {act} với {S} nhé?',
+  'Gió đổi mùa rồi, {S} cũng muốn đổi một thói quen: thay vì chỉ nghĩ về {R}, {S} muốn được gặp {R} 🍂 Mình {act} vào {when} nha?'],
+ direct:['{call}, {S} nói thẳng nhé: {S} thích nói chuyện với {R} và muốn mời {R} đi hẹn hò. Mình {act} vào {when} được không?',
+  '{Sc} muốn mời {R} một buổi hẹn đúng nghĩa: {act} vào {when}, nói chuyện thoải mái, không áp lực gì cả. Nếu {R} cũng muốn thì đồng ý nhé.',
+  '{call}, {S} không giỏi nói mấy lời bay bổng, chỉ muốn hỏi: {R} đi {act2} với {S} nhé? {Sc} sẽ rất vui nếu {R} nhận lời.']};
+/* 17/12: thư trả lời ĐỒNG Ý (người nhận gửi lại cho người mời). {S} = người viết thư trả lời tự xưng, {R} = cách gọi người mời. */
+const IV_RTPL={
+ romantic:['{call}, {S} đọc lời mời của {R} mấy lần liền rồi đó 💗 {Sc} đồng ý nha. Hẹn gặp {R}, {S} mong lắm.','{call}, cảm ơn {R} đã rủ {S}. {Sc} đồng ý đi cùng {R} rồi nè, giờ chỉ chờ tới ngày đó thôi 🌷'],
+ funny:['{call}, {S} đã suy nghĩ rất kỹ… trong đúng ba giây 😆 Câu trả lời là: đồng ý! {Rc} nhớ giữ lời làm {S} cười nhé.','Thông báo: lời mời của {R} đã được {S} duyệt ✅ {Sc} đồng ý rồi nha, không đổi ý đâu 😌'],
+ cute:['{call} ơi 🥺 {Sc} đồng ý rồi nè! {Sc} chờ ngày được đi với {R} lắm luôn 💕','{call}, {S} nhận lời rồi nha 🎀 Nhớ đến đúng giờ, {S} đợi {R} đó.'],
+ luxury:['{call}, {S} rất vui khi nhận được lời mời của {R}. {Sc} xin nhận lời và mong tới ngày được gặp {R}.','{call}, cảm ơn {R} đã chuẩn bị thật chu đáo. {Sc} đồng ý và rất mong buổi hẹn này 🥂'],
+ poetic:['{call}, lời mời của {R} như một buổi chiều nắng nhẹ 🌙 {Sc} đồng ý, để mình cùng viết tiếp câu chuyện nhé.','{call}, {S} gật đầu rồi đó 🍂 Hẹn {R} ở cảnh đẹp nhất trong thước phim của mình.'],
+ direct:['{call}, {S} đồng ý. Hẹn gặp {R} nhé.','{call}, {S} nhận lời. {Sc} cũng muốn đi với {R} lâu rồi.']};
+/* Người đọc thư đáp lại thì xưng hô thế nào: cặp ngang hàng (tớ–cậu, mình–bạn…) giữ nguyên; cặp anh–em, chị–em… thì đảo lại. Trả về [tự xưng, gọi người kia]. */
+const IV_PEER=['tớ','mình','tôi','tui','tao'];
+const ivFlip=(S,R)=>IV_PEER.includes((S||'').toLowerCase())?[S,R]:[R,S];
+const IV_WHEN=['một buổi sáng','một buổi trưa','một buổi chiều','một buổi tối'];
+const IV_ACT=[['đi chơi','chơi'],['đi ăn một bữa thật ngon','ăn tối'],['đi cà phê','cà phê'],['đi dạo','chơi']];
+const IV_TONES=['romantic','funny','cute','luxury','poetic','direct'];
+const ivCapS=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+function ivFill(tone,i,S,R,rn,w,a,note,rp){const B=rp?IV_RTPL:IV_TPL,set=B[tone]||B.romantic,t=set[i%set.length],call=rn?rn.trim():ivCapS(R),A=IV_ACT[a]||IV_ACT[0];
+ let m=t.replace(/\{call\}/g,call).replace(/\{Sc\}/g,ivCapS(S)).replace(/\{Rc\}/g,ivCapS(R)).replace(/\{S\}/g,S).replace(/\{R\}/g,R).replace(/\{act2\}/g,A[1]).replace(/\{act\}/g,A[0]).replace(/\{when\}/g,IV_WHEN[w]||IV_WHEN[0]);
+ if(note&&note.trim())m+='\n\nP.S. '+note.trim();return m}
+/* 17/12: link thư mời ngắn.
+   #x=…  thiệp soạn từ mẫu: chỉ gửi số mẫu + xưng hô + tên (vài chục ký tự).
+   #z=…  lời tự viết/AI: nén deflate rồi mã base64url.
+   #m=…  kiểu cũ (JSON base64) vẫn mở được. */
+const ivB64u=b=>{let s='';for(let k=0;k<b.length;k++)s+=String.fromCharCode(b[k]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const ivUnb64u=s=>{const r=atob(s.replace(/-/g,'+').replace(/_/g,'/'));const b=new Uint8Array(r.length);for(let k=0;k<r.length;k++)b[k]=r.charCodeAt(k);return b};
+const IV_US='\u001f';
+function ivXenc(c){const f=[IV_TONES.indexOf(c.tone),c.i,c.w,c.a,c.S,c.R,c.rn||'',c.sn||'',c.note||'',c.reply?'r':''];while(f.length>6&&f[f.length-1]==='')f.pop();return ivB64u(new TextEncoder().encode(f.join(IV_US)))}
+function ivXdec(x){const f=new TextDecoder('utf-8',{fatal:true}).decode(ivUnb64u(x)).split(IV_US);/* 17/12: link bị cắt cụt thì báo lỗi, không hiện thiệp sai tên */if(f.length<6||!IV_TONES[+f[0]]||[f[1],f[2],f[3]].some(v=>!/^\d+$/.test(v))||!f[4]||!f[5])throw new Error('bad');const tone=IV_TONES[+f[0]]||'romantic',S=f[4]||'mình',R=f[5]||'bạn',rn=f[6]||'',sn=f[7]||'',note=f[8]||'',reply=f[9]==='r';
+ return{msg:ivFill(tone,+f[1]||0,S,R,rn,+f[2]||0,+f[3]||0,note,reply),S,R,rn,sn,tone,reply}}
+async function ivZenc(o){const j=JSON.stringify({m:o.msg,S:o.S,R:o.R,...(o.sn?{sn:o.sn}:{}),...(o.rn?{rn:o.rn}:{}),...(o.reply?{r:1}:{})});
+ const st=new Blob([j]).stream().pipeThrough(new CompressionStream('deflate-raw'));return ivB64u(new Uint8Array(await new Response(st).arrayBuffer()))}
+async function ivZdec(z){const st=new Blob([ivUnb64u(z)]).stream().pipeThrough(new DecompressionStream('deflate-raw'));const o=JSON.parse(await new Response(st).text());return{msg:o.m,S:o.S,R:o.R,sn:o.sn||'',rn:o.rn||'',reply:!!o.r}}
+/*IVTPL-END*/
+let INV={status:'',pub:{},priv:null,simple:false};
+/* Xưng hô: S, R = lời của NGƯỜI VIẾT thư (S tự xưng, R gọi người đọc).
+   me, you = lời của NGƯỜI ĐỌC khi bấm nút trả lời (tự xưng, gọi người viết) – xem ivFlip. */
+const P=()=>{const S=INV.pub.S||'mình',R=INV.pub.R||'bạn';const[me,you]=ivFlip(S,R);return{S,R,me,you,who:INV.pub.sn||you}};
+function setCard(html){const c=$('card');c.classList.add('out');setTimeout(()=>{c.innerHTML=html;c.classList.remove('out');H.draw&&H.draw()},reduce?0:260)}
+function burst(){if(reduce)return;const b=$('burst');for(let i=0;i<28;i++){const s=document.createElement('span');s.textContent=['💗','💖','✨','💕'][i%4];s.style.left=(5+Math.random()*90)+'%';s.style.setProperty('--x',(Math.random()*120-60)+'px');s.style.setProperty('--r',(Math.random()*80-40)+'deg');s.style.setProperty('--d',(2.4+Math.random()*1.8)+'s');s.style.animationDelay=(Math.random()*.6)+'s';b.appendChild(s)}setTimeout(()=>b.innerHTML='',5200)}
+
+/* MÀN 1 – mở lần đầu */
+function s1(){if(INV.pub.reply)return r1();const{S,R,who}=P(),rn=INV.pub.rn;H.target=0;H.mode=0;
+ setCard(`<p class="eyebrow">A little surprise for you</p><h1>Hey, ${rn?esc(rn):'my favorite person'}!</h1>
+ <p class="lead">${esc(cap(S))} có một điều muốn hỏi ${esc(R)}…</p><p class="lead" style="margin-top:6px">${esc(cap(R))} có muốn cùng ${esc(S)} tạo nên một ngày thật đặc biệt không?</p>
+ <button class="btn pri" style="margin-top:18px" id="bOpen">Mở lời mời của ${esc(who)} ♥</button>`)}
+/* MÀN 2 – lời mời + câu hỏi */
+function s2(){if(INV.pub.reply)return r2();const{S,R,me}=P();H.target=1;
+ setCard(`<p class="eyebrow">Will you go on a date with me?</p><div class="msg">${esc(INV.pub.msg)}${INV.pub.sn?`<span class="from">— ${esc(INV.pub.sn)}</span>`:''}</div>
+ <p class="q">${esc(cap(R))} đồng ý đi hẹn hò với ${esc(S)} nha? 🥺</p>
+ <button class="btn pri" style="margin-top:14px" id="bYes">Đồng ý 💗</button><button class="btn sec" id="bThink">Để ${esc(me)} suy nghĩ thêm một chút</button>`)}
+/* THƯ TRẢ LỜI – người mời mở link thư đồng ý */
+function r1(){const{S,R}=P(),rn=INV.pub.rn;H.target=.6;H.mode=0;
+ setCard(`<p class="eyebrow">A reply for you</p><h1>Hey, ${rn?esc(rn):'my favorite person'}!</h1>
+ <p class="lead">${esc(cap(S))} đã đọc lời mời của ${esc(R)} và có thư trả lời nè…</p>
+ <button class="btn pri" style="margin-top:18px" id="bOpen">Mở thư trả lời ♥</button>`)}
+function r2(){const{S,R}=P();H.mode=2;H.target=1;burst();
+ setCard(`<p class="eyebrow">Yay! It's a date!</p><div class="msg">${esc(INV.pub.msg)}${INV.pub.sn?`<span class="from">— ${esc(INV.pub.sn)}</span>`:''}</div>
+ <p class="q">${INV.pub.sn?esc(INV.pub.sn)+' đã đồng ý đi hẹn hò 💗':esc(cap(S))+' đã đồng ý đi hẹn hò với '+esc(R)+' 💗'}</p>
+ <p class="small">Đây là thư trả lời, không cần bấm gì thêm.</p>`)}
+/* MÀN 4 – chưa sẵn sàng */
+function sThink(){const{S,R,me}=P();H.target=.4;
+ setCard(`<h2>Không sao đâu 🌷</h2><p class="lead">${esc(cap(R))} cứ từ từ suy nghĩ nhé. ${esc(cap(S))} vẫn ở đây.</p>
+ <button class="btn sec" style="margin-top:16px" id="bBack">Đọc lại lời mời</button>
+ ${INV.simple?'':`<button class="lnk" id="bNo">Lần này ${esc(me)} không đi được</button>`}
+ <p class="small">Lời mời vẫn giữ nguyên, mở lại link này lúc nào cũng được.</p>`)}
+function sNoConfirm(){const{S,R}=P();
+ setCard(`<h2>${esc(cap(R))} chắc chưa?</h2><p class="lead">${esc(cap(S))} sẽ nhận được câu trả lời. Không sao cả – cảm ơn ${esc(R)} đã thật lòng. 💗</p>
+ <button class="btn sec" style="margin-top:16px" id="bNoOk">Ừ, lần này không đi được</button><button class="btn sec" id="bBack">Quay lại</button>`)}
+function sDeclined(){const{R}=P();H.target=0;H.mode=0;setCard(`<h2>Cảm ơn ${esc(R)} đã trả lời 🌷</h2><p class="lead">Lời mời đã được đóng lại nhẹ nhàng.</p>`)}
+function sGone(st){const m={EXPIRED:['Lời mời đã hết hạn','Có lẽ ngày hẹn đã qua rồi. Nhắn cho người gửi nếu muốn hẹn lại nhé.'],CANCELLED:['Lời mời đã được thu hồi','Người gửi đã huỷ lời mời này.'],INVALID:['Không tìm thấy lời mời','Link có thể bị thiếu ký tự. Hãy mở lại đúng link được gửi.'],ERROR:['Chưa mở được lời mời','Mạng đang chập chờn. Thử tải lại trang sau ít phút nhé.']}[st]||['Không mở được lời mời',''];
+ setCard(`<h2>${m[0]}</h2><p class="lead">${m[1]}</p>${st==='ERROR'?'<button class="btn sec" style="margin-top:16px" onclick="location.reload()">Tải lại</button>':''}`)}
+/* MÀN 3 – đồng ý */
+async function accept(btn){btn.disabled=true;btn.textContent='Đang gửi…';const{S,R,who}=P();
+ if(INV.simple){H.mode=2;H.target=1;burst();
+  setCard(`<p class="eyebrow">Yay! It's a date!</p><h1>♥</h1><p class="lead">Đồng ý rồi! Giờ báo cho ${esc(who)} biết nhé 💌</p>
+  <input class="ip" id="iNote" maxlength="120" placeholder="Thêm lời nhắn (không bắt buộc)" aria-label="Lời nhắn thêm trong thư đồng ý">
+  <button class="btn pri" style="margin-top:10px" id="bTell">Gửi thư đồng ý cho ${esc(who)} 💌</button>
+  <p class="small">${esc(cap(who))} mở link sẽ thấy thư đồng ý. Giờ hẹn và địa điểm hai bạn thống nhất riêng sau.</p>`);
+  return}
+ try{const r=await api({action:'respond',token:TOKEN,answer:'accept'});
+  if(r.status==='ACCEPTED'&&r.priv){INV.priv=r.priv;INV.status='ACCEPTED';celebrate(true)}
+  else if(r.status&&r.status!=='PENDING')sGone(r.status);else throw 0}
+ catch(_){btn.disabled=false;btn.textContent='Đồng ý 💗';alertMsg('Chưa gửi được – thử lại sau giây lát nhé.')}}
+function alertMsg(t){const c=$('card');let n=c.querySelector('.small.err');if(!n){n=document.createElement('p');n.className='small err';c.appendChild(n)}n.textContent=t}
+function celebrate(fresh){const{S,R}=P();H.mode=2;H.target=1;if(fresh)burst();
+ setCard(`<p class="eyebrow">Yay! It's a date!</p><h1 style="font-size:40px">♥</h1><p class="lead">Hai bạn có hẹn rồi 💗</p>`);
+ setTimeout(reveal,reduce?0:fresh?1400:300)}
+/* MÀN 5 – thẻ buổi hẹn (chỉ có dữ liệu sau khi máy chủ xác nhận Đồng ý) */
+function gcal(d){const z=(ds,min)=>{const[y,m,dd]=ds.split('-').map(Number);const x=new Date(y,m-1,dd,0,0,0);x.setMinutes(x.getMinutes()+min);const p=n=>String(n).padStart(2,'0');return `${x.getFullYear()}${p(x.getMonth()+1)}${p(x.getDate())}T${p(x.getHours())}${p(x.getMinutes())}00`};
+ const det=[INV.pub.msg,'',d.meet==='B'&&d.pick?`🚗 ${hm(d.pick)} ${P().S} qua đón`:'',d.C?`📍 ${d.C.n}`:'',d.C?`Chỉ đường: https://www.google.com/maps/dir/?api=1&destination=${d.C.c[0]},${d.C.c[1]}`:'',d.note?'📝 '+d.note:''].filter(x=>x!=='').join('\n');
+ return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:d.title||'Hẹn hò 💗',dates:z(d.date,d.start)+'/'+z(d.date,d.start+d.dur),ctz:'Asia/Ho_Chi_Minh',details:det,location:d.C?d.C.n+(d.C.addr?', '+d.C.addr:'')+', Thái Nguyên':''})}
+function reveal(){const d=INV.priv;if(!d)return;const{S,R}=P();const dt=new Date(d.date+'T12:00');const L=d.legs||{};
+ const ab=L.ab,bc=L.bc,tot=ab&&bc?{min:ab.min+bc.min,km:ab.km+bc.km}:null;
+ $('more').innerHTML=`<article class="date" aria-label="Thông tin buổi hẹn"><p class="eyebrow">It's a date ♥</p><h3>${esc(d.title||'Hẹn hò 💗')}</h3>
+ <div class="row"><span>📅</span><span>${WD[dt.getDay()]}, ${String(dt.getDate()).padStart(2,'0')}/${String(dt.getMonth()+1).padStart(2,'0')}/${dt.getFullYear()}<small>${hm(d.start)} – ${hm(d.start+d.dur)} · khoảng ${String(Math.round(d.dur/6)/10).replace('.',',')} tiếng</small></span></div>
+ ${d.meet==='B'&&d.pick!=null?`<div class="row"><span>🚗</span><span>${esc(cap(S))} qua đón ${esc(R)} lúc <b>${hm(d.pick)}</b><small>${d.B&&d.B.n?'tại '+esc(d.B.n):'tại nhà '+esc(R)}</small></span></div>`:`<div class="row"><span>💗</span><span>Gặp nhau tại điểm hẹn lúc <b>${hm(d.start)}</b></span></div>`}
+ ${d.C?`<div class="row"><span>📍</span><span>${esc(d.C.n)}<small>${d.C.addr?esc(d.C.addr)+' · ':''}${esc(d.C.kind||'')}</small></span></div>`:''}
+ ${(d.stops||[]).length>1?`<div class="row"><span>✨</span><span>Sau đó<small>${d.stops.slice(1).map(x=>hm(x.t)+' '+esc(x.n)).join(' · ')}</small></span></div>`:''}
+ ${d.note?`<div class="row"><span>📝</span><span>${esc(d.note)}</span></div>`:''}
+ ${ab||bc?`<div class="legs">${d.meet==='B'&&ab?`<div class="leg"><i style="background:#1689E8"></i><span>${esc(cap(S))} đến đón ${esc(R)}</span><b>${ab.min}′ · ${km(ab.km)}</b></div>`:''}
+  ${bc?`<div class="leg"><i style="background:#E83E91"></i><span>Cùng nhau đến điểm hẹn</span><b>${bc.min}′ · ${km(bc.km)}</b></div>`:''}
+  ${tot&&d.meet==='B'?`<div class="tot"><span>Cả hành trình</span><b>${tot.min} phút · ${km(tot.km)}</b></div>`:''}</div>`:''}
+ <div class="acts"><a class="btn pri" target="_blank" rel="noopener" href="${esc(gcal(d))}">Thêm vào Google Calendar ♥</a>
+ ${d.C?`<a class="btn sec" style="margin-top:0" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1${d.B&&d.B.c?'&origin='+d.B.c[0]+','+d.B.c[1]:''}&destination=${d.C.c[0]},${d.C.c[1]}">Xem đường đến điểm hẹn</a>`:''}</div>
+ <p class="small">Google Calendar sẽ mở sẵn sự kiện – bấm Lưu trong Google để thêm. Bấm lại sẽ tạo thêm một sự kiện trùng.</p></article>`;
+ setTimeout(()=>$('more').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}),reduce?0:200)}
+
+/* ============ điều hướng các nút ============ */
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='bOpen')s2();else if(b.id==='bYes')accept(b);else if(b.id==='bThink')sThink();else if(b.id==='bBack')s2();else if(b.id==='bNo')sNoConfirm();
+ else if(b.id==='bNoOk'){b.disabled=true;try{const r=await api({action:'respond',token:TOKEN,answer:'decline'});if(r.status==='DECLINED')sDeclined();else if(r.status==='ACCEPTED'){INV.priv=r.priv||null;celebrate(false)}else sGone(r.status||'ERROR')}catch(_){b.disabled=false;alertMsg('Chưa gửi được – thử lại sau nhé.')}}
+ else if(b.id==='bTell'){const t=replyText(($('iNote')||{}).value||'');try{if(navigator.share){await navigator.share({text:t});return}}catch(_){return}try{await navigator.clipboard.writeText(t);b.textContent='Đã chép – dán vào Messenger nhé ✓'}catch(_){b.textContent='Chép tay đoạn dưới gửi qua Messenger';alertMsg(t)}}});
+/* link thư đồng ý: cùng trang này, dạng #x= ngắn; người viết thư lúc này là người nhận lời mời */
+function replyLink(note){const{me,you}=P();const tone=IV_TONES.includes(INV.pub.tone)?INV.pub.tone:'cute';const n=(IV_RTPL[tone]||IV_RTPL.cute).length;
+ return location.href.split('#')[0]+'#x='+ivXenc({tone,i:Math.floor(Math.random()*n),w:0,a:0,S:me,R:you,rn:INV.pub.sn||'',sn:INV.pub.rn||'',note:note.trim(),reply:true})}
+function replyText(note){const{me,you}=P();return `${cap(me)} đồng ý đi hẹn hò với ${you} rồi nha 💗 Thư trả lời ở đây: ${replyLink(note)}`}
+
+/* ============ khởi động ============ */
+(async function(){
+ if(XS||ZS){try{INV.pub=XS?ivXdec(XS):await ivZdec(ZS);INV.simple=true;INV.status='PENDING';s1()}catch(_){sGone('INVALID')}return}
+ if(SIMPLE){try{INV.pub=JSON.parse(decodeURIComponent(escape(atob(SIMPLE.replace(/-/g,'+').replace(/_/g,'/')))));INV.simple=true;INV.status='PENDING';s1()}catch(_){sGone('INVALID')}return}
+ if(!TOKEN||!API){sGone('INVALID');return}
+ try{const r=await api({action:'view',token:TOKEN});
+  if(!r||!r.pub){sGone(r&&r.status||'INVALID');return}
+  INV.pub=r.pub;INV.status=r.status;
+  if(r.status==='PENDING')s1();
+  else if(r.status==='ACCEPTED'){INV.priv=r.priv;celebrate(false)}
+  else if(r.status==='DECLINED')sDeclined();
+  else sGone(r.status)}
+ catch(_){sGone('ERROR')}})();
+}
+</script>
+</body>
+</html>

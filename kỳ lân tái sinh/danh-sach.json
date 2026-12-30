@@ -1,5 +1,20 @@
 [
  {
+  "phien_ban": 2,
+  "luu_luc": "2026-12-30 08:53",
+  "commit": "487e24b",
+  "ngay_commit": "2026-12-30 08:53",
+  "file": [
+   "index.html",
+   "invite.html",
+   "track.html",
+   "invite-og.jpg",
+   "venues.json",
+   "survey.json"
+  ],
+  "bi_thay_boi": "v3: Hẹn hò thư mời mới (người nhận tự chọn chỗ đón, quán, phong cách món, jackpot), mục Đi bằng gì, Tiện ích (trạm xăng, trạm sạc, giá vàng, thẻ giá trên bản đồ), sửa lỗi theo báo cáo kiểm thử, giao diện điện thoại"
+ },
+ {
   "phien_ban": 1,
   "luu_luc": "2026-12-18 16:41",
   "commit": "1ae02ad",

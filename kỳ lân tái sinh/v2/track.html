@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#111318">
+<title>Hành trình đang được chia sẻ với bạn 📍</title>
+<meta property="og:title" content="Hành trình đang được chia sẻ với bạn 📍">
+<meta property="og:description" content="Mở để xem đường đi và điểm đến.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231689E8' d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{color-scheme:dark;--bg:#111318;--card:#1a1d24;--ink:#eef0f4;--mute:#9aa2ad;--line:rgba(255,255,255,.08);--hover:rgba(255,255,255,.06);--acc:#1689E8;--ok:#22c55e;--warn:#f59e0b;--err:#ef4444}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+#app{display:flex;flex-direction:column;height:100dvh}
+#map{flex:1;min-height:42vh;background:#17181b}
+.sheet{background:var(--card);border-top:1px solid var(--line);border-radius:20px 20px 0 0;margin-top:-18px;position:relative;z-index:500;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:58dvh;overflow:auto}
+.hd{display:flex;align-items:center;gap:12px}
+.av{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;background:rgba(22,137,232,.16);font-size:22px}
+h1{margin:0;font-size:18px;line-height:1.25}
+.chip{display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--hover);color:var(--mute)}
+.chip i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.chip.live{background:rgba(34,197,94,.14);color:#86efac}.chip.ok{background:rgba(34,197,94,.14);color:#86efac}.chip.warn{background:rgba(245,158,11,.14);color:#fcd34d}
+.rows{margin:14px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.rows li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.rows .ic{width:22px;flex:none;text-align:center}
+.rows b{display:block;font-size:14.5px}.rows small{display:block;color:var(--mute);font-size:12.5px}
+.stale{margin-top:10px;padding:9px 12px;border-radius:12px;background:rgba(245,158,11,.12);color:#fcd34d;font-size:13px}
+.arr{margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(34,197,94,.13);color:#bbf7d0;font-weight:600}
+.btns{display:grid;gap:8px;margin-top:14px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:14px;background:var(--hover);border:1px solid var(--line);color:var(--ink);font-weight:600;text-decoration:none;font-size:14.5px}
+.btn.pri{background:var(--acc);border-color:transparent;color:#fff}
+.note{margin:12px 0 0;font-size:12px;color:var(--mute)}
+.msg{padding:40px 24px;text-align:center}.msg h1{margin-bottom:6px}.msg p{color:var(--mute)}
+.pin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.pin span{transform:rotate(45deg);font-size:14px;line-height:1}
+.me{width:18px;height:18px;border-radius:50%;background:#1689E8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(22,137,232,.25),0 2px 6px rgba(0,0,0,.4)}
+.me.old{background:#9aa2ad;box-shadow:0 0 0 6px rgba(154,162,173,.2)}
+.leaflet-container{font:inherit}
+@media (min-width:860px){#app{flex-direction:row}.sheet{width:400px;max-height:none;margin:0;border-radius:0;border-top:0;border-left:1px solid var(--line);order:-1}}
+</style>
+</head>
+<body>
+<div id="app"><div id="map" aria-label="Bản đồ hành trình"></div><div class="sheet" id="sheet"><p class="note">Đang tải hành trình…</p></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const API="";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HM=ms=>{const d=new Date(ms);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const KM=x=>(+x).toFixed(1).replace('.',',');
+const ago=t=>{const s=Math.max(0,Math.round((Date.now()-t)/1000));return s<60?'vừa xong':s<3600?Math.round(s/60)+' phút trước':HM(t)};
+const WHO={solo:'đi một mình',fam:'đi cùng gia đình',fri:'đi cùng bạn bè',date:'đi hẹn hò'};
+const h=location.hash;const K=(h.match(/^#k=([A-Za-z0-9]{10}\.[A-Za-z0-9]{24})$/)||[])[1];const J=(h.match(/^#j=([A-Za-z0-9_-]+)$/)||[])[1];
+let map=null,LY=null,fitted=false,S=null,timer=null;
+function initMap(){if(map||!window.L)return;map=L.map('map',{zoomControl:false,attributionControl:true}).setView([21.5928,105.8442],14);
+ const E='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
+ L.tileLayer(E+'World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:16,maxZoom:19,attribution:'© Esri, HERE, Garmin, OpenStreetMap contributors'}).addTo(map);
+ L.tileLayer(E+'World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:16,maxZoom:19}).addTo(map);
+ L.control.zoom({position:'topright'}).addTo(map);LY=L.layerGroup().addTo(map)}
+const pin=(bg,em)=>L.divIcon({className:'',iconSize:[30,30],iconAnchor:[15,30],html:`<div class="pin" style="background:${bg}"><span>${em}</span></div>`});
+function draw(){if(!map)return;const p=S.pub,pos=S.pos;LY.clearLayers();const B=[];
+ if(p.g&&p.g.length>1){L.polyline(p.g,{color:'#fff',weight:9,opacity:.9}).addTo(LY);L.polyline(p.g,{color:'#1689E8',weight:5,opacity:.95}).addTo(LY);B.push(...p.g)}
+ if(S.trail&&S.trail.length>1)L.polyline(S.trail.map(x=>x.c),{color:'#22c55e',weight:4,opacity:.9,dashArray:'2 8'}).addTo(LY);
+ if(p.from&&p.from.c){L.marker(p.from.c,{icon:pin('#64748b','🏠'),title:p.from.n}).addTo(LY);B.push(p.from.c)}
+ if(p.to&&p.to.c){L.marker(p.to.c,{icon:pin('#E83E91','★'),title:p.to.n,zIndexOffset:500}).addTo(LY);B.push(p.to.c)}
+ if(pos&&pos.c){const old=Date.now()-pos.t>5*60e3||S.status!=='ACTIVE';if(pos.acc>25&&pos.acc<2000)L.circle(pos.c,{radius:pos.acc,color:'#1689E8',weight:1,fillOpacity:.08,interactive:false}).addTo(LY);
+  L.marker(pos.c,{icon:L.divIcon({className:'',iconSize:[18,18],iconAnchor:[9,9],html:`<div class="me${old?' old':''}"></div>`}),zIndexOffset:1000,title:'Vị trí'}).addTo(LY);B.push(pos.c)}
+ if(!fitted&&B.length){fitted=true;const m=innerWidth<860;map.fitBounds(L.latLngBounds(B),{padding:[40,40],paddingBottomRight:m?[40,60]:[40,40],maxZoom:16})}}
+function chip(){const st=S.status;if(st==='ARRIVED')return'<span class="chip ok"><i></i>Đã tới nơi an toàn</span>';if(st==='STOPPED')return'<span class="chip"><i></i>Đã dừng chia sẻ</span>';if(st==='EXPIRED')return'<span class="chip"><i></i>Hết thời gian chia sẻ</span>';
+ if(S.simple)return`<span class="chip"><i></i>Ảnh chụp hành trình lúc ${HM(S.pub.dep)}</span>`;const old=S.pos&&Date.now()-S.pos.t>5*60e3;return old?'<span class="chip warn"><i></i>Chưa cập nhật gần đây</span>':'<span class="chip live"><i></i>Đang di chuyển · trực tiếp</span>'}
+function render(){const p=S.pub,pos=S.pos;const name=p.name||'Người thân của bạn';
+ let r=`<div class="hd"><div class="av">📍</div><div><h1>Hành trình của ${esc(name)}</h1>${chip()}</div></div>`;
+ if(S.status==='ARRIVED')r+=`<div class="arr">✅ ${esc(name)} đã tới ${esc(p.to.n)} an toàn${S.updated_at?' lúc '+HM(S.updated_at):''}.</div>`;
+ r+=`<ul class="rows"><li><span class="ic">★</span><span><b>${esc(p.to.n)}</b><small>${esc([p.to.sub,WHO[p.who]].filter(Boolean).join(' · '))}</small></span></li>
+ <li><span class="ic">🚗</span><span><b>Xuất phát lúc ${HM(p.dep)}</b><small>từ ${esc(p.from.n)}${p.via?' · '+esc(p.via.n):''} · ${KM(p.km)} km</small></span></li>
+ <li><span class="ic">⏱</span><span><b>Dự kiến tới khoảng ${HM(p.eta)}</b><small>khoảng ${p.min} phút đi đường</small></span></li>
+ ${p.back?`<li><span class="ic">🏠</span><span><b>Dự kiến về khoảng ${esc(p.back)}</b></span></li>`:''}
+ <li><span class="ic">📡</span><span><b>${pos?'Vị trí '+(S.simple?'lúc gửi: ':'cập nhật ')+ago(pos.t):'Chưa có vị trí'}</b><small>${pos?(pos.acc?'sai số khoảng '+pos.acc+' m':''):(S.simple?'Người gửi không kèm vị trí hiện tại':'Vị trí sẽ hiện khi người gửi đã lên đường')}</small></span></li></ul>`;
+ if(!S.simple&&S.status==='ACTIVE'&&pos&&Date.now()-pos.t>5*60e3)r+=`<div class="stale">Đã ${Math.round((Date.now()-pos.t)/60e3)} phút chưa có vị trí mới – có thể điện thoại người gửi đang tắt màn hình hoặc mất mạng.</div>`;
+ r+='<div class="btns">';
+ if(pos)r+=`<a class="btn pri" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${pos.c[0]},${pos.c[1]}">Mở vị trí trong Google Maps</a>`;
+ r+=`<a class="btn${pos?'':' pri'}" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${p.to.c[0]},${p.to.c[1]}">Xem điểm đến trong Google Maps</a></div>`;
+ r+=`<p class="note">${S.simple?'Đây là hành trình lúc người gửi bấm chia sẻ, không tự cập nhật.':S.status==='ACTIVE'?'Trang tự cập nhật khoảng 20 giây một lần.':''} Trang này chỉ để xem, không lấy vị trí của bạn.</p>`;
+ $('sheet').innerHTML=r;draw()}
+function fail(t,s){$('app').innerHTML=`<div class="msg"><h1>${t}</h1><p>${s}</p></div>`}
+async function load(){if(!API){fail('Chưa bật chia sẻ trực tiếp','Trang chưa kết nối máy chủ. Nhờ người gửi chia sẻ lại hành trình.');return}
+ try{const r=await fetch(API,{method:'POST',body:JSON.stringify({action:'trk_view',token:K})});const j=await r.json();
+  if(!j.ok){fail('Không tìm thấy hành trình','Link có thể bị thiếu ký tự. Hãy mở lại đúng link được gửi.');stop();return}
+  const skew=j.now?Date.now()-j.now:0;const fix=x=>x&&Object.assign({},x,{t:x.t+skew});
+  S={pub:j.pub,pos:fix(j.pos),trail:(j.trail||[]).map(fix),status:j.status,updated_at:j.updated_at?j.updated_at+skew:null};initMap();render();if(S.status!=='ACTIVE')stop()}
+ catch(_){if(!S)$('sheet').innerHTML='<p class="note">Chưa tải được – kiểm tra mạng, trang sẽ tự thử lại.</p>'}}
+function stop(){clearInterval(timer);timer=null}
+if(K){load();timer=setInterval(()=>{if(!document.hidden)load()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&timer)load()})}
+else if(J){try{const p=JSON.parse(decodeURIComponent(escape(atob(J.replace(/-/g,'+').replace(/_/g,'/')))));if(!p||!p.to||!p.to.c)throw 0;
+  S={pub:p,pos:p.pos||null,trail:[],status:'ACTIVE',simple:true};initMap();render();setInterval(render,60000)}catch(_){fail('Link không hợp lệ','Link có thể bị thiếu ký tự. Hãy mở lại đúng link được gửi.')}}
+else fail('Không có hành trình','Mở đúng link người thân đã gửi cho bạn nhé.');
+</script>
+</body>
+</html>
