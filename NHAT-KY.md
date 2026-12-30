@@ -3,11 +3,108 @@
 Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của người sửa thêm 1 mục theo mẫu:
 
 ```
+## 2026-12-30 08:55 · Hoàng
+- Xuất bản phiên bản 3 lên web (Hoàng và Kniusocute đã đồng ý): Hẹn hò thư mời mới (người nhận tự chọn chỗ đón, quán, phong cách món, jackpot), mục Đi bằng gì, Tiện ích (trạm xăng, trạm sạc, giá vàng, thẻ giá trên bản đồ), sửa lỗi theo báo cáo kiểm thử, giao diện điện thoại.
+
+## 2026-12-29 17:30 · Hoàng
+- [Bản nháp] Thẻ giá trên bản đồ chuyển sang bên trái, ngay dưới ô tìm kiếm (máy tính); trên điện thoại nằm dưới nút giờ.
+- Thẻ có 3 biểu tượng: ⛽ giá xăng (bấm → mục Trạm xăng), 🥇 giá vàng (→ mục Giá vàng), ⚡ sạc điện (→ mục Trạm sạc); nút mũi tên › bên phải mở bảng tổng hợp Tiện ích: 3 mục + giá đầy đủ xăng dầu, sạc điện, vàng.
+- Máy tính: khi bảng bên trái mở thì thẻ giá tạm ẩn, bỏ nút mũi tên thu/mở bảng lúc bảng đã đóng (thẻ giá thay chỗ đó). Dời số % zoom trên điện thoại xuống dưới thẻ cho khỏi đè.
+- Đã thử trên máy tính 1440px và điện thoại 390/360px: bấm từng biểu tượng mở đúng mục, không tràn mép, không lỗi.
+
 ## 2026-12-15 11:20 · <Tên người sửa>
 - Tóm tắt dễ hiểu, 1–4 gạch đầu dòng, nói người dùng sẽ thấy gì khác trên bản đồ.
 ```
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
+
+## 2026-12-29 17:12 · Hoàng
+- [Bản nháp] Hoàng đã duyệt toàn bộ bản nháp. @Kniusocute vào xem và duyệt giúp nhé: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html – có thêm Tiện ích (trạm xăng, trạm sạc có sao mức đông, giá vàng), thẻ giá xăng + vàng trên bản đồ, Tổng quan bấm đường xem thông tin, thư mời chọn chỗ đón trước rồi quay jackpot chọn quán, sửa giao diện điện thoại, font Be Vietnam Pro.
+
+## 2026-12-29 16:30 · Hoàng
+- [Bản nháp] Tiện ích: nút "‹ Tiện ích" chuyển lên đầu bảng, ngay trên tiêu đề, nên luôn thấy dù đã cuộn xuống cuối danh sách trạm xăng, trạm sạc hay giá vàng.
+
+## 2026-12-29 16:40 · Hoàng
+- [Bản nháp] Mục "Xăng & sạc" đổi tên thành "Tiện ích": bấm vào hiện 3 mục Trạm xăng, Trạm sạc xe điện, Giá vàng 9999; bấm từng mục mới hiện giá và danh sách nơi bán (có nút "‹ Tiện ích" để quay lại, bản đồ chỉ hiện đúng loại đang xem).
+- Mở bản đồ là thấy ngay thẻ giá gọn ở góc trên bên phải: xăng RON 95 và vàng 9999 (giá bán Bảo Tín Minh Châu); bấm vào mở thẳng mục tương ứng.
+- Trạm xăng, trạm sạc có thêm mức đông ước tính 2–5 sao kèm lý do (gần trung tâm, trên trục đường chính, gần khu đông người, nhiều lượt đánh giá), xếp từ ít đông đến hay đông; ghi rõ chưa phải số đo thực tế.
+- Giá vàng trình bày lại thành danh sách gọn (Bán / Mua, nghìn đồng/chỉ), không còn số đè lên nhau trên máy tính.
+
+## 2026-12-29 16:20 · Hoàng
+- [Bản nháp] Thư mời bên người nhận: mục "Đón bạn" lên trước "Địa điểm" – chọn chỗ đón xong mới chọn quán. Màn "Bạn muốn đi đâu nhỉ?" bỏ danh sách gợi ý sẵn; nút "Quay jackpot chọn quán" lên đầu, lượt quay đầu ra 3 quán đúng phong cách người gửi đã chọn (nếu người nhận không chọn phong cách khác); vẫn tìm được quán theo tên.
+- Bấm thẳng vào ô tên quán trên máy jackpot là chọn quán đó (không cần bấm "Chọn địa điểm này").
+- Sửa dải trắng thừa phía trên màn chọn quán. Thư trả lời: link quán thành "chỉ đường tới quán" (mở Google Maps đúng tên quán), link chỗ đón ghi "xem chỗ đón".
+- Trái tim trong thư luôn đập (trước đây máy bật "giảm hiệu ứng chuyển động" thì tim đứng yên), đập rõ hơn, không xoay lệch khi mở thư. Điện thoại: "Ai chọn quán?" không còn đè chữ ở màn hẹp, chân thư mời gọn hơn trên màn thấp, nút nhỏ đủ to để chạm, bảng giá vàng không tràn mép.
+
+## 2026-12-29 14:40 · Kniusocute
+- [Bản nháp] Người nhận thư mời: quay jackpot ở màn "Bạn muốn đi đâu nhỉ?" mà chọn được quán (hoặc bấm "Chọn giúp tôi 1 nơi" rồi đóng vòng quay) thì quán đó được tự tick sẵn trong danh sách, chỉ cần bấm "Xác nhận địa điểm này".
+- Nút "Để mình suy nghĩ thêm" thành trò vui: mỗi lần bấm đổi sang một câu dí dỏm (10 câu), câu cuối "Thôi, mình chờ câu trả lời của cậu ♡" giữ nguyên; bấm thêm lần nữa thì mới đóng thư như cũ. Không tự đồng ý hay từ chối hộ ai.
+- Chữ trong popup Hẹn hò đổi sang Nunito (chữ tròn, dễ thương, đủ dấu tiếng Việt): tiêu đề và nút đậm hơn, không còn chữ nghiêng hay chữ viết tay trong popup. Phần còn lại của web vẫn giữ font cũ.
+
+## 2026-12-29 14:50 · Hoàng
+- [Bản nháp] Sửa lỗi theo báo cáo kiểm thử 28/12: ở Tổng quan, bấm vào một tuyến đường (hoặc chọn tên đường trong ô tìm kiếm) giờ mở bảng thông tin tuyến đó và tô sáng tuyến trên bản đồ (số ô theo trạng thái, quy định áp dụng, nút "Bỏ chọn tuyến").
+- Giá xăng cập nhật kỳ 15h00 24/12/2026 (E10 RON 95-III 18.630 đ/lít…); qua kỳ điều chỉnh tiếp theo mà chưa cập nhật thì tự ghi "Giá có thể đã đổi" kèm link Petrolimex.
+- Mọi con số chỗ trống ghi rõ "ước tính"; bỏ chữ kỹ thuật khỏi giao diện ("TomTom: chưa có API key", "gửi Claude").
+- Font giao diện đổi sang Be Vietnam Pro cho dễ đọc ở cỡ nhỏ; câu mời trong thư vẫn dùng chữ viết tay. Sửa các link còn trỏ về địa chỉ kho cũ (ảnh xem trước thư mời, link bản nháp) sang PDF-fouder/PDF. Link thư mời không còn mang Gmail người gửi.
+
+## 2026-12-29 14:15 · Kniusocute
+- [Bản nháp] Màn "Bạn muốn đi đâu nhỉ? ♡" gọn hơn: tiêu đề và ô tìm luôn ở trên khi cuộn; bản đồ thấp lại (có nút Phóng to / Thu nhỏ); mặc định chỉ 3 quán "Gợi ý dành cho hai bạn ♡", bấm "Xem tất cả địa điểm" mở danh sách cuộn riêng, "Thu gọn" để đóng.
+- Mỗi quán chỉ còn tên, loại món, giá, khoảng cách và nút tròn: chưa chọn là "+" hồng, đang chọn là dấu ✓ màu đậm, cả dòng nền hồng đậm hơn; chỉ chọn được một quán.
+- "Công cụ chọn địa điểm" gom lại: "Bộ lọc địa điểm" đóng/mở được (ghi đang lọc mấy mục) và nút riêng "✨ Để máy quay jackpot giúp mình". Nút "Xác nhận địa điểm này" luôn ở đáy, ghi tên quán đang chọn, mờ khi chưa chọn.
+
+## 2026-12-29 13:55 · Kniusocute
+- [Bản nháp] Thư mời bên người nhận làm lại thành một tấm thiệp kem hồng: phong bì nhỏ ở trên, tiêu đề "Có người muốn hẹn bạn đi chơi!", lời nhắn, rồi các dòng Thời gian · Địa điểm · Chi phí dự kiến · Đón bạn có biểu tượng, cuối cùng là "Lưu ý nhỏ" (món người ấy không ăn, phong cách món người ấy thích). Thay cho các bước đánh số nhiều khung viền.
+- Hai nút ở cuối luôn thấy: "♡ Đồng ý đi cùng mình" (nếu người gửi đã chọn sẵn quán thì bấm một lần là đồng ý luôn) và "Để mình suy nghĩ thêm" (đóng thư, mở lại link lúc nào cũng được). Chưa có chỗ đón thì khung chọn chỗ đón hiện ngay trong thiệp.
+- Cạnh địa điểm có nút nhỏ "Mình muốn đi chỗ khác ♡" mở màn "Bạn muốn đi đâu nhỉ? ♡": ô tìm quán, bản đồ nhỏ có ghim, danh sách gợi ý theo đúng bộ lọc của vòng quay (bấm + để chọn), lọc theo món, vẫn có thể để máy quay jackpot; nút "Xác nhận địa điểm này" quay về thiệp.
+
+## 2026-12-29 11:30 · Kniusocute
+- [Bản nháp] Bảng Chơi zì và thư mời: nút và chữ đồng nhất – mọi ô lựa chọn cao như nhau, nút/ô nhập cùng một cỡ, nút chính cuối bảng cùng một cỡ; chữ trong nút to hơn (15px), cùng bo góc.
+- Ô "Đi với ai" thấp lại, chữ to hơn; "Ăn uống / Cà phê / Vui chơi" chia đều 3 cột. Thư mời trên điện thoại: "Chỗ tôi đang đứng" và "Chạm chọn trên bản đồ" xếp thành 2 hàng ngang, chữ không bị xuống dòng.
+
+## 2026-12-29 11:15 · Kniusocute
+- [Bản nháp] Hẹn hò – người gửi chọn được "Ai chọn quán?" ngay trên nút gửi: "Để người ấy chọn" (như cũ, người ấy quay jackpot) hoặc "Tôi chọn sẵn". Máy nhớ lựa chọn cho lần sau.
+- Chọn "Tôi chọn sẵn": nút chính thành "Quay chọn quán"; chọn xong hiện ô "Quán bạn chọn · Đổi quán" và nút "Tạo link gửi người ấy (kèm quán bạn đã chọn)". Lúc nào cũng chỉ có một nút chính.
+- Người nhận mở thư thấy bước 2 "Người ấy đã chọn sẵn quán" (tên quán, loại món, số sao) với nút "♡ Đồng ý quán này", hoặc "Muốn đổi? Tự chọn quán khác" để quay lại cách cũ. Link cũ vẫn mở bình thường.
+
+## 2026-12-29 11:20 · Hoàng
+- [Bản nháp] Mục "Xăng & sạc" thêm bảng giá vàng 9999 (nhẫn tròn trơn) của Bảo Tín Minh Châu (223 Lương Ngọc Quyến), PNJ (chi nhánh Thái Nguyên) và Kim Tín (25 Hoàng Văn Thụ, giá khu vực Thái Nguyên): giá mua vào, bán ra theo đồng/chỉ, giờ cập nhật và link tới bảng giá của từng hãng.
+- Giá tự cập nhật 30 phút/lần từ 7h đến 20h bằng GitHub (không cần máy chủ riêng); quá 1 ngày chưa cập nhật thì ghi "có thể đã cũ". Phần tự cập nhật chỉ bắt đầu chạy sau khi bản nháp được xuất bản; hiện đang hiện giá đọc lúc 29/12 sáng.
+- Vì bản nháp có thay đổi mới nên cần duyệt lại từ đầu (cả Hoàng và Kniusocute).
+
+## 2026-12-29 10:25 · Hoàng
+- [Bản nháp] Hoàng đã duyệt bản nháp (6 thay đổi 23–26/12). Nhờ Kniusocute vào xem bản nháp và duyệt: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
+- Sau khi xuất bản sẽ sửa các lỗi trọng yếu theo báo cáo kiểm thử 28/12: tab Tổng quan không phản hồi, tìm kiếm không mở thông tin, giá xăng cũ, nhãn "ước tính" cho số chỗ trống, ẩn chữ kỹ thuật, font dễ đọc hơn.
+
+## 2026-12-26 11:50 · Hoàng
+- [Bản nháp] Chơi zì: nhà người ấy thành mục riêng "4. Nhà người ấy (B)" có nhãn "Không bắt buộc" và lời giải thích; Gmail người gửi chuyển xuống cuối mục Sở thích.
+- Thêm mục "Đi bằng gì?" (Ô tô, Xe máy, Xe đạp, Đi bộ), máy nhớ cho lần sau và gửi kèm thư mời. Khi quay, quán hợp phương tiện được ưu tiên (ô tô: có chỗ đỗ trong 200 m hoặc bãi xe gần; xe đạp ≤ 4 km; đi bộ ≤ 1,5 km). Thẻ quán ghi "Đặc điểm:" trước các nhãn (Vui nhộn…) và thêm dòng phương tiện (VD "🚗 Đỗ ô tô: nhiều chỗ trong 200 m").
+- Font cả web, thư mời, trang theo dõi đổi sang Times New Roman (máy không có thì Tinos, đủ dấu tiếng Việt); câu mời sến dùng Dancing Script; sửa dấu bị rời trong thư (sá´p → sắp).
+- Sửa khựng ~2 giây sau khi chọn vị trí: tìm đường đi chạy nền, bảng hiện lại ngay.
+- Thư mời người nhận: bước 3 có luôn nút "✨ Gợi ý quán cho hai đứa" lấp lánh; bước 4 "Đồng ý và gửi lại" chỉ hiện sau khi chọn quán.
+- Thanh cuộn mảnh, nền trong suốt nên các bảng, hộp quay không còn bị vuông một bên góc.
+
+## 2026-12-25 17:10 · Hoàng
+- [Bản nháp] Hẹn hò: bỏ nút "Tạo lịch hẹn cho bạn và người ấy". Người gửi có thêm ô "Gmail của bạn" (không bắt buộc, máy tự nhớ), đi kèm trong link thư mời.
+- Người nhận chọn xong bấm "💗 Đồng ý & gửi lại cho người ấy": trên iPhone tự mở Lịch để thêm buổi hẹn (nhắc trước 12 tiếng và 1 tiếng); trên máy tính có ô Gmail + nút "Lên lịch qua Gmail" (mở Google Lịch, tự mời luôn Gmail người gửi). Thư đồng ý gửi lại mang theo giờ + nơi hẹn, người gửi mở thư có nút "📅 Thêm buổi hẹn vào Lịch".
+- Máy chủ thư mời (tools/loi-moi.gs) thêm phần: người ấy đồng ý → tự gửi Gmail báo người gửi kèm file lịch; Gmail người ấy điền → gửi lịch + mail nhắc trước giờ hẹn 12 tiếng (tự chạy 10 phút/lần, giới hạn chống thư rác). Phần này chỉ chạy sau khi triển khai Apps Script và dán link vào src/loi-moi-api.txt (hiện chưa triển khai).
+
+## 2026-12-23 16:40 · Hoàng
+- [Bản nháp] Thư mời Hẹn hò, bước 2 bên người nhận: thêm "Phong cách món bạn thích" (ghi rõ người gửi đã chọn gì). Người nhận chọn phong cách/món thì máy ưu tiên lựa chọn của người nhận trước, rồi mới tới của người gửi; không chọn hoặc chọn "Zì cũng đượt" thì theo lựa chọn của người gửi. "Zì cũng đượt" có ở cả phong cách món và món ăn.
+- Link thư mời ngắn lại: tự rút gọn thành dạng is.gd/xxxxx (lỗi thì dùng link dài). Tin nhắn gửi đi ghi "Thư mời người ấy đi hẹn hò 💌 Bấm vào để chấp nhận lời mời"; khung xem trước trên Messenger/Zalo cũng hiện đúng tiêu đề đó (trang mới moi.html). Thư đồng ý gửi lại cũng rút gọn, xem trước ghi "Người ấy đã đồng ý lời mời của bạn 💗" (trang mới dong-y.html). Link cũ vẫn mở được.
+
+## 2026-12-23 16:00 · Hoàng
+- [Bản nháp] Sửa lỗi Chơi zì: đã chọn điểm xuất phát (Vị trí của tôi, chọn trên bản đồ, gõ/dán link) rồi đổi "Đi với ai" (Gia đình, Bạn bè, Hẹn hò, Một mình) thì bị mất điểm đã chọn. Giờ điểm xuất phát và ghim trên bản đồ giữ nguyên; đổi các mục khác cũng không ảnh hưởng.
+
+## 2026-12-23 15:30 · Hoàng
+- [Bản nháp] Bảng Hôm nay Chơi zì đổi thứ tự điền: 1. Đi với ai? → 2. Bạn muốn đi đâu? → 3. Điểm xuất phát → 4. Sở thích. Khi chọn Hẹn hò, ô nhà người ấy (B) và phạm vi hẹn hò nằm trong mục 3, ngay dưới điểm xuất phát (A); chọn Một mình thì phần người đi cùng hiện ngay dưới mục 1.
+
+## 2026-12-23 15:20 · Hoàng
+- [Bản nháp] Hẹn hò: chưa biết nhà người ấy thì cứ để trống, vẫn tạo được link jackpot; người ấy mở thư sẽ tự chọn chỗ đón (Chỗ tôi đang đứng / Chạm chọn trên bản đồ / gõ địa chỉ, dán link Google Maps / Không cần đón).
+- Thư mời bên người nhận làm lại: lời mời ngắn ở trên, bên dưới là các bước đánh số to, rõ (1. Chỗ đón → 2. Chọn món → 3. Gợi ý quán → 4. Gửi thư đồng ý); bước đang làm nổi màu hồng, bước chưa tới mờ đi, xong thì có dấu ✓.
+- Chọn xong quán: hiện "Xong rồi 💗", thông báo nhắc và nút lớn "💌 Gửi thư đồng ý cho người ấy" (nháy sáng 3 lần). Bấm là ra luôn thư viết sẵn để gửi, kèm chỗ đón (có link bản đồ) và quán đã chọn; người gửi mở thư bấm "mở bản đồ" là thấy chỗ đón.
+
+## 2026-12-18 16:45 · Kniusocute
+- Xuất bản phiên bản 2 lên web (Hoàng và Kniusocute đã đồng ý): Hôm nay Chơi zì + Hẹn hò 2 bước và thư mời, thiệp mời online, chia sẻ hành trình cho người thân, giao diện điện thoại mới (thanh điều hướng dưới, chip giờ, nút Lớp), máy tính căn thẳng hàng nút, Được đỗ / Cấm đỗ làm nổi đoạn được chọn, Đường cấm – đường đóng, sửa Vệ tinh, giảm lag. Bản cũ (phiên bản 1) lưu trong "kỳ lân tái sinh".
 
 ## 2026-12-18 11:27 · Hoàng
 - [Bản nháp] Làm nổi đoạn đường cấm, hạn chế (lớp Đường cấm, đường đóng): viền trắng và vầng sáng nhấp nháy nhẹ quanh đoạn; cấm/thi công nét đỏ liền, hạn chế nét cam đứt; nét chính vẫn mảnh (5 px). Thêm biển nhỏ ở giữa đoạn (đỏ có vạch trắng = cấm, cam có dấu ! = hạn chế), gộp biển gần nhau, để đoạn ngắn vẫn thấy khi thu nhỏ; bấm biển mở thông tin đoạn.
