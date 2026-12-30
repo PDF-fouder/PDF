@@ -1,6 +1,9 @@
 # Trạng thái sửa bản đồ
 
-Trạng thái: TRỐNG
+Trạng thái: ĐANG SỬA
+Người sửa: Hoàng
+Bắt đầu: 30/12/2026 11:01
+Đang sửa phần: CLAUDE.md – quy tắc luôn thử trên điện thoại (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
