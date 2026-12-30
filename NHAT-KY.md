@@ -3,6 +3,9 @@
 Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của người sửa thêm 1 mục theo mẫu:
 
 ```
+## 2026-12-30 15:58 · Hoàng
+- Hoàng đã duyệt toàn bộ bản nháp. **Nhờ Kniusocute vào xem và duyệt**: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html – gồm quy tắc CLAUDE.md thử trên điện thoại; mở trang nhanh hơn, bỏ blur; trạng thái nền chung + nút quay lại 1 bước (Esc, nút Back điện thoại); tách Món Âu / Đồ ăn nhanh; Chơi zì nhãn mới (Nhập địa chỉ xuất phát, Phương tiện di chuyển, Zì cũng đượt, Không muốn ăn/Dị ứng); xoá chỗ đỗ Công viên Sông Cầu.
+
 ## 2026-12-30 15:35 · Hoàng
 - [Bản nháp] Chơi zì: ô điểm xuất phát ghi "Nhập địa chỉ xuất phát" (không điền chữ "Điểm chọn trên bản đồ" vào ô nữa); "Đi bằng gì?" đổi thành "Phương tiện di chuyển", bỏ dòng "Máy ưu tiên…"; Phong cách món bỏ chữ "bỏ trống = tất cả", thêm "Zì cũng đượt" (không chọn gì = Zì cũng đượt); "Không ăn được" tách khỏi Nâng cao, đặt trên Nâng cao, đổi tên "Không muốn ăn/Dị ứng" (cả thư mời người nhận).
 - [Bản nháp] Xoá 10 khu đất trống tính là chỗ đỗ ở Công viên Sông Cầu và sân cạnh đường Hùng Vương (~589 chỗ ước tính) – thực tế không được đỗ xe.

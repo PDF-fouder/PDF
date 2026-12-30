@@ -12,7 +12,7 @@ Xem bản nháp: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
 
 ## Duyệt
 
-- Hoàng: ⏳ chưa duyệt
+- Hoàng: ✅ đồng ý · 30/12/2026 15:58 (toàn bộ bản nháp đến "Chơi zì nhãn mới, xoá chỗ đỗ CV Sông Cầu") – nhờ Kniusocute vào xem và duyệt
 - Kniusocute: ⏳ chưa duyệt
 
 <!--
