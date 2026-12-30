@@ -1,6 +1,9 @@
 # Trạng thái sửa bản đồ
 
-Trạng thái: TRỐNG
+Trạng thái: ĐANG SỬA
+Người sửa: Hoàng
+Bắt đầu: 30/12/2026 11:20
+Đang sửa phần: Tốc độ mở trang + trạng thái nền chung, nút quay lại (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
