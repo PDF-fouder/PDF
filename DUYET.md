@@ -6,10 +6,11 @@ Xem bản nháp: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
 ## Thay đổi đang chờ
 
 - 30/12 · Hoàng: CLAUDE.md – quy tắc mọi thay đổi trên web phải thử cả bản điện thoại (390/360px) trước khi báo xong
+- 30/12 · Hoàng: mở trang nhanh hơn, bỏ blur cho chuyển động mượt; trạng thái nền chung (tắt/bỏ dở chức năng nào cũng về nền, thẻ giá luôn quay lại); nút ‹ quay lại ở mọi bảng, Esc và nút Back điện thoại lùi 1 bước
 
 ## Duyệt
 
-- Hoàng: ✅ đồng ý · 30/12/2026 11:00 (người đề xuất)
+- Hoàng: ⏳ chưa duyệt
 - Kniusocute: ⏳ chưa duyệt
 
 <!--

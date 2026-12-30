@@ -3,6 +3,13 @@
 Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của người sửa thêm 1 mục theo mẫu:
 
 ```
+## 2026-12-30 12:05 · Hoàng
+- [Bản nháp] Mở trang nhanh hơn: dữ liệu bản đồ nhúng dạng JSON (trình duyệt đọc nhanh hơn), tính "điểm đến gần ô đỗ" nhanh hơn ~3 lần, nét các đoạn đỗ xe chỉ dựng khi cần hiện, popup trạm xăng/sạc/bãi chỉ dựng khi bấm, chấm địa điểm dựng 1 lần rồi dùng lại (không dựng lại ~300 chấm mỗi lần đổi mục/zoom), font tải không chặn trang. Đo ở máy chậm (CPU ×6): thời gian chạy mã lúc mở giảm ~44%, trang sẵn sàng sớm hơn ~25%.
+- [Bản nháp] Chuyển động mượt hơn: bỏ hiệu ứng làm mờ nền (blur) sau các thanh/bảng – rất nặng khi kéo bản đồ; nền thanh/bảng đặc hẳn để chữ phía sau không lộ ra (hết đè chữ).
+- [Bản nháp] Trạng thái nền chung: tắt hoặc bỏ dở chức năng nào (Chơi zì, Hẹn hò, vòng quay, Tiện ích, popup…) trang cũng tự về nền – Tổng quan, thẻ giá hiện lại. Sửa lỗi đóng Chơi zì khi đang chọn Hẹn hò thì chế độ Hẹn hò vẫn chạy ngầm, làm mất thẻ giá.
+- [Bản nháp] Quay lại 1 bước ở mọi nơi: nút "‹ Tổng quan / ‹ Tiện ích / ‹ Địa điểm" ở đầu mọi bảng; phím Esc; nút Back của điện thoại/trình duyệt lùi 1 bước trong trang thay vì thoát trang.
+- Đã thử trên máy tính 1440px và điện thoại 390/360px: 110 chuỗi thao tác ngẫu nhiên (bấm lệch thứ tự, bỏ giữa chừng) đều lùi về được trạng thái nền, không lỗi; luồng thư mời người nhận, jackpot, tìm đường vẫn chạy đúng.
+
 ## 2026-12-30 11:02 · Hoàng
 - [Bản nháp] CLAUDE.md mục 3: thêm quy tắc mọi thay đổi trên web đều phải thử cả bản điện thoại (390×844, 360×740) – thao tác, tràn mép, đè/che/cắt chữ, nút đủ lớn – sửa xong mới báo xong. Nhờ Kniusocute xem và duyệt.
 
