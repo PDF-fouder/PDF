@@ -3,6 +3,9 @@
 Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của người sửa thêm 1 mục theo mẫu:
 
 ```
+## 2026-12-30 08:55 · Hoàng
+- Xuất bản phiên bản 3 lên web (Hoàng và Kniusocute đã đồng ý): Hẹn hò thư mời mới (người nhận tự chọn chỗ đón, quán, phong cách món, jackpot), mục Đi bằng gì, Tiện ích (trạm xăng, trạm sạc, giá vàng, thẻ giá trên bản đồ), sửa lỗi theo báo cáo kiểm thử, giao diện điện thoại.
+
 ## 2026-12-29 17:30 · Hoàng
 - [Bản nháp] Thẻ giá trên bản đồ chuyển sang bên trái, ngay dưới ô tìm kiếm (máy tính); trên điện thoại nằm dưới nút giờ.
 - Thẻ có 3 biểu tượng: ⛽ giá xăng (bấm → mục Trạm xăng), 🥇 giá vàng (→ mục Giá vàng), ⚡ sạc điện (→ mục Trạm sạc); nút mũi tên › bên phải mở bảng tổng hợp Tiện ích: 3 mục + giá đầy đủ xăng dầu, sạc điện, vàng.
