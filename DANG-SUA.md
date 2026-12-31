@@ -2,8 +2,8 @@
 
 Trạng thái: ĐANG SỬA
 Người sửa: Hoàng
-Bắt đầu: 30/12/2026 15:26
-Đang sửa phần: Chơi zì – nhãn, Không muốn ăn/Dị ứng, Zì cũng đượt; xoá chỗ đỗ Công viên Sông Cầu (bản nháp)
+Bắt đầu: 31/12/2026 09:15
+Đang sửa phần: Tự cập nhật giá xăng + vàng 8 tiếng/lần (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
