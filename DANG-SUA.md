@@ -1,6 +1,9 @@
 # Trạng thái sửa bản đồ
 
-Trạng thái: TRỐNG
+Trạng thái: ĐANG SỬA
+Người sửa: Hoàng
+Bắt đầu: 31/12/2026 09:15
+Đang sửa phần: Tự cập nhật giá xăng + vàng 8 tiếng/lần (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
