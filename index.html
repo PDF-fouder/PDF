@@ -964,7 +964,7 @@ function zoomSeg(id){const sg=SEGI[id];if(!sg)return;flyB(L.latLngBounds(sg.g));
 const PIN=(bg,k,dash)=>L.divIcon({className:'',iconSize:[32,40],iconAnchor:[16,40],popupAnchor:[0,-36],html:`<div class="pinwrap"><svg class="pin" width="32" height="40" viewBox="0 0 32 40"><path d="M16 1C7.7 1 1 7.6 1 15.8 1 26.8 16 39 16 39s15-12.2 15-23.2C31 7.6 24.3 1 16 1z" fill="${bg}" stroke="#fff" stroke-width="1.6" ${dash?'stroke-dasharray="3 2.5"':''}/><g transform="translate(4 3.8)">${ICON[k]}</g></svg></div>`});
 const grp={lot:L.layerGroup().addTo(map),fuel:L.layerGroup().addTo(map),ev:L.layerGroup().addTo(map),dest:L.layerGroup().addTo(map),rule:L.layerGroup().addTo(map),open:L.layerGroup().addTo(map),ring:L.layerGroup().addTo(map)};
 const C_LOT='#0b5cad',C_FREE='#188038',C_FUEL='#e8710a',C_EV='#12a4af',C_DEST='#9334e6',C_BAN='#d93025',C_OPEN='#7b61ff';
-function fuelPop(f){return `<h3>${esc(f.n)}</h3><div class="mu">${esc(f.a)} · ${esc(f.acc)}</div><table>${FUEL_PRICE.rows.map(([a,b])=>`<tr><td>${esc(a)}</td><td><b>${fmt(b)}</b> đ/lít</td></tr>`).join('')}</table><div class="mu" style="margin-top:6px">Giá tối đa Petrolimex vùng 1 từ ${FUEL_PRICE.eff}. ${f.b&&f.b.startsWith('Petrolimex')?'':'Hãng khác niêm yết theo cùng giá cơ sở – có thể chênh vài chục đồng. '}Điều chỉnh tiếp: ${FUEL_PRICE.next}.</div>`}
+function fuelPop(f){return `<h3>${esc(f.n)}</h3><div class="mu">${esc(f.a)} · ${esc(f.acc)}</div><table>${FUEL_PRICE.rows.map(([a,b])=>`<tr><td>${esc(a)}</td><td><b>${fmt(b)}</b> đ/lít</td></tr>`).join('')}</table><div class="mu" style="margin-top:6px">Giá tối đa Petrolimex vùng 1 từ ${FUEL_PRICE.eff}. ${f.b&&f.b.startsWith('Petrolimex')?'':'Hãng khác niêm yết theo cùng giá cơ sở – có thể chênh vài chục đồng. '}${FUEL_PRICE.auto?'Tự cập nhật 8 tiếng/lần.':'Điều chỉnh tiếp: '+FUEL_PRICE.next+'.'}</div>`}
 const evPop=e=>`<h3>${esc(e.n)}</h3><div>${esc(e.ports)}</div><div class="mu">${esc(e.h)}</div><table><tr><td>Giá sạc V-Green</td><td><b>3.858</b> đ/kWh</td></tr><tr><td>Chủ xe VinFast</td><td>Miễn phí theo chính sách hãng</td></tr></table><div class="mu" style="margin-top:6px">${esc(e.acc)}. Trụ dành cho xe VinFast; xem cổng trống trên app V-Green.</div>`;
 const lotPop=l=>`<h3>${esc(l.n)}</h3><span class="badge" style="background:${l.k==='free'?C_FREE:C_LOT}">${l.k==='free'?'Không thu phí':'Thu phí'}</span><div style="margin-top:6px">${esc(l.fee)}</div>`;
 function openTitle(o){return o.t==='parking'?(o.name||'Bãi xe nội bộ (OSM)'):o.t==='construction'?'Khu đất đang xây dựng':o.t==='park'?'Công viên / cây xanh':'Khu đất trống / bãi cỏ'}
@@ -1099,15 +1099,24 @@ function onPiecePick(p){if(VIEW==='cam'&&p.rids.length){const id=p.rids[0],g=cam
 const GOLD_URL='https://raw.githubusercontent.com/PDF-fouder/PDF/du-lieu/gia-vang.json';
 let GOLD=null,GOLD_ERR=false;
 const goldTime=s=>{const m=/^(\d\d)\/(\d\d)\/(\d{4}) (\d\d):(\d\d)/.exec(s||'');return m?new Date(+m[3],m[2]-1,+m[1],+m[4],+m[5]).getTime():0};
+const XANG_URL='https://raw.githubusercontent.com/PDF-fouder/PDF/du-lieu/gia-xang.json';
+/* 31/12: giá xăng tự cập nhật 8 tiếng/lần (GitHub Action → gia-xang.json). Tải được thì thay bảng có sẵn; lỗi thì giữ bảng có sẵn trong trang. */
+function xangLoad(){fetch(XANG_URL+'?t='+Math.floor(Date.now()/3e5),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+ .then(j=>{if(!j||!Array.isArray(j.rows)||j.rows.length<4||!j.rows.every(r=>Array.isArray(r)&&r[1]>8000&&r[1]<80000))throw new Error('sai định dạng');
+  FUEL_PRICE.rows=j.rows;FUEL_PRICE.eff=j.eff||FUEL_PRICE.eff;FUEL_PRICE.auto=j.checked||'';if(j.src)FUEL_PRICE.srcAuto=j.src;tickerDraw();if(VIEW==='nl')render()})
+ .catch(e=>console.warn('Không tải được giá xăng tự động, dùng bảng có sẵn:',e))}
+/* ghi chú dưới bảng xăng: có cập nhật tự động thì báo giờ kiểm tra gần nhất; dữ liệu tự động cũ hơn 2 ngày hoặc không có thì nhắc giá có thể đã đổi */
+function fuelNote(){const t=goldTime(FUEL_PRICE.auto);if(t&&Date.now()-t<2*864e5)return `Tự cập nhật 8 tiếng/lần, lần kiểm tra gần nhất ${esc(FUEL_PRICE.auto.slice(11,16))} ${esc(FUEL_PRICE.auto.slice(0,5))}.`;
+ return FUEL_PRICE.nextAt&&Date.now()>Date.parse(FUEL_PRICE.nextAt)?`<b class="gold-old">Giá có thể đã đổi</b> từ kỳ điều chỉnh ${FUEL_PRICE.next.replace(' (dự kiến)','')}. Xem giá mới tại <a href="${FUEL_PRICE.src}" target="_blank" rel="noopener">Petrolimex</a>.`:`Kỳ điều chỉnh tiếp theo ${FUEL_PRICE.next}.`}
 function goldLoad(){fetch(GOLD_URL+'?t='+Math.floor(Date.now()/3e5),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
  .then(j=>{if(!j||!Array.isArray(j.shops))throw new Error('sai định dạng');GOLD=j;GOLD_ERR=false;tickerDraw();if(VIEW==='nl')render()})
  .catch(e=>{console.warn('Không tải được giá vàng:',e);GOLD_ERR=true;if(VIEW==='nl')render()})}
-setTimeout(()=>{tickerDraw();goldLoad()},900);
+setTimeout(()=>{tickerDraw();goldLoad();xangLoad()},900);
 function goldHTML(){const k=x=>fmt(Math.round(x));
  if(!GOLD)return `<div class="note">${GOLD_ERR?'Chưa tải được giá vàng. Xem trực tiếp: <a href="https://btmc.vn/" target="_blank" rel="noopener">Bảo Tín Minh Châu</a>, <a href="https://giavang.pnj.com.vn/" target="_blank" rel="noopener">PNJ</a>, <a href="https://kimtin.com.vn/" target="_blank" rel="noopener">Kim Tín</a>.':'Đang tải giá vàng…'}</div>`;
  const now=Date.now();
- return `<div class="glist">${GOLD.shops.map(s=>{const at=s.at||GOLD.checked||'',t=goldTime(at),old=!t||now-t>864e5;
-  return `<div class="gl"><div class="gl-l"><a href="${esc(s.src)}" target="_blank" rel="noopener">${esc(s.n)}</a><small>${esc(s.addr)}</small><small>${old?'<b class="gold-old">có thể đã cũ</b> · ':''}cập nhật ${esc(at.slice(11,16))} ${esc(at.slice(0,5))}</small></div><div class="gl-r"><span><small>Bán</small><b>${k(s.sell)}</b></span><span><small>Mua</small>${k(s.buy)}</span></div></div>`}).join('')}</div><div class="note">Đơn vị: nghìn đồng/chỉ (1 chỉ = 3,75 g), theo bảng giá niêm yết trên web từng hãng (Kim Tín lấy giá khu vực Thái Nguyên); giá tại quầy có thể chênh. Tự cập nhật 30 phút/lần từ 7h đến 20h.</div>`}
+ return `<div class="glist">${GOLD.shops.map(s=>{const at=s.at||GOLD.checked||'',t=goldTime(at),old=!t||now-t>26*36e5;
+  return `<div class="gl"><div class="gl-l"><a href="${esc(s.src)}" target="_blank" rel="noopener">${esc(s.n)}</a><small>${esc(s.addr)}</small><small>${old?'<b class="gold-old">có thể đã cũ</b> · ':''}cập nhật ${esc(at.slice(11,16))} ${esc(at.slice(0,5))}</small></div><div class="gl-r"><span><small>Bán</small><b>${k(s.sell)}</b></span><span><small>Mua</small>${k(s.buy)}</span></div></div>`}).join('')}</div><div class="note">Đơn vị: nghìn đồng/chỉ (1 chỉ = 3,75 g), theo bảng giá niêm yết trên web từng hãng (Kim Tín lấy giá khu vực Thái Nguyên); giá tại quầy có thể chênh. Tự cập nhật 8 tiếng/lần.</div>`}
 const goldTr=x=>(x/1000).toFixed(2).replace('.',',');
 const starTxt=s=>{const n=Math.round(s);return `<b class="stars" aria-label="${n} trên 5 sao">${'★'.repeat(n)}<i>${'★'.repeat(5-n)}</i></b>`};
 /* 29/12: mức đông ước tính của trạm xăng / trạm sạc (2–5 sao) – chỉ dựa vào vị trí và dữ liệu có sẵn, không phải số đo */
@@ -1153,7 +1162,7 @@ function render(){
    <div class="sec">⚡ Sạc xe điện VinFast</div><table class="r"><tr><td>Giá sạc tại trạm công cộng</td><td>3.858 đ/kWh</td></tr></table>
    <div class="sec">🥇 Giá vàng 9999 · nhẫn tròn trơn, nghìn đồng/chỉ</div>${goldHTML()}`}
   else if(NLS==='fuel'){nlHead('Trạm xăng','Giá Petrolimex vùng 1 từ '+FUEL_PRICE.eff);
-   h=back+`<table class="r"><tr><th>Mặt hàng</th><th>đ/lít</th></tr>${FUEL_PRICE.rows.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${fmt(b)}</td></tr>`).join('')}</table><div class="note">${FUEL_PRICE.nextAt&&Date.now()>Date.parse(FUEL_PRICE.nextAt)?`<b class="gold-old">Giá có thể đã đổi</b> từ kỳ điều chỉnh ${FUEL_PRICE.next.replace(' (dự kiến)','')}. Xem giá mới tại <a href="${FUEL_PRICE.src}" target="_blank" rel="noopener">Petrolimex</a>.`:`Kỳ điều chỉnh tiếp theo ${FUEL_PRICE.next}.`}</div>
+   h=back+`<table class="r"><tr><th>Mặt hàng</th><th>đ/lít</th></tr>${FUEL_PRICE.rows.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${fmt(b)}</td></tr>`).join('')}</table><div class="note">${fuelNote()}</div>
    <div class="sec">Các trạm · mức đông ước tính</div>`+FUEL.map((f,i)=>({f,i,c:crowd(f,'fuel')})).sort((a,b)=>a.c.s-b.c.s).map(({f,i,c})=>info('fuel',C_FUEL,esc(f.n),esc(f.a)+' · '+esc(f.acc)+`<br><span class="crowd" title="${esc(c.why)}">${starTxt(c.s)} <small>${c.s<=2.5?'ít đông':c.s<=3.5?'đông vừa':'hay đông'} · ${esc(c.why)}</small></span>`,'',`data-fuel="${i}"`)).join('')+FUEL_UNPLACED.map(x=>info('fuel','#9aa0a6','',esc(x)+' – chưa định vị')).join('')+
    `<div class="note">Mức đông chấm 2–5 sao (càng nhiều sao càng dễ phải chờ), ước tính từ vị trí: gần trung tâm, nằm trên trục đường chính đi làm, gần khu đông người, số lượt đánh giá trên Google. Chưa phải số đo thực tế; giờ cao điểm thường 6h30–8h và 17h–18h30.</div>`}
   else if(NLS==='ev'){nlHead('Trạm sạc xe điện','VinFast · 3.858 đ/kWh');

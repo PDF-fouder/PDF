@@ -3,6 +3,13 @@
 Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của người sửa thêm 1 mục theo mẫu:
 
 ```
+## 2026-12-31 09:40 · Hoàng
+- [Bản nháp] Giá xăng tự cập nhật: GitHub Action lấy bảng Petrolimex vùng 1 từ webgia.com (trang Petrolimex mã hoá dữ liệu) ghi vào `gia-xang.json` nhánh `du-lieu`; trang tự đọc, không tải được thì giữ bảng có sẵn. Ghi chú dưới bảng xăng: "Tự cập nhật 8 tiếng/lần, lần kiểm tra gần nhất …"; chỉ nhắc "Giá có thể đã đổi" khi dữ liệu tự động cũ hơn 2 ngày.
+- [Bản nháp] Giá xăng và vàng cùng chạy 8 tiếng/lần (0h10, 8h10, 16h10 – 16h10 bắt kịp kỳ điều chỉnh xăng 15h00), thay cho vàng 30 phút/lần. Bảo Tín Minh Châu thêm nguồn dự phòng webgia.com vì btmc.vn chặn máy chủ GitHub (giá BTMC và Kim Tín đứng ở 29/12 từ hôm đó); hãng nào lỗi thì ghi lý do vào trường `err`.
+- Đã cập nhật tay `gia-vang.json` (nhánh du-lieu) giá 31/12 sáng: BTMC 12.950/13.350 (webgia), Kim Tín 11.670/11.930 (kimtin.com.vn) để web chính hiện đúng ngay. Kim Tín chưa có nguồn dự phòng – nếu kimtin.com.vn vẫn chặn GitHub thì giá Kim Tín sẽ hiện "có thể đã cũ".
+- Lưu ý: Action chỉ chạy bản trên `main`, nên lịch 8 tiếng/lần và giá xăng tự động bắt đầu sau khi xuất bản.
+- Đã thử máy tính 1440px, điện thoại 390/360px: có file giá xăng mới thì thẻ giá + bảng Trạm xăng đổi theo; không tải được thì giữ bảng cũ, không lỗi.
+
 ## 2026-12-30 15:58 · Hoàng
 - Hoàng đã duyệt toàn bộ bản nháp. **Nhờ Kniusocute vào xem và duyệt**: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html – gồm quy tắc CLAUDE.md thử trên điện thoại; mở trang nhanh hơn, bỏ blur; trạng thái nền chung + nút quay lại 1 bước (Esc, nút Back điện thoại); tách Món Âu / Đồ ăn nhanh; Chơi zì nhãn mới (Nhập địa chỉ xuất phát, Phương tiện di chuyển, Zì cũng đượt, Không muốn ăn/Dị ứng); xoá chỗ đỗ Công viên Sông Cầu.
 

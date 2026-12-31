@@ -9,10 +9,11 @@ Xem bản nháp: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
 - 30/12 · Hoàng: mở trang nhanh hơn, bỏ blur cho chuyển động mượt; trạng thái nền chung (tắt/bỏ dở chức năng nào cũng về nền, thẻ giá luôn quay lại); nút ‹ quay lại ở mọi bảng, Esc và nút Back điện thoại lùi 1 bước
 - 30/12 · Hoàng: tách phong cách món Món Âu (pizza, khoai chiên, bít tết…) và Đồ ăn nhanh (ăn vặt, bánh mì, bánh bao, tào phớ…)
 - 30/12 · Hoàng: Chơi zì – Nhập địa chỉ xuất phát, Phương tiện di chuyển, Zì cũng đượt ở phong cách món, Không muốn ăn/Dị ứng tách khỏi Nâng cao; xoá chỗ đỗ ở Công viên Sông Cầu và sân cạnh Hùng Vương
+- 31/12 · Hoàng: giá xăng tự cập nhật (nguồn webgia.com – bảng Petrolimex vùng 1), xăng + vàng cùng 8 tiếng/lần, Bảo Tín Minh Châu thêm nguồn dự phòng
 
 ## Duyệt
 
-- Hoàng: ✅ đồng ý · 30/12/2026 15:58 (toàn bộ bản nháp đến "Chơi zì nhãn mới, xoá chỗ đỗ CV Sông Cầu") – nhờ Kniusocute vào xem và duyệt
+- Hoàng: ⏳ chưa duyệt
 - Kniusocute: ⏳ chưa duyệt
 
 <!--

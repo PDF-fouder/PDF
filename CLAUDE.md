@@ -107,7 +107,7 @@ Chỉ riêng việc giữ chỗ (`DANG-SUA.md`) và ghi `Người chờ` là là
 
 - Kho mã đã chuyển sang **github.com/PDF-fouder/PDF** (tên cũ `MrHoangchuyensuachua/bando-doxe-phandinhphung`, địa chỉ web cũ trả 404).
   Web: https://pdf-fouder.github.io/PDF/ · bản nháp: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
-- Nhánh `du-lieu` chỉ chứa `gia-vang.json` do GitHub Action `gia-vang.yml` ghi lại 30 phút/lần; không sửa tay.
+- Nhánh `du-lieu` chỉ chứa `gia-vang.json` và `gia-xang.json` do GitHub Action `gia-vang.yml` ghi lại 8 tiếng/lần (0h10, 8h10, 16h10); không sửa tay trừ khi Action hỏng nhiều ngày. Nguồn: vàng – btmc.vn (dự phòng webgia.com), PNJ, kimtin.com.vn; xăng – webgia.com (bảng Petrolimex vùng 1). btmc.vn và kimtin.com.vn hay chặn máy chủ GitHub ở nước ngoài: giá hãng đó sẽ hiện "có thể đã cũ".
 - Theo báo cáo kiểm thử 28/12: khi sửa lỗi không thêm `!important`, khối `<style>` mới hay `catch` rỗng (bắt lỗi thì ghi ra console);
   không đưa chữ kỹ thuật (khoá API, "gửi Claude"…) lên giao diện; số chỗ trống luôn ghi rõ là ước tính.
 
