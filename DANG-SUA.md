@@ -1,6 +1,9 @@
 # Trạng thái sửa bản đồ
 
-Trạng thái: TRỐNG
+Trạng thái: ĐANG SỬA
+Người sửa: Kniusocute
+Bắt đầu: 2027-01-02 17:19
+Đang sửa phần: Ảnh khung xem trước link thư mời – tim ruby căn giữa (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
