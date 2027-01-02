@@ -66,6 +66,11 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2027-01-02 12:45 · Kniusocute
+- [Bản nháp] Viên ruby liền một khối, các mặt cắt khít nhau: bỏ hết đường kẻ trắng và vạch dọc giữa tim – nhìn chính diện, nghiêng 45° hay nhìn ngang đều chỉ thấy độ dày tự nhiên của viên đá; viền hồng bỏ hẳn.
+- Thêm lấp lánh kiểu kim cương: sao 4 cánh loé lên rồi tắt ngẫu nhiên (cả trên mặt cắt bắt đèn), chớp sáng trắng/hồng quanh viên đá, thỉnh thoảng một vệt sáng lướt chéo qua mặt đá; bóng láng đi theo viên đá khi quay.
+- Không khí điện ảnh hơn: hạt sáng mờ ở nhiều lớp xa–gần (lớp gần mờ như ống kính), ánh sáng trong tim và quanh tim mạnh nhẹ theo nhịp đập; bớt tim thuỷ tinh cho đỡ rối, bỏ vòng tròn lan. Đã thử trên điện thoại (390, 360) và máy tính.
+
 ## 2027-01-02 12:10 · Kniusocute
 - [Bản nháp] Viên ruby trái tim đổi dáng sang kiểu đá quý cao cấp theo ảnh mẫu mới: hai thuỳ trên tròn đầy và cân đối, khe giữa nông hơn, mũi dưới ngắn và thon tự nhiên.
 - Mặt cắt lớn, sắp xếp như đá thật (vòng sao + mặt bàn phẳng phía trên, đáy nhọn phía dưới), bớt hẳn các đường kẻ nhỏ; thêm chiều sâu đỏ thẫm, ánh phản chiếu bên trong và vệt bóng láng trắng trên thuỳ trái; viền hồng nhạt đi nhiều.

@@ -11,6 +11,7 @@ Xem bản nháp: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
 - 02/01 · Kniusocute: màn chào thư mời kiểu Ruby Heart (ruby 3D đập lub-dub, nền đỏ rượu vang, mở thư nổ hạt sáng + pháo hoa rồi hiện thư), bỏ hàng thú con; người gửi chọn soundtrack (9 bài tự soạn, nghe thử, tắt nhạc) gửi kèm link
 - 02/01 · Kniusocute: Ruby Heart làm sát ảnh mẫu – ruby 3D quay tròn liên tục quanh trục đứng + đập lub-dub, thêm vòng sáng đôi, tim thuỷ tinh, dải lụa, cánh hồng lớn mờ, ánh sàn
 - 02/01 · Kniusocute: viên ruby đổi dáng đá quý (thuỳ tròn, khe nông, mũi ngắn), mặt cắt lớn, phản chiếu trong + bóng láng, viền hồng nhẹ hơn
+- 02/01 · Kniusocute: Ruby Heart – bỏ đường trắng/vạch dọc (viên đá liền khối), sao kim cương 4 cánh + chớp sáng + vệt sáng lướt, hạt sáng nhiều lớp xa–gần, ánh sáng theo nhịp tim
 
 ## Duyệt
 
