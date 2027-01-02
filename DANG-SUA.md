@@ -1,9 +1,9 @@
 # Trạng thái sửa bản đồ
 
 Trạng thái: ĐANG SỬA
-Người sửa: Hoàng
-Bắt đầu: 02/01/2027 11:25
-Đang sửa phần: Link thư mời – khung xem trước (ẩn link, 2 phút) (bản nháp)
+Người sửa: Kniusocute
+Bắt đầu: 2027-01-02 11:38
+Đang sửa phần: Gửi thư mời – hiện lại khung xem trước (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
