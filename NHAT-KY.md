@@ -66,6 +66,11 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2027-01-02 12:10 · Kniusocute
+- [Bản nháp] Viên ruby trái tim đổi dáng sang kiểu đá quý cao cấp theo ảnh mẫu mới: hai thuỳ trên tròn đầy và cân đối, khe giữa nông hơn, mũi dưới ngắn và thon tự nhiên.
+- Mặt cắt lớn, sắp xếp như đá thật (vòng sao + mặt bàn phẳng phía trên, đáy nhọn phía dưới), bớt hẳn các đường kẻ nhỏ; thêm chiều sâu đỏ thẫm, ánh phản chiếu bên trong và vệt bóng láng trắng trên thuỳ trái; viền hồng nhạt đi nhiều.
+- Tim vẫn là khối 3D quay tròn liên tục và đập lub-dub; nền, hạt bay, vòng sáng, chữ và nút giữ nguyên. Đã thử trên điện thoại (390×844, 360×740) và máy tính.
+
 ## 2027-01-02 11:40 · Kniusocute
 - [Bản nháp] Màn chào "Ruby Heart" làm lại sát ảnh mẫu: viên ruby trái tim 3D dày hơn, nhiều mặt cắt, trong suốt, đỏ thẫm với ánh hồng và điểm lấp lánh, viền sáng hồng; giờ **quay tròn liên tục quanh trục đứng** (khoảng 10 giây một vòng), vẫn đập "lub-dub" riêng.
 - Nền đỏ rượu vang đậm hơn: hai vòng sáng hồng có bụi sáng chạy quanh tim, tim thuỷ tinh nhỏ trôi (gần rõ, xa mờ), cánh hồng rơi và cánh hồng lớn mờ ở hai góc dưới, dải lụa đỏ uốn chậm, đốm sáng, sao lấp lánh, vệt sáng phía sau tim và ánh sàn phản chiếu.

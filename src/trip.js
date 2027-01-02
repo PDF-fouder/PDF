@@ -854,18 +854,30 @@ function musHTML(){const sel=TR.music||'',T=lvTrack(sel),g=TR.muG||(T?T.g:'piano
   <div class="tmg" role="tablist" aria-label="Nhóm nhạc">${Object.entries(LV_G).map(([k,v])=>`<button type="button" role="tab" data-mug="${k}" aria-selected="${g===k}">${v}</button>`).join('')}</div>
   <div class="tml" role="radiogroup" aria-label="${LV_G[g]}">${LV_TRACKS.filter(t=>t.g===g).map(card).join('')}</div>
   <button type="button" class="tmoff${sel==='0'?' on':''}" data-mu="0" aria-pressed="${sel==='0'}">${sel==='0'?'✓ Không dùng nhạc nền':'Không dùng nhạc nền'}</button></section>`}
-/* ---------- Ruby 3D: khối ruby trái tim có gờ dày + 3 tầng mặt cắt mỗi bên (kiểu giác cắt brilliant), ~450 mặt tam giác ---------- */
-function rhMesh(){const N=28,P=t=>[16*Math.pow(Math.sin(t),3)/17,(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/17+.12],C=[0,.06];
- const ring=(s,z,off)=>Array.from({length:N},(_,i)=>{const [x,y]=P((i+off)/N*Math.PI*2);return[C[0]+(x-C[0])*s,C[1]+(y-C[1])*s,z]});
- const G=.07,Gt=ring(1,G,0),Gb=ring(1,-G,0),T=[];
+/* ---------- Ruby 3D: viên ruby trái tim giác cắt kiểu đá quý – gờ mỏng, mặt vương có vòng sao + mặt bàn phẳng, mặt đáy nhọn; 200 mặt cắt lớn ---------- */
+function rhMesh(){/* dáng tim: 2 thuỳ tròn đầy + khe giữa nông + mũi ngắn thon (hợp của 2 hình tròn và bao lồi phần dưới) */
+ const cL=[-.44,.3],cR=[.44,.3],r=.56,tip=[0,-.86],tr=.07,C=[0,.12];
+ const hull=(pts)=>{pts=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],up=[];for(const p of pts){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}for(const p of pts.reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}return lo.slice(0,-1).concat(up.slice(0,-1))};
+ const hp=[];for(let i=0;i<=40;i++){const a=Math.PI+i/40*Math.PI;hp.push([cL[0]+Math.cos(a)*r,cL[1]+Math.sin(a)*r],[cR[0]+Math.cos(a)*r,cR[1]+Math.sin(a)*r],[tip[0]+Math.cos(a)*tr,tip[1]+Math.sin(a)*tr])}
+ const H=hull(hp),inPoly=(x,y)=>{let s=0;for(let i=0;i<H.length;i++){const a=H[i],b=H[(i+1)%H.length],c=(b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]);if(c<0)return false}return true};
+ const inside=(x,y)=>Math.hypot(x-cL[0],y-cL[1])<=r||Math.hypot(x-cR[0],y-cR[1])<=r||inPoly(x,y);
+ const edge=a=>{let lo=0,hi=1.6;for(let k=0;k<30;k++){const m=(lo+hi)/2;inside(C[0]+Math.cos(a)*m,C[1]+Math.sin(a)*m)?lo=m:hi=m}return[C[0]+Math.cos(a)*lo,C[1]+Math.sin(a)*lo]};
+ /* điểm gờ: chia theo độ dài đường viền cho mặt cắt đều nhau */
+ const dense=Array.from({length:720},(_,i)=>edge(Math.PI/2-i/720*Math.PI*2)),L=[0];for(let i=1;i<=dense.length;i++)L.push(L[i-1]+Math.hypot(dense[i%720][0]-dense[i-1][0],dense[i%720][1]-dense[i-1][1]));
+ const N=20,at=f=>{const d=f*L[720];let i=L.findIndex(v=>v>=d);i=Math.max(1,i);const k=(d-L[i-1])/(L[i]-L[i-1]||1),a=dense[i-1],b=dense[i%720];return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]};
+ const ring=(s,z,off)=>Array.from({length:N},(_,i)=>{const [x,y]=at(((i+off)/N)%1);return[C[0]+(x-C[0])*s,C[1]+(y-C[1])*s,z]});
+ const G=.045,Gt=ring(1,G,0),Gb=ring(1,-G,0),T=[],Tb=[C[0],C[1],.36],Cu=[C[0],C[1]-.05,-.58];
  for(let i=0;i<N;i++){const j=(i+1)%N;T.push([Gt[i],Gt[j],Gb[j]],[Gt[i],Gb[j],Gb[i]])}
- const side=sg=>{const O=sg>0?Gt:Gb,R1=ring(.8,.27*sg,.5),R2=ring(.55,.42*sg,0),R3=ring(.3,.5*sg,.5),A=[C[0],C[1],.53*sg];
-  for(let i=0;i<N;i++){const j=(i+1)%N;T.push([O[i],O[j],R1[i]],[R1[i],O[j],R1[j]],[R1[i],R1[j],R2[j]],[R2[i],R1[i],R2[j]],[R2[i],R2[j],R3[i]],[R3[i],R2[j],R3[j]],[R3[i],R3[j],A])}};side(1);side(-1);
+ /* phần vương (mặt trên): gờ → vòng sao → mặt bàn phẳng; phần đáy: gờ → vòng giữa → chóp nhọn */
+ const K1=ring(.74,.22,.5),K2=ring(.44,.36,0);
+ for(let i=0;i<N;i++){const j=(i+1)%N;T.push([Gt[i],Gt[j],K1[i]],[K1[i],Gt[j],K1[j]],[K1[i],K1[j],K2[j]],[K2[i],K1[i],K2[j]],[K2[i],K2[j],Tb])}
+ const P1=ring(.62,-.3,.5);
+ for(let i=0;i<N;i++){const j=(i+1)%N;T.push([Gb[i],Gb[j],P1[i]],[P1[i],Gb[j],P1[j]],[P1[i],P1[j],Cu])}
  const tris=T.map((t,k)=>{const c=[0,1,2].map(a=>(t[0][a]+t[1][a]+t[2][a])/3),u=t[1].map((v,i)=>v-t[0][i]),w=t[2].map((v,i)=>v-t[0][i]);
   let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const l=Math.hypot(...n)||1;n=n.map(v=>v/l);const o=[c[0]-C[0],c[1]-C[1],c[2]*2];if(n[0]*o[0]+n[1]*o[1]+n[2]*o[2]<0)n=n.map(v=>-v);
-  return{p:t,c,n,j:((k*37)%13)/13}});
+  return{p:t,c,n,j:((k*37)%13)/13,tb:k>=N*2+N*4&&k<N*7}});
  const Gn=Gt.map(v=>{const x=v[0]-C[0],y=v[1]-C[1],l=Math.hypot(x,y,.6)||1;return[x/l,y/l,.6/l]});
- return{T:tris,Gt,Gb,Gn}}
+ return{T:tris,Gt,Gb,Gn,C}}
 function loveSplash(){if($('lvS'))return;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,muOff=TR.musicR==='0';if(muOff)LV.muted=true;
  const d=document.createElement('div');d.id='lvS';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Bạn nhận được một thư mời');
  d.innerHTML=`<canvas id="lvC" aria-hidden="true"></canvas><div class="rhdim" aria-hidden="true"></div><div class="rhflash" aria-hidden="true"></div>
@@ -880,7 +892,7 @@ function loveSplash(){if($('lvS'))return;const rm=matchMedia('(prefers-reduced-m
  if(!cx){const h=document.createElement('div');h.className='lvheart';h.innerHTML=lvRuby();d.querySelector('.rhspace').appendChild(h)}
  let W=0,H=0,dpr=Math.min(2,devicePixelRatio||1),S=120,HX=0,HY=0;
  const size=()=>{W=innerWidth;H=innerHeight;if(!cx)return;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cx.setTransform(dpr,0,0,dpr,0,0);
-  const sp=d.querySelector('.rhspace').getBoundingClientRect();S=Math.max(70,Math.min(W*.4,sp.height*.4,200));HX=W/2;HY=sp.top+sp.height*.5};
+  const sp=d.querySelector('.rhspace').getBoundingClientRect();S=Math.max(64,Math.min(W*.31,sp.height*.34,160));HX=W/2;HY=sp.top+sp.height*.5};
  size();addEventListener('resize',()=>{size();seed()});
  const M=rhMesh();let lite=(navigator.hardwareConcurrency||4)<=4;
  const R=(a,b)=>a+Math.random()*(b-a);
@@ -970,18 +982,24 @@ function loveSplash(){if($('lvS'))return;const rm=matchMedia('(prefers-reduced-m
    ringDraw(1);
    const F=M.T.map(f=>{const n=rot3(f.n,ry,rx,rz),q=f.p.map(v=>proj(v,ry,rx,rz,sc,cam));return{f,n,q,z:(q[0][2]+q[1][2]+q[2][2])/3}}).sort((a,b)=>a.z-b.z);
    const shade=(o,front)=>{let n=o.n;if(!front)n=n.map(v=>-v);const dif=Math.max(0,n[0]*L[0]+n[1]*L[1]+n[2]*L[2]),rim=Math.max(0,n[0]*L2[0]+n[1]*L2[1]+n[2]*L2[2]),h=[L[0],L[1],L[2]+1],hl=Math.hypot(...h),sp=Math.pow(Math.max(0,(n[0]*h[0]+n[1]*h[1]+n[2]*h[2])/hl),18),fres=Math.pow(1-Math.abs(o.n[2]),2),j=o.f.j,glow=.3*e+.7*charge;
-    let r,g,b,a;if(front){const k=Math.min(1,Math.pow(dif,1.4)*(.55+.9*j)+glow*.2);r=70+185*k+30*fres+70*rim;g=0+14*k+12*fres+18*rim+18*glow;b=18+36*k+30*fres+45*rim+12*glow;r+=170*sp;g+=150*sp;b+=160*sp;a=.78+.22*sp}
-    else{const k=.25+.75*dif*(.5+.9*j);r=120+135*k;g=4+26*k*j+14*glow;b=30+44*k;a=.95}
+    let r,g,b,a;if(front){const k=Math.min(1,Math.pow(dif,1.3)*(.6+.8*j)+glow*.2);r=85+170*k+25*fres+60*rim;g=0+16*k+8*fres+14*rim+16*glow;b=22+34*k+22*fres+36*rim+10*glow;r+=200*sp;g+=185*sp;b+=190*sp;a=(o.f.tb?.5:.8)+.2*sp}
+    else{const k=.2+.8*Math.pow(dif,.8)*(.45+1.1*j);r=110+145*k;g=2+30*k*j+12*glow;b=26+40*k;a=.96}
     return `rgba(${Math.min(255,r|0)},${Math.min(255,g|0)},${Math.min(255,b|0)},${Math.min(1,a).toFixed(3)})`};
    const tri=o=>{cx.beginPath();cx.moveTo(o.q[0][0],o.q[0][1]);cx.lineTo(o.q[1][0],o.q[1][1]);cx.lineTo(o.q[2][0],o.q[2][1]);cx.closePath()};
    /* mặt phía sau (nhìn xuyên qua lớp ruby trong suốt) */
-   cx.globalAlpha=1;cx.lineJoin='round';for(const o of F)if(o.n[2]<=0){cx.fillStyle=shade(o,0);tri(o);cx.fill();cx.strokeStyle='rgba(255,120,150,.12)';cx.lineWidth=.6;cx.stroke()}
+   cx.globalAlpha=1;cx.lineJoin='round';for(const o of F)if(o.n[2]<=0){cx.fillStyle=shade(o,0);tri(o);cx.fill();cx.strokeStyle='rgba(255,120,150,.06)';cx.lineWidth=.5;cx.stroke()}
+   /* phản chiếu bên trong: lặp lại các mặt đáy nhỏ hơn, cộng sáng – như ánh sáng dội trong đá */
+   if(!lite){cx.save();cx.translate(HX,HY);cx.scale(.86,.86);cx.translate(-HX,-HY);cx.globalCompositeOperation='lighter';cx.globalAlpha=.22;for(const o of F)if(o.n[2]<=0&&o.f.j>.45){cx.fillStyle=shade(o,0);tri(o);cx.fill()}cx.restore();cx.globalCompositeOperation='source-over';cx.globalAlpha=1}
    /* ánh sáng phát ra từ bên trong viên ruby */
    cx.globalCompositeOperation='lighter';const ig=cx.createRadialGradient(HX-S*.15,HY-S*.2,0,HX,HY,S*1.1*cam);ig.addColorStop(0,`rgba(255,130,170,${(.3+.35*e+.6*charge).toFixed(3)})`);ig.addColorStop(.45,`rgba(255,30,80,${(.16+.2*e+.3*charge).toFixed(3)})`);ig.addColorStop(1,'rgba(255,0,60,0)');cx.fillStyle=ig;cx.beginPath();cx.arc(HX,HY,S*1.1*cam,0,6.28);cx.fill();cx.globalCompositeOperation='source-over';
    /* mặt phía trước: đá trong suốt, ánh sáng chạy trên mặt cắt khi quay */
-   for(const o of F)if(o.n[2]>0){cx.fillStyle=shade(o,1);tri(o);cx.fill();cx.strokeStyle='rgba(255,190,210,.22)';cx.lineWidth=.7;cx.stroke()}
+   for(const o of F)if(o.n[2]>0){cx.fillStyle=shade(o,1);tri(o);cx.fill();cx.strokeStyle='rgba(255,190,210,.1)';cx.lineWidth=.6;cx.stroke()}
+   /* bóng láng: vệt sáng trắng mềm trên thuỳ trái, chỉ trong viền viên đá */
+   cx.save();cx.beginPath();M.Gt.forEach((v,i)=>{const q=proj(v,ry,rx,rz,sc,cam);i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1])});cx.closePath();cx.clip();cx.globalCompositeOperation='lighter';
+    const gx=HX-S*.42*cam,gy=HY-S*.42*cam,gl=cx.createRadialGradient(gx,gy,0,gx,gy,S*.55*cam);gl.addColorStop(0,'rgba(255,235,242,.42)');gl.addColorStop(.35,'rgba(255,160,190,.16)');gl.addColorStop(1,'rgba(255,120,160,0)');cx.fillStyle=gl;cx.fillRect(gx-S,gy-S,S*2,S*2);
+    cx.globalAlpha=.35;cx.strokeStyle='#fff';cx.lineWidth=2.2;cx.lineCap='round';cx.beginPath();cx.arc(HX-S*.42*cam,HY-S*.3*cam,S*.36*cam,Math.PI*1.08,Math.PI*1.42);cx.stroke();cx.restore();cx.globalCompositeOperation='source-over';cx.globalAlpha=1
    /* viền sáng hồng quanh viên đá (đường gờ) */
-   cx.globalCompositeOperation='lighter';for(const [lw,al] of [[6,.07],[2.2,.22],[1,.6]]){cx.globalAlpha=al*(.8+.4*e);cx.strokeStyle='#ffb3cb';cx.lineWidth=lw;for(const ringV of [M.Gt]){cx.beginPath();ringV.forEach((v,i)=>{const q=proj(v,ry,rx,rz,sc,cam);i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1])});cx.closePath();cx.stroke()}}
+   cx.globalCompositeOperation='lighter';for(const [lw,al] of [[5,.04],[1.6,.12],[.8,.3]]){cx.globalAlpha=al*(.8+.4*e);cx.strokeStyle='#ffb3cb';cx.lineWidth=lw;for(const ringV of [M.Gt]){cx.beginPath();ringV.forEach((v,i)=>{const q=proj(v,ry,rx,rz,sc,cam);i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1])});cx.closePath();cx.stroke()}}
    /* điểm lấp lánh ở đỉnh mặt cắt hướng về đèn */
    M.Gt.forEach((v,i)=>{if(i%4)return;const n=rot3(M.Gn[i],ry,rx,rz);if(n[2]<.15)return;const q=proj(v,ry,rx,rz,sc,cam),a=Math.pow(Math.max(0,n[0]*L[0]+n[1]*L[1]+n[2]*L[2]),6)*(.7+.5*e)*Math.max(0,Math.sin(T*1.3+i));if(a>.08)star(q[0],q[1],4+9*a,Math.min(1,a))});
    cx.globalCompositeOperation='source-over';
