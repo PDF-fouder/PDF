@@ -1,6 +1,9 @@
 # Trạng thái sửa bản đồ
 
-Trạng thái: TRỐNG
+Trạng thái: ĐANG SỬA
+Người sửa: Kniusocute
+Bắt đầu: 2027-01-02 10:06
+Đang sửa phần: Màn chào Ruby Heart – làm theo ảnh mẫu, tim quay tròn trục Y (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
