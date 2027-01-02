@@ -1,9 +1,9 @@
 # Trạng thái sửa bản đồ
 
 Trạng thái: ĐANG SỬA
-Người sửa: Hoàng
-Bắt đầu: 2027-01-02 14:51
-Đang sửa phần: Nút gửi lời mời qua Messenger ở chế độ Hẹn hò – chỉ gửi link kèm tiêu đề (bản nháp)
+Người sửa: Kniusocute
+Bắt đầu: 2027-01-02 17:12
+Đang sửa phần: Link thư mời từ bản nháp – khung xem trước luôn lấy bản mới nhất (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
