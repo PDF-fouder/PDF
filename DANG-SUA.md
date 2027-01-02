@@ -1,6 +1,9 @@
 # Trạng thái sửa bản đồ
 
-Trạng thái: TRỐNG
+Trạng thái: ĐANG SỬA
+Người sửa: Kniusocute
+Bắt đầu: 2027-01-02 17:12
+Đang sửa phần: Link thư mời từ bản nháp – khung xem trước luôn lấy bản mới nhất (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
