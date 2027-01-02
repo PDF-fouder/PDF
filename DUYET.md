@@ -18,11 +18,12 @@ Xem bản nháp: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
 - 02/01 · Kniusocute: nhạc tự dán link (.mp3/YouTube) + chọn đoạn phát, nghe thử, tự lặp đoạn, link hỏng thì dùng nhạc có sẵn; gửi thư mời chỉ gửi link (không lặp câu chữ)
 - 02/01 · Hoàng: khung xem trước link thư mời – mô tả "Thư tay gửi riêng cho bạn 💌"
 - 02/01 · Kniusocute: gửi thư mời kèm tiêu đề để Messenger hiện lại khung xem trước, không lặp câu chữ
+- 02/01 · Hoàng: tự cuộn xuống Nhà người ấy sau khi chọn điểm xuất phát; nhạc nền chỉ chọn 4 chủ đề (5 bài hot TikTok/chủ đề, ngẫu nhiên mỗi lần mở) hoặc tự tìm bài trên SoundCloud; bỏ nút không dùng nhạc
 
 ## Duyệt
 
-- Hoàng: ⏳ chưa duyệt
-- Kniusocute: ⏳ chưa duyệt
+- Hoàng: ⏳
+- Kniusocute: ⏳
 
 <!--
 Quy tắc (xem CLAUDE.md mục 1b):

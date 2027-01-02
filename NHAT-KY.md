@@ -3,6 +3,12 @@
 Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của người sửa thêm 1 mục theo mẫu:
 
 ```
+## 2027-01-02 14:55 · Hoàng
+[Bản nháp] Chơi zì / thư mời:
+- Người gửi chọn xong điểm xuất phát (GPS, bản đồ, gõ địa chỉ, điểm đã lưu) → bảng tự cuộn xuống mục "4. Nhà người ấy" và nháy viền hồng, tránh bấm chọn điểm xuất phát lần 2.
+- Nhạc nền: bỏ danh sách soundtrack và nút "Không dùng nhạc nền". Người gửi chỉ chọn 1 trong 4 chủ đề (Lãng mạn, Vui nhộn, Ngọt ngào, Sôi động; mặc định Lãng mạn), mỗi chủ đề 5 bài hot TikTok VN (video chính chủ trên YouTube, phát bằng trình phát nhúng của YouTube), mỗi lần mở thư bốc ngẫu nhiên 1 bài (không trùng bài lần trước). Hoặc "Tự chọn bài hát": gõ tên bài → nút Tìm mở SoundCloud → dán link bài → kiểm tra bài phát được, phát bằng trình phát nhúng của SoundCloud (vẫn chọn được đoạn phát từ/đến).
+- Link cũ (soundtrack tự soạn, link nhạc tự dán, link tắt nhạc) vẫn mở như trước.
+
 ## 2027-01-02 11:27 · Hoàng
 - [Bản nháp] Khung xem trước link thư mời: mô tả đổi từ chỉ "💌" thành "Thư tay gửi riêng cho bạn 💌" (không lặp lời nhắn) để Messenger/Zalo chắc chắn dựng khung xem trước – có khung thì Messenger tự ẩn đường link. Bản đồ không đổi.
 
