@@ -23,6 +23,7 @@ Xem bản nháp: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
 - 02/01 · Hoàng: nút gửi lời mời qua Messenger ở chế độ Hẹn hò chỉ gửi link kèm tiêu đề, không kèm câu chữ (theo cách của Kniusocute)
 - 02/01 · Kniusocute: link thư mời tạo từ bản nháp trỏ tới lần sửa mới nhất để khung xem trước Messenger không bị chữ cũ
 - 02/01 · Kniusocute: ảnh khung xem trước link thư mời/trả lời đổi sang tim ruby pha lê căn giữa, có vòng sáng + sao lấp lánh
+- 02/01 · Kniusocute: nút to thành "Gửi thư mời cho người ấy" (tạo + mở bảng gửi luôn), bỏ nút "Gửi qua…", đổi "Thư mời gửi người ấy" thành "Xem trước thư gửi người ấy"
 
 ## Duyệt
 

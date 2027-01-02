@@ -84,6 +84,10 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2027-01-02 17:40 · Kniusocute
+- [Bản nháp] Nút to ở đáy bảng Hẹn hò đổi thành "Gửi thư mời cho người ấy": bấm là tạo thư và mở luôn bảng gửi (Messenger…). Chưa đổi lựa chọn gì thì bấm lại gửi ngay link cũ, không tạo link mới.
+- Bỏ nút "Gửi qua…" (trùng với nút to); còn nút "Sao chép link". Nút "💌 Thư mời gửi người ấy" đổi thành "💌 Xem trước thư gửi người ấy". Đã thử trên điện thoại.
+
 ## 2027-01-02 17:25 · Kniusocute
 - [Bản nháp] Ảnh trong khung xem trước khi gửi link thư mời (và link trả lời) đổi sang viên ruby trái tim pha lê giống màn chào: tim nằm chính giữa, có vòng sáng quỹ đạo, sao lấp lánh, cánh hồng, nền đỏ rượu vang. Link đã gửi trước đó vẫn giữ ảnh cũ.
 
