@@ -18,7 +18,7 @@ import json, os, shutil, subprocess, sys, html, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARCH = os.path.join(ROOT, 'kỳ lân tái sinh')
 VF = os.path.join(ROOT, 'PHIEN-BAN')
-WEB = ['index.html', 'invite.html', 'track.html', 'invite-og.jpg', 'venues.json', 'survey.json']
+WEB = ['index.html', 'invite.html', 'track.html', 'invite-og.jpg', 'invite-og-ruby.jpg', 'venues.json', 'survey.json']
 SITE = 'https://pdf-fouder.github.io/PDF/'
 
 

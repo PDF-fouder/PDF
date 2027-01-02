@@ -84,6 +84,9 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2027-01-02 17:25 · Kniusocute
+- [Bản nháp] Ảnh trong khung xem trước khi gửi link thư mời (và link trả lời) đổi sang viên ruby trái tim pha lê giống màn chào: tim nằm chính giữa, có vòng sáng quỹ đạo, sao lấp lánh, cánh hồng, nền đỏ rượu vang. Link đã gửi trước đó vẫn giữ ảnh cũ.
+
 ## 2027-01-02 17:15 · Kniusocute
 - [Bản nháp] Sửa lỗi khung xem trước link thư mời tạo từ bản nháp vẫn hiện chữ cũ ("💌", không có dòng mô tả): trang xem thử bản nháp lưu tạm bản cũ hàng giờ liền, nên link thư mời tạo từ bản nháp giờ trỏ thẳng tới lần sửa mới nhất → Messenger hiện đúng "Love message ❤️" + "Người ấy có lời mời gửi tới bạn trong bức thư ❤️ Bấm vào để đọc nhé". Web chính thức không đổi.
 
