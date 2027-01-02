@@ -75,6 +75,11 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2027-01-02 13:30 · Kniusocute
+- [Bản nháp] Mục chọn soundtrack có thêm nhóm "Nhạc của bạn": dán link file nhạc (.mp3, .m4a – Dropbox, Google Drive cũng được) hoặc link YouTube, chọn đoạn phát "từ … đến …", bấm ▶ nghe thử rồi "Dùng nhạc này". Người nhận nghe đúng đoạn đó, hết đoạn tự lặp lại; link nhạc hỏng thì tự chuyển sang nhạc hộp nhạc có sẵn.
+- Với YouTube: màn chào có một khung phát nhỏ ở góc trên phải (YouTube không cho giấu trình phát); iPhone/Messenger chưa cho tự phát thì khung nhắc "Chạm để phát ♪".
+- Gửi thư mời giờ chỉ gửi link – khung xem trước hiện tiêu đề "Love message ❤️", không còn lặp câu chữ trong tin nhắn. Đã thử trên điện thoại (390, 360) và máy tính.
+
 ## 2027-01-02 13:00 · Kniusocute
 - [Bản nháp] Sửa lỗi không nghe thấy nhạc trên iPhone: nhạc giờ bật khi nhấc tay khỏi màn hình (iPhone không cho mở âm thanh lúc vừa chạm), và vẫn phát khi iPhone đang gạt nút im lặng (giống nghe nhạc / xem video).
 - Công tắc "Bật nhạc nền" chỉ sáng khi nhạc thật sự đang phát; trước đây có lúc công tắc sáng mà không có tiếng, bấm vào lại thành tắt.
