@@ -95,20 +95,23 @@ const hqLink=()=>{const w=TR.when&&TR.when.d?TR.when.d.slice(2).replace(/-/g,'')
  const f=[1,hqC(TR.pick),TR.partner?hqC(TR.partner):'',hqN(TR.pickN,TR.pick),TR.partner?hqN(TR.partnerN,TR.partner):'',w,TR.first==='food'?'':TR.first||'',(TR.cu||[]).join('.'),TR.pmax||'',(TR.st||[]).join('.'),(TR.avoid||[]).join('.'),TR.x.avoid?hqT(TR.x.avoid):'',TR.scope==='pick'?'':TR.scope||'','',TR.veh||'',...(TR.pickBy==='me'&&TR.preV?[hqN(TR.preV.n,TR.preV.c),hqC(TR.preV.c)]:[])];
  return location.href.split('#')[0].split('?')[0].replace(/[^/]*$/,'')+'moi.html?h='+f.join('~').replace(/~+$/,'')};
 /* 23/12: rút gọn link bằng is.gd (JSONP, không cần máy chủ riêng); lỗi thì thử v.gd, vẫn lỗi thì dùng link dài */
-function shortLink(u,ms=3500){const one=h=>new Promise(res=>{const cb='__sl'+Date.now()+Math.floor(Math.random()*1e4),s=document.createElement('script');let done=false;const end=v=>{if(done)return;done=true;try{delete window[cb]}catch(_){window[cb]=undefined}s.remove();res(v)};window[cb]=d=>end(d&&d.shorturl||'');s.onerror=()=>end('');s.src='https://'+h+'/create.php?format=json&callback='+cb+'&url='+encodeURIComponent(u);document.head.appendChild(s);setTimeout(()=>end(''),ms)});
- return one('is.gd').then(r=>r||one('v.gd')).then(r=>r||u)}
+/* 02/01/2027: link thư mời có chữ LoveMessage (vd is.gd/LoveMessage_k3x9p) cho dễ tin; trùng tên thì thử tên khác, rồi mới dùng link ngắn thường */
+function shortLink(u,ms=3500){const one=(h,alias)=>new Promise(res=>{const cb='__sl'+Date.now()+Math.floor(Math.random()*1e4),s=document.createElement('script');let done=false;const end=v=>{if(done)return;done=true;try{delete window[cb]}catch(_){window[cb]=undefined}s.remove();res(v)};window[cb]=d=>end(d&&d.shorturl||'');s.onerror=()=>end('');s.src='https://'+h+'/create.php?format=json&callback='+cb+'&url='+encodeURIComponent(u)+(alias?'&shorturl='+alias:'');document.head.appendChild(s);setTimeout(()=>end(''),ms)});
+ const love=/moi\.html/.test(u),al=()=>'LoveMessage_'+Math.random().toString(36).slice(2,7);
+ const tryH=h=>love?one(h,al()).then(r=>r||one(h,al())).then(r=>r||one(h)):one(h);
+ return tryH('is.gd').then(r=>r||tryH('v.gd')).then(r=>r||u)}
 window.PDP_shortLink=shortLink;
 const hqP=h=>{const f=h.split('~');const L=s=>s?s.split('.'):[];const A=hqCD(f[1]),B=f[2]?hqCD(f[2]):null;if(!A)return null;const w=f[5]&&/^\d{10}$/.test(f[5])?{d:'20'+f[5].slice(0,2)+'-'+f[5].slice(2,4)+'-'+f[5].slice(4,6),h:+f[5].slice(6,8),m:+f[5].slice(8,10)}:null;
  let ax='';try{ax=f[11]?decodeURIComponent(f[11]):''}catch(_){ax=f[11]}
  return{A,B,An:hqND(f[3],A),Bn:B?hqND(f[4],B):'',w,f:f[6]||'food',cu:L(f[7]),pm:+f[8]||0,st:L(f[9]),av:L(f[10]),ax,sc:f[12]||'pick',veh:/^(car|moto|bike|walk)$/.test(f[14]||'')?f[14]:'',se:(()=>{try{const m=f[13]?decodeURIComponent(f[13]):'';return okMail(m)?m:''}catch(_){return''}})(),pv:(()=>{const c=f[16]?hqCD(f[16]):null;if(!c||!f[15])return null;const n=hqND(f[15],c);return n?{n,c}:null})()}};
-const HQ_T='Thư mời người ấy đi hẹn hò 💌 Bấm vào để chấp nhận lời mời';
+const HQ_T='Người ấy có lời mời gửi tới bạn trong bức thư ❤️ Bấm vào để đọc nhé';
 async function hqShare(u){try{if(navigator.share&&isMobile()){await navigator.share({title:HQ_T,text:HQ_T,url:u});return}}catch(_){return}
  try{await navigator.clipboard.writeText(HQ_T+'\n'+u);toast('Đã sao chép thư mời – dán gửi người ấy nhé')}catch(_){const i=$('tHqU');if(i){const d=i.closest('details');if(d)d.open=true;i.select();toast('Chọn sẵn link rồi, bấm sao chép nhé')}}}
 async function hqRead(){const m=location.hash.match(/^#hq=([A-Za-z0-9_-]+)/),n=location.hash.match(/^#h=(1~[^#]+)/);if(!m&&!n)return;let p;try{p=n?hqP(n[1]):hqD(m[1])}catch(_){p=null}if(!p){toast('Link thư mời bị lỗi');return}
  if(!p||!Array.isArray(p.A))return;if(!Array.isArray(p.B))p.B=null;resetPts();
  Object.assign(TR,{who:'date',role:'recv',pick:p.A,pickN:p.An||'Điểm xuất phát',partner:p.B,partnerN:p.B?(p.Bn==='Nhà người ấy'?'Nhà bạn':(p.Bn||'Điểm đón')):'',veh:p.veh||'',needB:!p.B,noPick:false,rvTold:false,rvOk:false,rvMailed:false,rvK:null,inviterMail:p.se||'',preV:p.pv||null,preSkip:false,nk:null,rk:null,first:p.f||'food',cuS:p.cu||[],cu:[],cuAny:false,dishAny:false,pmax:p.pm||0,st:p.st||[],avoidS:p.av||[],avoidSX:p.ax||'',avoid:[],dish:[],scope:p.sc||'pick',x:{},xo:{},sendURL:''});
  if(p.w&&p.w.d){TR.when=p.w;whenApply()}if(window.DATING&&window.DATING.setAB)window.DATING.setAB(TR.pick,TR.pickN,TR.partner,TR.partnerN);
- openTrip();drawTripPins();if(TR.partner){fitTrip([TR.pick,TR.partner]);corr(TR.pick,TR.partner)}else map.setView(TR.pick,14)}
+ openTrip();drawTripPins();if(TR.partner){fitTrip([TR.pick,TR.partner]);corr(TR.pick,TR.partner)}else map.setView(TR.pick,14);loveSplash()}
 function hqHTML(){const f=TR.first,w=TR.when;const row=(t,v)=>`<div><dt>${t}</dt><dd>${v}</dd></div>`;
  const av=[...(TR.avoidS||[]).map(a=>AVN[a]||a),...(TR.avoidSX?[TR.avoidSX]:[])];
  const pr=f==='food'?{1:'Dưới 100k',2:'Dưới 200k',3:'Dưới 300k',4:'Dưới 500k',9:'Trên 500k'}[TR.pmax]:{1:'Dưới 50k',2:'Dưới 100k'}[TR.pmax];
@@ -202,9 +205,9 @@ function rvCardHTML(){const f=TR.first,w=TR.when,th=rvTh(),done=rvDone(),P=TR.pa
   <button type="button" class="rvlnk" id="tRvSelf">Không cần đón, mình tự đến quán</button></div>`:'';
  const notes=[...(av.length?[`🌶️ Người ấy không ăn: ${esc(av.join(', '))}`]:[]),...(cuS.length?[`🍽️ Người ấy thích: ${esc(cuS.join(', '))}`]:[])];
  const cta=ask?`<button type="button" class="ivcta off" id="rvAskGo">${ivS('heart')}Chọn chỗ đón trước nhé</button>`
-  :done?`<button type="button" class="ivcta" id="tRvOk">${ivS('heart')}Đồng ý đi cùng mình</button>`
-  :PV?`<button type="button" class="ivcta" id="tPvOk">${ivS('heart')}Đồng ý đi cùng mình</button>`
-  :`<button type="button" class="ivcta" data-rvpick>${ivS('heart')}Đồng ý &amp; chọn quán</button>`;
+  :done?`<button type="button" class="ivcta lv" id="tRvOk">${ivS('heart')}Đồng ý đi cùng mình</button>`
+  :PV?`<button type="button" class="ivcta lv" id="tPvOk">${ivS('heart')}Đồng ý đi cùng mình</button>`
+  :`<button type="button" class="ivcta lv" data-rvpick>${ivS('heart')}Đồng ý &amp; chọn quán</button>`;
  return `<div class="thead rvhd"><div class="thtx"><h3>${th==='letter'?'Thư mời':'Lời mời nhỏ'} <span class="rvh" aria-hidden="true">♥</span></h3></div><button class="tclose" id="tClose" aria-label="Đóng">${ivS('x')}</button></div>
  <div class="tbody rv ivwrap"><article class="ivc ivin">
   <span class="ivenv" aria-hidden="true"><i>♥</i></span>
@@ -223,7 +226,7 @@ function rvCardHTML(){const f=TR.first,w=TR.when,th=rvTh(),done=rvDone(),P=TR.pa
  </article></div>
  <div class="tfoot ivfoot">${cta}<button type="button" class="ivsec" id="tRvThink" aria-live="polite"><span class="ivtk">${TR.rvTk?RV_TK[Math.min(TR.rvTk,RV_TK.length)-1]:'Để mình suy nghĩ thêm'}</span></button>
   <p class="ivend">Một lời mời nhỏ, một niềm vui lớn ♡</p>
-  <div class="ivlinks">${done?'<button type="button" data-dm="appt">Đổi giờ, thêm vào lịch</button>':''}<button type="button" id="tHqX">Tự chọn lại từ đầu</button></div></div>`}
+  ${done?'<div class="ivlinks"><button type="button" data-dm="appt">Đổi giờ, thêm vào lịch</button></div>':''}</div>`}
 /* bản đồ nhỏ trong màn chọn quán */
 let RVM=null;
 function rvMapInit(){const el=$('rvMap');if(!el||el._m)return;if(RVM){try{RVM.remove()}catch(_){}RVM=null}
@@ -753,3 +756,63 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('jsM')?.classList
 if(JS.cur&&JS.cur.owner)setTimeout(jsBar,0);
 window.JSHARE={open:jsOpen,info:jsInfoTrip};
 window.addEventListener('hashchange',()=>{if(/^#hq?=/.test(location.hash))hqRead()});setTimeout(hqRead,400);
+
+/* ===== 02/01/2027: MÀN CHÀO NGƯỜI NHẬN THƯ MỜI =====
+   Tim lớn đập thình thịch, tim bay ngập trời, pháo hoa, đôi thỏ con nắm tay đi dạo dưới màn hình, nhạc hộp nhạc (5 giai điệu tự soạn, chọn ngẫu nhiên).
+   Bấm "Xem thư mời" mới hiện thư + bản đồ. Trình duyệt chỉ cho phát nhạc sau lần chạm đầu tiên, nên nhạc bật khi chạm màn hình hoặc bấm nút. */
+const LV_SONGS=[ // [nhịp (giây/phách), nốt giai điệu MIDI (0 = nghỉ), hợp âm mỗi 4 phách] – giai điệu tự soạn cho web
+ [.34,[72,76,79,76,74,77,81,77,72,76,79,84,83,79,76,0, 71,74,79,74,72,76,79,76,69,72,76,81,79,77,76,0],[[60,64,67],[62,65,69],[60,64,67],[55,59,62],[55,59,62],[60,64,67],[57,60,64],[53,57,60]]],
+ [.3,[76,74,72,74,76,76,76,0,74,74,74,0,76,79,79,0, 76,74,72,74,76,76,76,72,74,74,76,74,72,0,0,0],[[60,64,67],[60,64,67],[55,59,62],[60,64,67],[60,64,67],[60,64,67],[55,59,62],[60,64,67]]],
+ [.32,[67,72,74,76,74,72,69,67,65,69,72,74,72,69,67,0, 67,72,76,79,77,76,74,72,71,72,74,76,72,0,0,0],[[60,64,67],[57,60,64],[53,57,60],[55,59,62],[60,64,67],[52,55,59],[53,57,60],[55,59,62]]],
+ [.36,[79,0,76,77,79,0,84,83,81,0,77,79,81,0,79,77, 76,0,72,74,76,0,79,77,76,74,72,71,72,0,0,0],[[60,64,67],[60,64,67],[53,57,60],[53,57,60],[57,60,64],[55,59,62],[53,57,60],[60,64,67]]],
+ [.28,[72,74,76,79,81,79,76,74,72,74,76,72,69,72,74,0, 74,76,79,81,84,81,79,76,77,76,74,72,74,72,0,0],[[60,64,67],[57,60,64],[60,64,67],[55,59,62],[55,59,62],[57,60,64],[53,57,60],[60,64,67]]]];
+const LV={ac:null,on:false,song:null,timer:0,step:0,t0:0,raf:0,muted:false};
+function lvNote(ctx,out,f,t,d,g,type){const o=ctx.createOscillator(),v=ctx.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.012);v.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(v).connect(out);o.start(t);o.stop(t+d+.05)}
+function lvPlay(){if(LV.muted)return;try{if(!LV.ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;LV.ac=new A();LV.out=LV.ac.createGain();LV.out.gain.value=.5;LV.out.connect(LV.ac.destination)}
+  if(LV.ac.state==='suspended')LV.ac.resume();if(LV.on)return;LV.on=true;LV.song=LV.song||LV_SONGS[Math.floor(Math.random()*LV_SONGS.length)];LV.step=0;LV.t0=LV.ac.currentTime+.08;lvTick();lvBtn()}
+ catch(err){console.warn('Không phát được nhạc',err)}}
+function lvTick(){if(!LV.on||!LV.ac)return;const [bt,mel,ch]=LV.song,ctx=LV.ac,mf=n=>440*Math.pow(2,(n-69)/12);
+ while(LV.t0<ctx.currentTime+.6){const i=LV.step%mel.length,n=mel[i];
+  if(n){lvNote(ctx,LV.out,mf(n),LV.t0,1.1,.16,'sine');lvNote(ctx,LV.out,mf(n+12),LV.t0,.5,.035,'triangle')}
+  if(i%4===0){const c=ch[(i/4)%ch.length];c.forEach((m,k)=>lvNote(ctx,LV.out,mf(m),LV.t0+k*.03,bt*4,.028,'sine'))}
+  LV.step++;LV.t0+=bt}
+ LV.timer=setTimeout(lvTick,150)}
+function lvStop(){LV.on=false;clearTimeout(LV.timer);lvBtn()}
+function lvBtn(){document.querySelectorAll('.lvmu').forEach(b=>{b.textContent=LV.on?'🔊':'🔇';b.setAttribute('aria-label',LV.on?'Tắt nhạc':'Bật nhạc');b.classList.toggle('lvhint',!LV.on&&!LV.muted)})}
+function lvMuteToggle(){if(LV.on){LV.muted=true;lvStop()}else{LV.muted=false;lvPlay()}}
+/* thỏ con tự vẽ (không dùng nhân vật có bản quyền) */
+const LV_BUN=(c,side)=>`<svg viewBox="0 0 60 80" aria-hidden="true"><path d="${side>0?'M42 55q9 1 18 -3':'M18 55q-9 1 -18 -3'}" stroke="#f3b6cf" stroke-width="7" fill="none" stroke-linecap="round"/><path d="${side>0?'M42 55q9 1 18 -3':'M18 55q-9 1 -18 -3'}" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round"/><g class="lvbun-ear"><ellipse cx="20" cy="16" rx="6" ry="15" fill="#fff" stroke="#f3b6cf" stroke-width="1.5"/><ellipse cx="20" cy="17" rx="2.8" ry="10" fill="#ffc7dc"/><ellipse cx="38" cy="16" rx="6" ry="15" fill="#fff" stroke="#f3b6cf" stroke-width="1.5" transform="rotate(12 38 30)"/><ellipse cx="38" cy="17" rx="2.8" ry="10" fill="#ffc7dc" transform="rotate(12 38 30)"/></g><ellipse cx="30" cy="58" rx="17" ry="16" fill="#fff" stroke="#f3b6cf" stroke-width="1.5"/><circle cx="30" cy="38" r="15" fill="#fff" stroke="#f3b6cf" stroke-width="1.5"/><circle cx="24.5" cy="37" r="2" fill="#5b3a4a"/><circle cx="35.5" cy="37" r="2" fill="#5b3a4a"/><path d="M27.5 42.5q2.5 2.4 5 0" stroke="#5b3a4a" stroke-width="1.4" fill="none" stroke-linecap="round"/><ellipse cx="20.5" cy="42" rx="3" ry="2" fill="#ff9dc0" opacity=".7"/><ellipse cx="39.5" cy="42" rx="3" ry="2" fill="#ff9dc0" opacity=".7"/><path d="M17 50q13 7 26 0" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round"/><g class="lvbun-ft"><ellipse cx="23" cy="74" rx="5" ry="3.2" fill="#fff" stroke="#f3b6cf"/><ellipse cx="37" cy="74" rx="5" ry="3.2" fill="#fff" stroke="#f3b6cf"/></g></svg>`;
+function loveSplash(){if($('lvS'))return;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const d=document.createElement('div');d.id='lvS';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Bạn nhận được một thư mời');
+ d.innerHTML=`<canvas id="lvC" aria-hidden="true"></canvas>
+  <button type="button" class="lvmu lvhint" aria-label="Bật nhạc">🔇</button>
+  <div class="lvmid"><div class="lvheart" aria-hidden="true"><svg viewBox="0 0 100 90"><defs><radialGradient id="lvg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ff9cc8"/><stop offset=".55" stop-color="#ff3d8f"/><stop offset="1" stop-color="#c2185b"/></radialGradient></defs><path d="M50 86C20 64 3 47 3 27 3 13 14 3 27 3c9 0 17 5 23 13C56 8 64 3 73 3c13 0 24 10 24 24 0 20-17 37-47 59z" fill="url(#lvg)"/><ellipse cx="30" cy="24" rx="9" ry="6" fill="#fff" opacity=".45" transform="rotate(-25 30 24)"/></svg></div>
+   <p class="lvsub">Bạn có một bức thư</p><h2 class="lvt">Người ấy gửi tới bạn<br>một lời mời đặc biệt ❤️</h2>
+   <button type="button" class="lvgo" id="lvGo"><span>💌 Xem thư mời</span></button><p class="lvtap">Chạm để bật nhạc 🎵</p></div>
+  <div class="lvwalk" aria-hidden="true"><div class="lvpair">${LV_BUN('#ff6fa8')}${LV_BUN('#7cc4ff')}<i class="lvlove">♥</i></div></div>`;
+ document.body.appendChild(d);document.body.classList.add('lvon');
+ const cv=$('lvC'),cx=cv.getContext('2d');let W=0,H=0,dpr=Math.min(2,devicePixelRatio||1);
+ const size=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};size();addEventListener('resize',size);
+ const HC=['#ff4f9a','#ff85b8','#ffffff','#ffb3d1','#e83e91'],hearts=[],sparks=[],max=rm?25:(W<600?70:120);
+ const heart=(x,y,s,c,a)=>{cx.save();cx.globalAlpha=a;cx.translate(x,y);cx.scale(s/30,s/30);cx.fillStyle=c;cx.beginPath();cx.moveTo(0,8);cx.bezierCurveTo(-15,-4,-9,-16,0,-9);cx.bezierCurveTo(9,-16,15,-4,0,8);cx.fill();cx.restore()};
+ const boom=()=>{const x=W*(.15+Math.random()*.7),y=H*(.1+Math.random()*.35),c=['#fff3a0','#ffd166','#9be7ff','#ffffff','#b8ffcf','#ffe0f0'][Math.floor(Math.random()*6)],n=rm?18:(W<600?56:80);cx.save();cx.globalAlpha=.9;cx.fillStyle='#fff';cx.shadowColor=c;cx.shadowBlur=30;cx.beginPath();cx.arc(x,y,9,0,6.28);cx.fill();cx.restore();
+  for(let i=0;i<n;i++){const a=Math.PI*2*i/n+Math.random()*.2,v=2.2+Math.random()*2.6;sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c})}};
+ let last=0,nb=0;const loop=t=>{if(!$('lvS'))return;const dt=Math.min(50,t-(last||t))/16.7;last=t;cx.clearRect(0,0,W,H);
+  if(hearts.length<max&&Math.random()<(rm?.05:.35))hearts.push({x:Math.random()*W,y:-20,s:10+Math.random()*22,v:.6+Math.random()*1.4,w:Math.random()*6.28,c:HC[Math.floor(Math.random()*HC.length)],a:.55+Math.random()*.45});
+  for(let i=hearts.length-1;i>=0;i--){const h=hearts[i];h.y+=h.v*dt;h.w+=.03*dt;h.x+=Math.sin(h.w)*.6*dt;heart(h.x,h.y,h.s,h.c,h.a);if(h.y>H+30)hearts.splice(i,1)}
+  if(t>nb){boom();nb=t+(rm?2600:650+Math.random()*700)}
+  for(let i=sparks.length-1;i>=0;i--){const p=sparks[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.035*dt;p.vx*=.985;p.l-=.0105*dt;if(p.l<=0){sparks.splice(i,1);continue}
+   cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.c;cx.shadowColor=p.c;cx.shadowBlur=8;cx.beginPath();cx.arc(p.x,p.y,3.2,0,6.28);cx.fill();cx.shadowBlur=0}
+  cx.globalAlpha=1;LV.raf=requestAnimationFrame(loop)};LV.raf=requestAnimationFrame(loop);
+ d.addEventListener('pointerdown',e=>{if(!e.target.closest('.lvmu')&&!LV.muted)lvPlay();d.querySelector('.lvtap')?.remove()},{once:false});
+ d.querySelector('.lvmu').addEventListener('click',e=>{e.stopPropagation();lvMuteToggle()});
+ $('lvGo').addEventListener('click',()=>{if(!LV.muted)lvPlay();d.classList.add('out');document.body.classList.remove('lvon');
+  setTimeout(()=>{cancelAnimationFrame(LV.raf);removeEventListener('resize',size);d.remove();lvFloatMute()},650)});
+ setTimeout(()=>$('lvGo')&&$('lvGo').focus(),300)}
+/* nút tắt/bật nhạc nhỏ khi đang đọc thư; đóng thư thì tắt nhạc */
+function lvFloatMute(){if($('lvMu2'))return;const b=document.createElement('button');b.type='button';b.id='lvMu2';b.className='lvmu lvmu2';b.addEventListener('click',lvMuteToggle);document.body.appendChild(b);lvBtn();
+ const chk=setInterval(()=>{const tr=$('trip');if(!tr||!tr.classList.contains('on')||TR.role!=='recv'){lvStop();b.remove();clearInterval(chk)}},800)}
+/* tim trắng hồng bay lên từ nút Đồng ý */
+setInterval(()=>{const b=document.querySelector('.ivcta.lv:not(.off)');if(!b||!b.offsetParent||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const h=document.createElement('i');h.className='lvfly';h.textContent='♥';h.style.left=(8+Math.random()*84)+'%';h.style.color=Math.random()<.5?'#fff':'#ffd0e4';h.style.fontSize=(10+Math.random()*10)+'px';h.style.setProperty('--dx',(Math.random()*40-20)+'px');
+ b.appendChild(h);setTimeout(()=>h.remove(),1700)},380);

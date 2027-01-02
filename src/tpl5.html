@@ -3307,10 +3307,43 @@ html body .trip .ivcta{display:flex;align-items:center;justify-content:center;ga
 html body .trip .ivcta svg{width:18px;height:18px;fill:#fff}
 html body .trip .ivcta:active{transform:scale(.98)}
 html body .trip .ivcta.off,html body .trip .ivcta[aria-disabled]{opacity:.55}
-html body .trip .ivsec{min-height:46px;border:1.5px solid rgba(232,62,145,.55);border-radius:16px;background:transparent;color:#c2185b;font-size:15px;font-weight:600;cursor:pointer}
+html body .trip .ivsec{align-self:center;min-height:30px;padding:2px 14px;border:0;border-radius:12px;background:none;color:#b39aa6;font-size:12.5px;font-weight:500;cursor:pointer}
 html body .trip .ivend{margin:2px 0 0;text-align:center;font-size:12.5px;color:#7d5566}
 html body .trip .ivlinks{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
 html body .trip .ivlinks button{border:0;background:none;color:#7d5566;font-size:12.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px}
+/* 02/01/2027: nút Đồng ý nổi bật – nhịp tim hồng + tim nhỏ bay lên; "Để mình suy nghĩ thêm" nhỏ, nhạt */
+.ivcta.lv{position:relative;overflow:visible;animation:ivbeat 1.15s ease-in-out infinite;background:linear-gradient(135deg,#ff4f9a,#e83e91 55%,#d81b74)}
+@keyframes ivbeat{0%,40%,100%{box-shadow:0 6px 16px -6px rgba(232,62,145,.7),0 0 0 0 rgba(255,79,154,.55);transform:scale(1)}12%{box-shadow:0 8px 22px -6px rgba(232,62,145,.9),0 0 0 7px rgba(255,79,154,.25);transform:scale(1.035)}24%{transform:scale(1)}32%{box-shadow:0 8px 22px -6px rgba(232,62,145,.9),0 0 0 12px rgba(255,79,154,0);transform:scale(1.025)}}
+.lvfly{position:absolute;bottom:60%;pointer-events:none;font-style:normal;line-height:1;text-shadow:0 0 6px rgba(255,79,154,.6);animation:lvfly 1.6s ease-out forwards}
+@keyframes lvfly{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0),-46px) scale(1.15)}}
+html body .trip .ivsec:hover{color:#8d6f7d}
+@media (prefers-reduced-motion:reduce){.ivcta.lv{animation-duration:2.4s}}
+/* màn chào người nhận thư mời */
+#lvS{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(120% 90% at 50% 35%,#ff8fc0 0%,#e83e91 38%,#7a1457 75%,#3b0a2c 100%);color:#fff;text-align:center;transition:opacity .6s ease,transform .6s ease}
+#lvS.out{opacity:0;transform:scale(1.06);pointer-events:none}
+#lvC{position:absolute;inset:0;width:100%;height:100%}
+#lvS .lvmid{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 24px;margin-top:-6vh}
+.lvheart{width:min(56vw,260px);filter:drop-shadow(0 0 28px rgba(255,120,180,.85)) drop-shadow(0 10px 30px rgba(120,0,60,.5));animation:lvbeat 1s ease-in-out infinite}
+.lvheart svg{display:block;width:100%}
+@keyframes lvbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.14)}28%{transform:scale(1)}42%{transform:scale(1.09)}70%{transform:scale(1)}}
+.lvsub{margin:10px 0 0;font-size:15px;letter-spacing:.02em;opacity:.92}
+.lvt{margin:2px 0 10px;font-family:var(--font-love);font-size:clamp(30px,8vw,46px);font-weight:700;line-height:1.15;text-shadow:0 3px 18px rgba(90,0,45,.55)}
+.lvgo{min-height:56px;padding:0 30px;border:0;border-radius:999px;background:#fff;color:#d81b74;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 10px 30px -8px rgba(60,0,30,.6),0 0 0 0 rgba(255,255,255,.6);animation:lvgo 1.8s ease-in-out infinite}
+.lvgo:focus-visible{outline:3px solid #ffe3f1;outline-offset:3px}
+@keyframes lvgo{0%,100%{box-shadow:0 10px 30px -8px rgba(60,0,30,.6),0 0 0 0 rgba(255,255,255,.55)}50%{box-shadow:0 10px 30px -8px rgba(60,0,30,.6),0 0 0 14px rgba(255,255,255,0)}}
+.lvtap{margin:6px 0 0;font-size:13px;opacity:.85}
+.lvmu{position:absolute;top:14px;right:14px;z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;font-size:20px;cursor:pointer}
+.lvmu.lvhint{animation:lvgo 1.8s ease-in-out infinite}
+.lvmu2{position:fixed;top:14px;right:14px;left:auto;bottom:auto;z-index:2000;background:#e83e91;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
+.lvwalk{position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));height:74px;z-index:1;pointer-events:none}
+.lvpair{position:absolute;bottom:0;display:flex;gap:0;animation:lvwalk 16s linear infinite}
+.lvpair svg{width:54px;height:72px;animation:lvhop .5s ease-in-out infinite alternate}
+.lvpair svg+svg{margin-left:-4px;animation-delay:.25s}
+.lvlove{position:absolute;left:50%;top:-6px;transform:translateX(-50%);font-style:normal;color:#ff4f9a;font-size:18px;text-shadow:0 0 8px #fff;animation:lvbeat 1s ease-in-out infinite}
+@keyframes lvwalk{0%{left:-130px;transform:scaleX(1)}49.9%{left:calc(100% + 20px);transform:scaleX(1)}50%{left:calc(100% + 20px);transform:scaleX(-1)}99.9%{left:-130px;transform:scaleX(-1)}100%{left:-130px;transform:scaleX(1)}}
+@keyframes lvhop{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-6px) rotate(3deg)}}
+@media (max-width:860px){.lvmu2{top:calc(10px + env(safe-area-inset-top));right:62px;width:38px;height:38px;font-size:17px}}
+@media (prefers-reduced-motion:reduce){.lvheart{animation-duration:2s}.lvpair{animation-duration:40s}.lvpair svg{animation:none}}
 /* màn chọn quán */
 html body .trip .ivp{padding:16px 14px 12px}
 html body .trip .ivph{display:flex;align-items:flex-start;gap:6px;margin-bottom:12px}
@@ -3427,7 +3460,7 @@ body.dating #trip,body.who-date #trip,body.dating #slotM,body.who-date #slotM{
 :is(body.dating,body.who-date) :is(#trip,#slotM) :is(i,em,cite,.rvhi,.rvsign,.rvwhy,.ivm,.ivt){font-style:normal}
 :is(body.dating,body.who-date) :is(#trip,#slotM) :is(h1,h2,h3,.ivt,.rvh,.rvdone b){font-weight:800}
 :is(body.dating,body.who-date) :is(#trip,#slotM) :is(h4,summary,.ivr b,.ivli b,.ivsel b,.ivlh,.thtx small,dt,b,strong){font-weight:700}
-:is(body.dating,body.who-date) :is(#trip,#slotM) :is(button,.ivcta,.tpri,.ivsec,.ivjk,.ivmore){font-weight:800}
+:is(body.dating,body.who-date) :is(#trip,#slotM) :is(button:not(.ivsec),.ivcta,.tpri,.ivjk,.ivmore){font-weight:800}
 :is(body.dating,body.who-date) :is(#trip,#slotM) :is(p,li,small,span,input,dd){letter-spacing:0}
 :is(body.dating,body.who-date) :is(#trip,#slotM) :is(button small,button .tcm,input,textarea){font-weight:400}
 :is(body.dating,body.who-date) :is(#trip,#slotM) .ivli.ivli{font-weight:400}

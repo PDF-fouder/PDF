@@ -3,6 +3,12 @@
 Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của người sửa thêm 1 mục theo mẫu:
 
 ```
+## 2027-01-02 09:40 · Hoàng
+- [Bản nháp] Link thư mời: lời nhắn "Người ấy có lời mời gửi tới bạn trong bức thư ❤️ Bấm vào để đọc nhé"; link rút gọn có chữ LoveMessage (vd is.gd/LoveMessage_ly937), trùng tên thì tự thử tên khác; trang moi.html đổi tiêu đề xem trước thành "Love message ❤️ Người ấy có lời mời gửi tới bạn".
+- [Bản nháp] Màn chào người nhận: bấm link chưa hiện bản đồ ngay mà hiện màn hồng – trái tim lớn đập thình thịch, tim bay ngập trời, pháo hoa, đôi thỏ con nắm tay đi qua lại dưới màn hình (tự vẽ), nhạc hộp nhạc chọn ngẫu nhiên 1 trong 5 giai điệu tự soạn (không dùng nhạc TikTok vì bản quyền; trình duyệt chỉ cho phát nhạc sau lần chạm đầu). Bấm "Xem thư mời" mới hiện thư + bản đồ; có nút 🔊/🔇, đóng thư thì tắt nhạc.
+- [Bản nháp] Thư mời: bỏ "Tự chọn lại từ đầu"; "Để mình suy nghĩ thêm" thu nhỏ, chữ nhạt; nút "Đồng ý & chọn quán" đập nhịp tim hồng, có tim trắng/hồng nhỏ bay lên mờ dần.
+- Đã thử máy tính 1440px, điện thoại 390/360px: màn chào, nhạc, nút Xem thư mời, chọn quán/jackpot, đóng thư, nút quay lại đều chạy, không lỗi.
+
 ## 2027-01-02 08:29 · Hoàng
 - Hoàng đã duyệt toàn bộ bản nháp. **Chỉ còn thiếu Kniusocute** – duyệt xong là xuất bản phiên bản 4 được ngay.
 
