@@ -16,6 +16,7 @@ Xem bản nháp: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
 - 02/01 · Hoàng: khung xem trước link thư mời bỏ lặp chữ (chỉ còn "Love message ❤️")
 - 02/01 · Hoàng: Ruby Heart to hơn 15% và tròn hơn; bỏ vệt đen; nền cánh hồng (rơi zíc zắc/xoắn ốc) + tim bay lên gấp đôi; mở thư 3,5 giây với pháo hoa nhiều màu kiểu kết show
 - 02/01 · Kniusocute: nhạc tự dán link (.mp3/YouTube) + chọn đoạn phát, nghe thử, tự lặp đoạn, link hỏng thì dùng nhạc có sẵn; gửi thư mời chỉ gửi link (không lặp câu chữ)
+- 02/01 · Hoàng: khung xem trước link thư mời – mô tả "Thư tay gửi riêng cho bạn 💌"
 
 ## Duyệt
 

@@ -3,6 +3,9 @@
 Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của người sửa thêm 1 mục theo mẫu:
 
 ```
+## 2027-01-02 11:27 · Hoàng
+- [Bản nháp] Khung xem trước link thư mời: mô tả đổi từ chỉ "💌" thành "Thư tay gửi riêng cho bạn 💌" (không lặp lời nhắn) để Messenger/Zalo chắc chắn dựng khung xem trước – có khung thì Messenger tự ẩn đường link. Bản đồ không đổi.
+
 ## 2027-01-02 11:30 · Hoàng
 - [Bản nháp] Màn chào Ruby Heart: viên ruby to hơn 15%, dáng căng tròn béo hơn (thuỳ to, mũi ngắn tròn).
 - [Bản nháp] Bỏ cánh hồng lớn mờ ở tiền cảnh (bị làm mờ bằng bóng đen nên hiện thành vệt đen). Nền: cánh hồng và tim nhỏ gấp đôi, luôn chuyển động – cánh hồng rơi theo đường zíc zắc hoặc xoắn ốc, tim bay từ dưới lên và mờ dần khi lên cao.
