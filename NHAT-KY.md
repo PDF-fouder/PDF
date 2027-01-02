@@ -66,6 +66,12 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2027-01-02 10:55 · Kniusocute
+- [Bản nháp] Màn chào người nhận thư mời làm lại theo kiểu "Ruby Heart": nền đỏ rượu vang có cánh hồng, tim nhỏ và hạt sáng bay chậm; giữa màn hình là viên ruby trái tim 3D nhiều mặt cắt, xoay nghiêng nhẹ, đập "lub-dub", ánh sáng chạy trên mặt cắt, vòng sáng bay quanh. Câu chào và nút "Xem thư mời" giữ nguyên chữ; có công tắc "Bật nhạc nền". Bỏ hàng thú con ở mép dưới cho hợp kiểu mới.
+- Bấm "Xem thư mời": tim đập nhanh dần, tụ sáng, rồi nổ thành hàng nghìn hạt sáng + tia sáng + pháo hoa, sau đó hiện thư mời như cũ (khoảng 2–3 giây; máy bật "giảm chuyển động" thì chuyển thẳng).
+- Người gửi (chế độ Hẹn hò) có mục mới "Chọn soundtrack cho lời mời của bạn ♡": 9 bản nhạc không lời tự soạn cho web, chia 4 nhóm, nghe thử / dừng, chọn, hoặc "Không dùng nhạc nền". Bài đã chọn đi kèm link thư mời; người nhận nghe đúng bài đó (trình duyệt chặn tự phát thì nhạc bật ở lần chạm đầu), nhạc phát liền mạch sang thư mời. Link cũ vẫn mở được, nhạc như trước.
+- Đã thử trên điện thoại (390×844, 360×740) và máy tính.
+
 ## 2027-01-02 08:40 · Kniusocute
 - [Bản nháp] Mail báo tin: khi cả hai đã đồng ý và bản nháp được xuất bản, mail giờ có tiêu đề "🎉 Đã xuất bản phiên bản … lên web" kèm những gì mới và link web chính thức – không còn ghi nhầm là "vừa sửa bản nháp / chưa lên web". Bản đồ không đổi gì.
 
