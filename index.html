@@ -1554,8 +1554,9 @@ const hqP=h=>{const f=h.split('~');const L=s=>s?s.split('.'):[];const A=hqCD(f[1
  let ax='';try{ax=f[11]?decodeURIComponent(f[11]):''}catch(_){ax=f[11]}
  return{A,B,An:hqND(f[3],A),Bn:B?hqND(f[4],B):'',w,f:f[6]||'food',cu:L(f[7]),pm:+f[8]||0,st:L(f[9]),av:L(f[10]),ax,sc:f[12]||'pick',veh:/^(car|moto|bike|walk)$/.test(f[14]||'')?f[14]:'',se:(()=>{try{const m=f[13]?decodeURIComponent(f[13]):'';return okMail(m)?m:''}catch(_){return''}})(),pv:(()=>{const c=f[16]?hqCD(f[16]):null;if(!c||!f[15])return null;const n=hqND(f[15],c);return n?{n,c}:null})(),mu:/^(0|u|[a-z]\d)$/.test(f[17]||'')?f[17]:'',mur:(()=>{if(f[17]!=='u'||!f[18])return null;const s=Math.min(36000,+f[19]||0),e=Math.min(36000,+f[20]||0),o={s,e:e>s?e:0};
   if(f[18][0]==='y'&&/^[A-Za-z0-9_-]{11}$/.test(f[18].slice(1)))return{...o,yt:f[18].slice(1)};if(f[18][0]==='f'){let u='';try{u=decodeURIComponent(f[18].slice(1))}catch(_){u=''}if(/^https:\/\/[^\s"'<>]+$/i.test(u))return{...o,url:u}}return null})()}};
-/* 02/01/2027: gửi link thư mời chỉ kèm link – tiêu đề "Love message ❤️" đã hiện ở khung xem trước, không lặp thêm câu chữ */
-async function hqShare(u){try{if(navigator.share&&isMobile()){await navigator.share({url:u});return}}catch(_){return}
+/* 02/01/2027: gửi thư mời kèm tiêu đề (Messenger cần để dựng khung xem trước có ảnh + tiêu đề), không gửi thêm câu chữ trong tin nhắn */
+const HQ_TT='Love message ❤️';
+async function hqShare(u){try{if(navigator.share&&isMobile()){await navigator.share({title:HQ_TT,url:u});return}}catch(_){return}
  try{await navigator.clipboard.writeText(u);toast('Đã sao chép thư mời – dán gửi người ấy nhé')}catch(_){const i=$('tHqU');if(i){const d=i.closest('details');if(d)d.open=true;i.select();toast('Chọn sẵn link rồi, bấm sao chép nhé')}}}
 async function hqRead(){const m=location.hash.match(/^#hq=([A-Za-z0-9_-]+)/),n=location.hash.match(/^#h=(1~[^#]+)/);if(!m&&!n)return;let p;try{p=n?hqP(n[1]):hqD(m[1])}catch(_){p=null}if(!p){toast('Link thư mời bị lỗi');return}
  if(!p||!Array.isArray(p.A))return;if(!Array.isArray(p.B))p.B=null;resetPts();
@@ -2005,7 +2006,7 @@ document.addEventListener('click',async e=>{const t=e.target;
  if(t.closest('#tSend')){if(LV.pv)lvStop();if(TR.music==='u'&&!muOwn()){toast('Link nhạc của bạn chưa dùng được – sửa link hoặc chọn nhạc khác');return}if(!TR.pick){toast('Chọn điểm xuất phát (A) trước đã');return}if(TR.pickBy==='me'&&!TR.preV){toast('Quay chọn quán trước đã');return}
   toast('Đang tạo link thư mời…');TR.sendURL=await shortLink(hqLink());if(!TR.partner)setTimeout(()=>toast('Chưa có nhà người ấy – người ấy sẽ tự chọn khi mở thư'),1600);reTrip();const h=$('tHq');if(h)h.scrollIntoView({block:'center',behavior:'smooth'});hqShare(TR.sendURL);return}
  if(t.closest('#tHqC')){const u=TR.sendURL;try{await navigator.clipboard.writeText(u);toast('Đã sao chép thư mời')}catch(_){const i=$('tHqU');if(i){const d=i.closest('details');if(d)d.open=true;i.select();document.execCommand&&document.execCommand('copy');toast('Đã chọn link, sao chép giúp mình nhé')}}return}
- if(t.closest('#tHqS')){const u=TR.sendURL;if(navigator.share){try{await navigator.share({url:u})}catch(e){console.warn(e)}}else hqShare(u);return}
+ if(t.closest('#tHqS')){const u=TR.sendURL;if(navigator.share){try{await navigator.share({title:HQ_TT,url:u})}catch(e){console.warn(e)}}else hqShare(u);return}
  if(t.closest('#tHqX')){TR.role=null;TR.preV=null;TR.preSkip=false;TR.rvOk=false;TR.rvK=null;TR.cuS=[];TR.cu=[];TR.needB=false;TR.noPick=false;TR.avoidS=[];TR.avoidSX='';try{history.replaceState(null,'',location.href.split('#')[0])}catch(_){}resetPts();$('trip').innerHTML=tripHTML();whoTheme();return}
  if(t.closest('#tRvOk')){rvConfirm();return}
  if(t.closest('#tRvIcs')){CAL.open(TR.rvK||rvMakeK());return}

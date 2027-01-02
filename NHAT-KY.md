@@ -78,6 +78,9 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2027-01-02 13:45 · Kniusocute
+- [Bản nháp] Gửi thư mời qua nút "Gửi qua…" lại kèm tiêu đề "Love message ❤️" để Messenger hiện khung xem trước (ảnh trái tim + tiêu đề + dòng mô tả ngắn), thay vì chỉ hiện đường link; vẫn không gửi thêm câu chữ lặp lại trong tin nhắn.
+
 ## 2027-01-02 13:30 · Kniusocute
 - [Bản nháp] Mục chọn soundtrack có thêm nhóm "Nhạc của bạn": dán link file nhạc (.mp3, .m4a – Dropbox, Google Drive cũng được) hoặc link YouTube, chọn đoạn phát "từ … đến …", bấm ▶ nghe thử rồi "Dùng nhạc này". Người nhận nghe đúng đoạn đó, hết đoạn tự lặp lại; link nhạc hỏng thì tự chuyển sang nhạc hộp nhạc có sẵn.
 - Với YouTube: màn chào có một khung phát nhỏ ở góc trên phải (YouTube không cho giấu trình phát); iPhone/Messenger chưa cho tự phát thì khung nhắc "Chạm để phát ♪".
