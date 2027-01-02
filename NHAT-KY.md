@@ -3,6 +3,12 @@
 Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của người sửa thêm 1 mục theo mẫu:
 
 ```
+## 2027-01-02 11:30 · Hoàng
+- [Bản nháp] Màn chào Ruby Heart: viên ruby to hơn 15%, dáng căng tròn béo hơn (thuỳ to, mũi ngắn tròn).
+- [Bản nháp] Bỏ cánh hồng lớn mờ ở tiền cảnh (bị làm mờ bằng bóng đen nên hiện thành vệt đen). Nền: cánh hồng và tim nhỏ gấp đôi, luôn chuyển động – cánh hồng rơi theo đường zíc zắc hoặc xoắn ốc, tim bay từ dưới lên và mờ dần khi lên cao.
+- [Bản nháp] Bấm "Xem thư mời": hiệu ứng kéo dài 3,5 giây (trước 2,15 giây); hạt nổ gấp đôi, nhiều tim hơn; thêm màn pháo hoa kết show ~16 quả nhiều màu (cúc có đuôi, mẫu đơn, vòng tròn, pháo hình trái tim, liễu vàng rủ) + tim bay lên suốt màn pháo hoa.
+- Đã thử máy tính 1440px, điện thoại 390/360px: hiệu ứng chạy, không lỗi, sau 3,5 giây vào thư bình thường, jackpot chọn quán vẫn đúng.
+
 ## 2027-01-02 11:00 · Hoàng
 - [Bản nháp] Khung xem trước link thư mời (Messenger, Zalo…) bỏ lặp chữ: trước hiện 3 lần "Người ấy có lời mời gửi tới bạn"; giờ tin nhắn giữ lời nhắn, khung xem trước chỉ còn ảnh + "Love message ❤️" + 💌. Bản đồ không đổi.
 
