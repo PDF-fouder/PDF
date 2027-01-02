@@ -1,9 +1,6 @@
 # Trạng thái sửa bản đồ
 
-Trạng thái: ĐANG SỬA
-Người sửa: Hoàng
-Bắt đầu: 02/01/2027 09:20
-Đang sửa phần: Màn chào thư mời – tim ruby, 10 thú con, chữ (bản nháp)
+Trạng thái: TRỐNG
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
