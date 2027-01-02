@@ -84,6 +84,9 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2027-01-02 14:45 · Kniusocute
+- [Bản nháp] Khung xem trước khi gửi link thư mời qua Messenger: giữ tiêu đề ngắn "Love message ❤️", thêm dòng mô tả bên dưới "Người ấy có lời mời gửi tới bạn trong bức thư ❤️ Bấm vào để đọc nhé" (thay cho "Thư tay gửi riêng cho bạn 💌").
+
 ## 2027-01-02 13:45 · Kniusocute
 - [Bản nháp] Gửi thư mời qua nút "Gửi qua…" lại kèm tiêu đề "Love message ❤️" để Messenger hiện khung xem trước (ảnh trái tim + tiêu đề + dòng mô tả ngắn), thay vì chỉ hiện đường link; vẫn không gửi thêm câu chữ lặp lại trong tin nhắn.
 
