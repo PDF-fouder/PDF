@@ -77,6 +77,20 @@ jobs:
             const who = (head.split('·')[1] || '').trim();
             // mục đã đăng lúc còn là bản nháp thì không đăng lại khi xuất bản
             if (posted('<!-- ' + head + ' -->') || posted('<!-- nhap: ' + head + ' -->')) return;
+            // Mục xuất bản ("- Xuất bản phiên bản N lên web …", ghi lúc cả 2 đã ✅): đăng thành 1 issue riêng
+            // để tiêu đề mail là "Đã xuất bản phiên bản N", không báo nhầm là "vừa sửa bản nháp"
+            const lines0 = entry.split('\n').slice(1).join('\n');
+            const pub = lines0.match(/^-\s*Xuất bản phiên bản\s*(\d+)\s*lên web[^:]*:?\s*([\s\S]*)$/m);
+            if (pub) {
+              const pkey = '<!-- xuatban: ' + head + ' -->';
+              const iss = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'all', per_page: 100 });
+              if (iss.some(i => (i.body || '').includes(pkey))) return;
+              await github.rest.issues.create({ owner, repo,
+                title: '🎉 Đã xuất bản phiên bản ' + pub[1] + ' lên web',
+                body: all + ' **' + nm(who) + '** đã xuất bản **phiên bản ' + pub[1] + '** lên web (' + both + ' đã đồng ý).\n\n' +
+                  'Có gì mới:\n' + pub[2].trim() + '\n\nXem web: ' + web + '\n(có thể mất vài phút mới thấy bản mới; giữ Shift khi tải lại trang)\n' + pkey });
+              return;
+            }
             await say(all + ' **' + nm(who) + '** vừa sửa ' + (draft ? '**bản nháp**' : 'bản đồ') + ':\n\n' + entry.split('\n').slice(1).join('\n') +
               (draft ? '\n\nXem bản nháp: ' + preview + '\nChưa lên web – cần cả ' + both + ' đồng ý.\n<!-- nhap: ' + head + ' -->'
                      : '\n\nXem bản mới: ' + web + '\n<!-- ' + head + ' -->'));

@@ -54,6 +54,9 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2027-01-02 08:40 · Kniusocute
+- [Bản nháp] Mail báo tin: khi cả hai đã đồng ý và bản nháp được xuất bản, mail giờ có tiêu đề "🎉 Đã xuất bản phiên bản … lên web" kèm những gì mới và link web chính thức – không còn ghi nhầm là "vừa sửa bản nháp / chưa lên web". Bản đồ không đổi gì.
+
 ## 2027-01-02 08:33 · Kniusocute
 - Xuất bản phiên bản 4 lên web (Hoàng và Kniusocute đã đồng ý): mở trang nhanh và mượt hơn, nút quay lại ở mọi bảng (Esc / nút Back lùi 1 bước); Chơi zì có nhập địa chỉ xuất phát, phương tiện, tách Món Âu và Đồ ăn nhanh, mục Không muốn ăn/Dị ứng; bỏ chỗ đỗ ở Công viên Sông Cầu; giá xăng tự cập nhật, xăng + vàng 8 tiếng/lần.
 

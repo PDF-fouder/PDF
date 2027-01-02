@@ -1,11 +1,11 @@
 # Duyệt bản nháp
 
-Bản nháp: TRỐNG
+Bản nháp: CÓ THAY ĐỔI CHỜ DUYỆT
 Xem bản nháp: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
 
 ## Thay đổi đang chờ
 
-(chưa có)
+- 02/01 · Kniusocute: mail báo tin lúc xuất bản có tiêu đề "🎉 Đã xuất bản phiên bản N lên web" (issue riêng), không báo nhầm là "vừa sửa bản nháp"; bản đồ không đổi
 
 ## Duyệt
 

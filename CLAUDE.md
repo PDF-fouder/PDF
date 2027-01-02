@@ -128,7 +128,7 @@ Chỉ riêng việc giữ chỗ (`DANG-SUA.md`) và ghi `Người chờ` là là
 | `NHAT-KY.md` | Nhật ký sửa, mục mới ở trên; dùng để báo cho cả 2 người |
 | `DUYET.md` (nhánh `ban-nhap`) | Bản nháp có gì chờ duyệt, Hoàng / Kniusocute đã đồng ý chưa |
 | `.github/thanh-vien.json` | Tên + tài khoản GitHub của 2 người |
-| `.github/workflows/thong-bao.yml` | Tự đăng tóm tắt lên issue "Nhật ký sửa bản đồ" và gắn tên **cả 2 người** khi `NHAT-KY.md` đổi (trên `main` hoặc `ban-nhap`); báo trạng thái duyệt khi `DUYET.md` đổi; báo người đang sửa khi có `Người chờ` |
+| `.github/workflows/thong-bao.yml` | Tự đăng tóm tắt lên issue "Nhật ký sửa bản đồ" và gắn tên **cả 2 người** khi `NHAT-KY.md` đổi (trên `main` hoặc `ban-nhap`); báo trạng thái duyệt khi `DUYET.md` đổi; báo người đang sửa khi có `Người chờ`; mục nhật ký `- Xuất bản phiên bản N …` thì mở 1 issue riêng "🎉 Đã xuất bản phiên bản N lên web" (tiêu đề mail là xuất bản, không báo là sửa bản nháp) |
 | `tools/` | Script & dữ liệu gốc để sinh `venues.json`, mã Apps Script giải link rút gọn |
 | `index.html`, `venues.json`, `survey.json` ở gốc | **File sinh ra – không sửa tay**, luôn chạy `build.py` |
 
