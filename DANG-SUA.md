@@ -1,9 +1,9 @@
 # Trạng thái sửa bản đồ
 
 Trạng thái: ĐANG SỬA
-Người sửa: Kniusocute
-Bắt đầu: 2027-01-02 10:32
-Đang sửa phần: Nhạc thư mời – phát được cả khi iPhone gạt im lặng (bản nháp)
+Người sửa: Hoàng
+Bắt đầu: 02/01/2027 10:58
+Đang sửa phần: Thư mời – bỏ lặp chữ ở khung xem trước link (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
