@@ -7,6 +7,7 @@ Xem bản nháp: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
 
 - 02/01 · Kniusocute: mail báo tin lúc xuất bản có tiêu đề "🎉 Đã xuất bản phiên bản N lên web" (issue riêng), không báo nhầm là "vừa sửa bản nháp"; bản đồ không đổi
 - 02/01 · Hoàng: thư mời – link có chữ LoveMessage + lời nhắn mới; màn chào người nhận (tim đập, tim bay, pháo hoa, thỏ con, nhạc) trước khi xem thư; nút Đồng ý nổi bật, bỏ "Tự chọn lại từ đầu", thu nhỏ "Để mình suy nghĩ thêm"
+- 02/01 · Hoàng: màn chào thư mời – tim ruby lấp lánh, hào quang vỡ thành tim nhỏ + pháo hoa hồng; 10 thú con nắm tay nhảy múa; sửa câu chào
 
 ## Duyệt
 

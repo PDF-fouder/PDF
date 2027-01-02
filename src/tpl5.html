@@ -3323,11 +3323,12 @@ html body .trip .ivsec:hover{color:#8d6f7d}
 #lvS.out{opacity:0;transform:scale(1.06);pointer-events:none}
 #lvC{position:absolute;inset:0;width:100%;height:100%}
 #lvS .lvmid{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 24px;margin-top:-6vh}
-.lvheart{width:min(56vw,260px);filter:drop-shadow(0 0 28px rgba(255,120,180,.85)) drop-shadow(0 10px 30px rgba(120,0,60,.5));animation:lvbeat 1s ease-in-out infinite}
+.lvheart{width:min(62vw,280px);filter:drop-shadow(0 0 18px rgba(255,40,90,.9)) drop-shadow(0 0 46px rgba(255,120,170,.55)) drop-shadow(0 12px 26px rgba(90,0,30,.6));will-change:transform}
+.lvspk{animation:lvspk 1.8s ease-in-out infinite;animation-delay:var(--d);transform-box:fill-box;transform-origin:center;opacity:0}
+@keyframes lvspk{0%,100%{opacity:0;scale:.3}45%{opacity:1;scale:1.15}60%{opacity:.9;scale:1}}
 .lvheart svg{display:block;width:100%}
 @keyframes lvbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.14)}28%{transform:scale(1)}42%{transform:scale(1.09)}70%{transform:scale(1)}}
-.lvsub{margin:10px 0 0;font-size:15px;letter-spacing:.02em;opacity:.92}
-.lvt{margin:2px 0 10px;font-family:var(--font-love);font-size:clamp(30px,8vw,46px);font-weight:700;line-height:1.15;text-shadow:0 3px 18px rgba(90,0,45,.55)}
+.lvt{margin:14px 0 12px;max-width:min(92vw,560px);text-wrap:balance;font-family:var(--font-love);font-size:clamp(28px,7.4vw,46px);font-weight:700;line-height:1.18;text-shadow:0 3px 18px rgba(90,0,45,.55)}
 .lvgo{min-height:56px;padding:0 30px;border:0;border-radius:999px;background:#fff;color:#d81b74;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 10px 30px -8px rgba(60,0,30,.6),0 0 0 0 rgba(255,255,255,.6);animation:lvgo 1.8s ease-in-out infinite}
 .lvgo:focus-visible{outline:3px solid #ffe3f1;outline-offset:3px}
 @keyframes lvgo{0%,100%{box-shadow:0 10px 30px -8px rgba(60,0,30,.6),0 0 0 0 rgba(255,255,255,.55)}50%{box-shadow:0 10px 30px -8px rgba(60,0,30,.6),0 0 0 14px rgba(255,255,255,0)}}
@@ -3335,15 +3336,16 @@ html body .trip .ivsec:hover{color:#8d6f7d}
 .lvmu{position:absolute;top:14px;right:14px;z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;font-size:20px;cursor:pointer}
 .lvmu.lvhint{animation:lvgo 1.8s ease-in-out infinite}
 .lvmu2{position:fixed;top:14px;right:14px;left:auto;bottom:auto;z-index:2000;background:#e83e91;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
-.lvwalk{position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));height:74px;z-index:1;pointer-events:none}
-.lvpair{position:absolute;bottom:0;display:flex;gap:0;animation:lvwalk 16s linear infinite}
-.lvpair svg{width:54px;height:72px;animation:lvhop .5s ease-in-out infinite alternate}
-.lvpair svg+svg{margin-left:-4px;animation-delay:.25s}
-.lvlove{position:absolute;left:50%;top:-6px;transform:translateX(-50%);font-style:normal;color:#ff4f9a;font-size:18px;text-shadow:0 0 8px #fff;animation:lvbeat 1s ease-in-out infinite}
-@keyframes lvwalk{0%{left:-130px;transform:scaleX(1)}49.9%{left:calc(100% + 20px);transform:scaleX(1)}50%{left:calc(100% + 20px);transform:scaleX(-1)}99.9%{left:-130px;transform:scaleX(-1)}100%{left:-130px;transform:scaleX(1)}}
-@keyframes lvhop{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-6px) rotate(3deg)}}
+.lvwalk{position:absolute;left:0;right:0;bottom:calc(6px + env(safe-area-inset-bottom));height:70px;z-index:1;pointer-events:none}
+.lvgrp{position:absolute;bottom:0;width:50%;height:70px}.lvgrp.l{left:0}.lvgrp.r{right:0}
+.lvrow{position:absolute;bottom:0;display:flex;animation:lvpace 7s ease-in-out infinite}
+.lvgrp.r .lvrow{animation-delay:-3.5s}
+.lvpet{width:46px;height:62px;margin-right:-9px;animation:lvdance .62s ease-in-out infinite alternate;animation-delay:var(--d);transform-origin:50% 100%}
+@keyframes lvpace{0%{left:0;transform:scaleX(1)}46%{left:calc(100% - 200px);transform:scaleX(1)}50%{left:calc(100% - 200px);transform:scaleX(-1)}96%{left:0;transform:scaleX(-1)}100%{left:0;transform:scaleX(1)}}
+@keyframes lvdance{0%{transform:translateY(0) rotate(-7deg)}100%{transform:translateY(-9px) rotate(7deg)}}
+@media (min-width:861px){.lvpet{width:60px;height:80px;margin-right:-12px}.lvwalk,.lvgrp{height:86px}@keyframes lvpace{0%{left:2%;transform:scaleX(1)}46%{left:calc(98% - 250px);transform:scaleX(1)}50%{left:calc(98% - 250px);transform:scaleX(-1)}96%{left:2%;transform:scaleX(-1)}100%{left:2%;transform:scaleX(1)}}}
 @media (max-width:860px){.lvmu2{top:calc(10px + env(safe-area-inset-top));right:62px;width:38px;height:38px;font-size:17px}}
-@media (prefers-reduced-motion:reduce){.lvheart{animation-duration:2s}.lvpair{animation-duration:40s}.lvpair svg{animation:none}}
+@media (prefers-reduced-motion:reduce){.lvrow{animation-duration:24s}.lvpet{animation:none}.lvspk{animation-duration:4s}}
 /* màn chọn quán */
 html body .trip .ivp{padding:16px 14px 12px}
 html body .trip .ivph{display:flex;align-items:flex-start;gap:6px;margin-bottom:12px}

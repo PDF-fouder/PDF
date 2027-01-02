@@ -3,6 +3,12 @@
 Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của người sửa thêm 1 mục theo mẫu:
 
 ```
+## 2027-01-02 09:55 · Hoàng
+- [Bản nháp] Màn chào thư mời: trái tim ruby nhiều mặt cắt như đá quý, lấp lánh; mỗi nhịp đập có hào quang lan ra rồi vỡ thành tim nhỏ bắn tung toé mờ dần, kèm pháo hoa tròn màu hồng; pháo hoa nền cũng đổi sang tông hồng.
+- [Bản nháp] 10 thú con tự vẽ (thỏ, gấu, gà con, heo, gấu trúc, cáo, hamster, chim cánh cụt, ếch, cừu) nắm tay nhau nhảy múa qua lại 2 bên mép dưới màn hình (không dùng nhân vật có bản quyền).
+- [Bản nháp] Bỏ dòng "Bạn có một bức thư"; đổi thành "Người ấy muốn gửi tới bạn một lời mời đặc biệt ❤️".
+- Đã thử máy tính 1440px, điện thoại 390/360px: hiệu ứng chạy, không đè chữ, bấm Xem thư mời vào thư bình thường, không lỗi.
+
 ## 2027-01-02 09:40 · Hoàng
 - [Bản nháp] Link thư mời: lời nhắn "Người ấy có lời mời gửi tới bạn trong bức thư ❤️ Bấm vào để đọc nhé"; link rút gọn có chữ LoveMessage (vd is.gd/LoveMessage_ly937), trùng tên thì tự thử tên khác; trang moi.html đổi tiêu đề xem trước thành "Love message ❤️ Người ấy có lời mời gửi tới bạn".
 - [Bản nháp] Màn chào người nhận: bấm link chưa hiện bản đồ ngay mà hiện màn hồng – trái tim lớn đập thình thịch, tim bay ngập trời, pháo hoa, đôi thỏ con nắm tay đi qua lại dưới màn hình (tự vẽ), nhạc hộp nhạc chọn ngẫu nhiên 1 trong 5 giai điệu tự soạn (không dùng nhạc TikTok vì bản quyền; trình duyệt chỉ cho phát nhạc sau lần chạm đầu). Bấm "Xem thư mời" mới hiện thư + bản đồ; có nút 🔊/🔇, đóng thư thì tắt nhạc.
