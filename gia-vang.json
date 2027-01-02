@@ -1,0 +1,40 @@
+{
+ "unit": "nghìn đồng/chỉ",
+ "checked": "02/01/2027 16:44",
+ "shops": [
+  {
+   "k": "btmc",
+   "n": "Bảo Tín Minh Châu",
+   "sp": "Nhẫn tròn trơn 999.9",
+   "addr": "223 Lương Ngọc Quyến",
+   "src": "https://btmc.vn/",
+   "buy": 12990,
+   "sell": 13390,
+   "at": "02/01/2027 16:40",
+   "ok": true
+  },
+  {
+   "k": "pnj",
+   "n": "PNJ",
+   "sp": "Nhẫn trơn PNJ 999.9",
+   "addr": "Chi nhánh PNJ Thái Nguyên",
+   "src": "https://giavang.pnj.com.vn/",
+   "buy": 12800,
+   "sell": 13250,
+   "at": "02/01/2027 08:08",
+   "ok": true
+  },
+  {
+   "k": "kimtin",
+   "n": "Kim Tín",
+   "sp": "Nhẫn tròn trơn 999.9 (khu vực Thái Nguyên)",
+   "addr": "25 Hoàng Văn Thụ, P. Phan Đình Phùng",
+   "src": "https://kimtin.com.vn/",
+   "buy": 11670,
+   "sell": 11930,
+   "at": "31/12/2026 09:25",
+   "ok": false,
+   "err": "fetch failed"
+  }
+ ]
+}
