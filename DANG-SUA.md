@@ -1,6 +1,9 @@
 # Trạng thái sửa bản đồ
 
-Trạng thái: TRỐNG
+Trạng thái: ĐANG SỬA
+Người sửa: Hoàng
+Bắt đầu: 02/01/2027 10:58
+Đang sửa phần: Thư mời – bỏ lặp chữ ở khung xem trước link (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
