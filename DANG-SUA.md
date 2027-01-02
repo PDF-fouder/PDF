@@ -1,9 +1,6 @@
 # Trạng thái sửa bản đồ
 
-Trạng thái: ĐANG SỬA
-Người sửa: Kniusocute
-Bắt đầu: 2027-01-02 17:34
-Đang sửa phần: Nút gửi thư mời – đổi chữ, bỏ nút Gửi qua… (bản nháp)
+Trạng thái: TRỐNG
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
