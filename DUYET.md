@@ -15,7 +15,7 @@ Xem bản nháp: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
 
 ## Duyệt
 
-- Hoàng: ⏳ chưa duyệt
+- Hoàng: ✅ đồng ý · 02/01/2027 08:29 (toàn bộ bản nháp đến "giá xăng tự cập nhật, xăng + vàng 8 tiếng/lần") – chỉ còn chờ Kniusocute
 - Kniusocute: ⏳ chưa duyệt
 
 <!--

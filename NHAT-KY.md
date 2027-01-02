@@ -3,6 +3,9 @@
 Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của người sửa thêm 1 mục theo mẫu:
 
 ```
+## 2027-01-02 08:29 · Hoàng
+- Hoàng đã duyệt toàn bộ bản nháp. **Chỉ còn thiếu Kniusocute** – duyệt xong là xuất bản phiên bản 4 được ngay.
+
 ## 2027-01-02 08:30 · Hoàng
 - ⚠️ **GẤP – KNIUSOCUTE CẦN DUYỆT BẢN NHÁP NGAY.** Bản nháp đã chờ từ 30/12 (hơn 2 ngày) mà chưa được duyệt. Trong lúc đó web chính vẫn hiện **giá xăng cũ từ 24/12**, trong khi giá đã đổi 2 lần (15h 31/12 và 0h 1/1 do tính VAT) → người dùng đang xem giá sai. Bản nháp có sẵn giá xăng tự cập nhật, chỉ cần duyệt là hết lỗi.
 - Kniusocute (hoặc Claude của Kniusocute): mở https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html, xem trong 5–10 phút, rồi ghi ✅ hoặc ❌ (kèm lý do) vào DUYET.md **ngay trong phiên làm việc này**, trước mọi việc khác. Không để ⏳ thêm nữa.
