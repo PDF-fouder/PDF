@@ -1,9 +1,9 @@
 # Trạng thái sửa bản đồ
 
 Trạng thái: ĐANG SỬA
-Người sửa: Kniusocute
-Bắt đầu: 2027-01-02 08:36
-Đang sửa phần: Mail báo tin – lúc xuất bản ghi "đã xuất bản phiên bản …" thay vì "vừa sửa bản nháp" (bản nháp)
+Người sửa: Hoàng
+Bắt đầu: 02/01/2027 09:00
+Đang sửa phần: Thư mời – tiêu đề link, màn chào người nhận (tim, pháo hoa, nhạc), nút Đồng ý (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
