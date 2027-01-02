@@ -1,6 +1,9 @@
 # Trạng thái sửa bản đồ
 
-Trạng thái: TRỐNG
+Trạng thái: ĐANG SỬA
+Người sửa: Kniusocute
+Bắt đầu: 2027-01-02 10:24
+Đang sửa phần: Ruby Heart – bỏ đường trắng, lấp lánh kim cương, không khí điện ảnh (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
