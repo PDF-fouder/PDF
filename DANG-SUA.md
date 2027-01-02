@@ -1,9 +1,6 @@
 # Trạng thái sửa bản đồ
 
-Trạng thái: ĐANG SỬA
-Người sửa: Kniusocute
-Bắt đầu: 2027-01-02 11:08
-Đang sửa phần: Mục nhạc – dán link nhạc (.mp3/YouTube) + chọn đoạn; link gửi đi chỉ còn tiêu đề (bản nháp)
+Trạng thái: TRỐNG
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
