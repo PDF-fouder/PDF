@@ -1,9 +1,9 @@
 # Trạng thái sửa bản đồ
 
 Trạng thái: ĐANG SỬA
-Người sửa: Hoàng
-Bắt đầu: 02/01/2027 11:03
-Đang sửa phần: Màn chào thư mời – tim to/tròn hơn, nền cánh hồng + tim bay, hiệu ứng mở thư 3,5s (bản nháp)
+Người sửa: Kniusocute
+Bắt đầu: 2027-01-02 11:08
+Đang sửa phần: Mục nhạc – dán link nhạc (.mp3/YouTube) + chọn đoạn; link gửi đi chỉ còn tiêu đề (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
