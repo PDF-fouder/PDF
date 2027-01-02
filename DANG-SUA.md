@@ -1,9 +1,6 @@
 # Trạng thái sửa bản đồ
 
-Trạng thái: ĐANG SỬA
-Người sửa: Hoàng
-Bắt đầu: 02/01/2027 09:00
-Đang sửa phần: Thư mời – tiêu đề link, màn chào người nhận (tim, pháo hoa, nhạc), nút Đồng ý (bản nháp)
+Trạng thái: TRỐNG
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
