@@ -3790,12 +3790,13 @@ async function ivConfirm(){const v=RT.iv;const ta=$('ivMsg');if(ta)v.msg=ta.valu
   RT.ivCur=L[0];RT.ivStep='share';RT.ivBusy=false;rpShow('invite',ivHTML());ivPoll()}
  catch(e){RT.ivBusy=false;rpShow('invite',ivHTML());PDP.toast('Chưa tạo được lời mời – kiểm tra mạng rồi thử lại')}}
 function ivShareText(x){return x.reply?`${ivCap(x.S||'mình')} gửi thư trả lời cho ${x.R||'bạn'} nè 💗 Mở thư ở đây nhé: ${x.url}`:`${ivCap(x.S||'mình')} có một bất ngờ nhỏ dành cho ${x.R||'bạn'} 💗 Mở thiệp ở đây nhé: ${x.url}`}
-async function ivMessenger(x){const text=ivShareText(x);
- try{if(navigator.share){await navigator.share({title:'Có một bất ngờ nhỏ dành cho bạn 💗',text,url:x.url});return}}catch(_){return}
- const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
- try{await navigator.clipboard.writeText(text)}catch(_){}
+/* chỉ gửi link + tiêu đề (giống nút "Gửi qua…" của thư mời): có thêm text thì Messenger tách một tin lặp nội dung, thiếu tiêu đề thì chỉ hiện link trần */
+async function ivMessenger(x){const title=x.reply?'Người ấy đã đồng ý lời mời của bạn 💗':'Love message ❤️';
+ if(navigator.share){try{await navigator.share({title,url:x.url})}catch(e){if(!e||e.name!=='AbortError')console.warn(e)}return}
+ const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);let ok=true;
+ try{await navigator.clipboard.writeText(x.url)}catch(e){ok=false;console.warn(e)}
  if(mobile){location.href='fb-messenger://share/?link='+encodeURIComponent(x.url);return}
- window.open('https://www.messenger.com/','_blank','noopener');PDP.toast('Đã chép tin nhắn – dán vào khung chat Messenger nhé')}
+ window.open('https://www.messenger.com/','_blank','noopener');PDP.toast(ok?'Đã chép link – dán vào Messenger, đợi 1–2 giây cho khung xem trước hiện rồi gửi':'Hãy chọn và chép link ở trên')}
 async function ivRefresh(x,quiet){if(!IV_API||!x.owner)return;try{const r=await ivApi({action:'status',owner_token:x.owner});if(r&&r.status&&r.status!=='INVALID'){const L=ivList();const y=L.find(z=>z.id===x.id);if(y){const was=y.status;y.status=r.status;y.checked=Date.now();ivSave(L);
   if(was!==r.status&&was==='PENDING'){PDP.toast(r.status==='ACCEPTED'?`💗 ${y.rn||'Người ấy'} đã đồng ý đi hẹn hò!`:`${y.rn||'Người ấy'} đã trả lời lời mời`)}}}}catch(_){if(!quiet)PDP.toast('Chưa kiểm tra được – thử lại sau')}
  if(rpOpen()&&RPN.dataset.kind==='invite')rpShow('invite',ivHTML());else if(rpOpen()&&RPN.dataset.kind==='appt')rpShow('appt',apptHTML());if(active())refresh()}

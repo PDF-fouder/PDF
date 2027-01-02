@@ -84,6 +84,11 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2027-01-02 14:52 · Hoàng
+- [Bản nháp] Chế độ Hẹn hò: nút "Gửi lời mời qua Messenger" và "Gửi lại" giờ chỉ gửi link kèm tiêu đề, không kèm câu chữ – giống nút "Gửi qua…" Kniusocute đã làm, để Messenger hiện khung xem trước và không lặp tin.
+- Trên máy tính, nút này chép link (trước là chép cả câu) và nhắc đợi 1–2 giây cho khung xem trước hiện rồi gửi. Nút "Sao chép tin nhắn" giữ nguyên.
+- Đã thử trên điện thoại (390, 360) và máy tính; chưa gửi thử qua Messenger thật.
+
 ## 2027-01-02 14:45 · Kniusocute
 - [Bản nháp] Khung xem trước khi gửi link thư mời qua Messenger: giữ tiêu đề ngắn "Love message ❤️", thêm dòng mô tả bên dưới "Người ấy có lời mời gửi tới bạn trong bức thư ❤️ Bấm vào để đọc nhé" (thay cho "Thư tay gửi riêng cho bạn 💌").
 
