@@ -1,9 +1,10 @@
-# 29/12/2026: lấy giá vàng 9999 (Bảo Tín Minh Châu, PNJ, Kim Tín) 30 phút/lần từ 7h đến 20h giờ Việt Nam,
-# ghi vào nhánh du-lieu (file gia-vang.json, chỉ giữ 1 commit). Trang web đọc file này, không cần máy chủ riêng.
-name: Cap nhat gia vang
+# 29/12/2026: lấy giá vàng 9999 (Bảo Tín Minh Châu, PNJ, Kim Tín); 31/12/2026: thêm giá xăng dầu Petrolimex vùng 1.
+# Chạy 8 tiếng/lần lúc 0h10, 8h10, 16h10 giờ Việt Nam (16h10 bắt kịp kỳ điều chỉnh xăng 15h00),
+# ghi vào nhánh du-lieu (gia-vang.json, gia-xang.json; chỉ giữ 1 commit). Trang web đọc 2 file này, không cần máy chủ riêng.
+name: Cap nhat gia vang va xang
 on:
   schedule:
-    - cron: '7,37 0-13 * * *'
+    - cron: '10 1,9,17 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,14 +20,18 @@ jobs:
       - name: Lấy giá
         run: |
           mkdir -p /tmp/dl
-          git fetch --depth=1 origin du-lieu && git show origin/du-lieu:gia-vang.json > /tmp/dl/gia-vang.json || echo "chưa có file cũ"
+          git fetch --depth=1 origin du-lieu || echo "chưa có nhánh du-lieu"
+          git show origin/du-lieu:gia-vang.json > /tmp/dl/gia-vang.json || echo "chưa có file vàng cũ"
+          git show origin/du-lieu:gia-xang.json > /tmp/dl/gia-xang.json || echo "chưa có file xăng cũ"
           node tools/gia-vang.mjs /tmp/dl/gia-vang.json
+          node tools/gia-xang.mjs /tmp/dl/gia-xang.json || echo "xăng lỗi – giữ file cũ"
       - name: Ghi vào nhánh du-lieu
         run: |
           cd /tmp/dl
           git init -q -b du-lieu
-          git config user.name "cap-nhat-gia-vang"
+          git config user.name "cap-nhat-gia"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add gia-vang.json
-          git commit -qm "Cập nhật giá vàng $(date -u -d '+7 hours' '+%d/%m/%Y %H:%M')"
+          [ -s gia-xang.json ] || rm -f gia-xang.json
+          git add gia-vang.json $( [ -f gia-xang.json ] && echo gia-xang.json )
+          git commit -qm "Cập nhật giá vàng, xăng $(date -u -d '+7 hours' '+%d/%m/%Y %H:%M')"
           git push -fq "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" du-lieu

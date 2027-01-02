@@ -107,7 +107,7 @@ Chỉ riêng việc giữ chỗ (`DANG-SUA.md`) và ghi `Người chờ` là là
 
 - Kho mã đã chuyển sang **github.com/PDF-fouder/PDF** (tên cũ `MrHoangchuyensuachua/bando-doxe-phandinhphung`, địa chỉ web cũ trả 404).
   Web: https://pdf-fouder.github.io/PDF/ · bản nháp: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
-- Nhánh `du-lieu` chỉ chứa `gia-vang.json` do GitHub Action `gia-vang.yml` ghi lại 30 phút/lần; không sửa tay.
+- Nhánh `du-lieu` chỉ chứa `gia-vang.json` và `gia-xang.json` do GitHub Action `gia-vang.yml` ghi lại 8 tiếng/lần (0h10, 8h10, 16h10); không sửa tay trừ khi Action hỏng nhiều ngày. Nguồn: vàng – btmc.vn (dự phòng webgia.com), PNJ, kimtin.com.vn; xăng – webgia.com (bảng Petrolimex vùng 1). btmc.vn và kimtin.com.vn hay chặn máy chủ GitHub ở nước ngoài: giá hãng đó sẽ hiện "có thể đã cũ".
 - Theo báo cáo kiểm thử 28/12: khi sửa lỗi không thêm `!important`, khối `<style>` mới hay `catch` rỗng (bắt lỗi thì ghi ra console);
   không đưa chữ kỹ thuật (khoá API, "gửi Claude"…) lên giao diện; số chỗ trống luôn ghi rõ là ước tính.
 
@@ -142,6 +142,11 @@ Sửa dữ liệu quán: sửa `tools/det_manual.py` (chi tiết từ trang Goog
 - Kiểm tra cú pháp JS: `node -e "const s=require('fs').readFileSync('index.html','utf8');for(const x of s.matchAll(/<script>([\s\S]*?)<\/script>/g)){new Function(x[1])}"`
 - Nếu có Playwright + Chrome: `npm pack leaflet@1.9.4 && mkdir -p .leaflet && tar xzf leaflet-1.9.4.tgz -C .leaflet`,
   `python3 build.py --test`, mở `test.html` ở cỡ 1440×900 và 390×844, xem không có lỗi `pageerror`.
+- **Mọi thay đổi trên web đều phải thử cả bản điện thoại** (yêu cầu của Hoàng, 30/12/2026), không chỉ máy tính:
+  mở ở cỡ 390×844 và 360×740 (bật `is_mobile`, `has_touch`), bấm thử đúng các thao tác vừa sửa;
+  xem trang có tràn ngang không, chữ/nút có đè nhau, bị che (thanh trên, bảng dưới, thanh điều hướng) hay bị cắt không,
+  nút bấm có đủ lớn (khoảng 40px) không; chụp ảnh màn hình từng bước và tự xem. Có lỗi thì sửa xong mới báo xong,
+  và ghi vào nhật ký là đã thử trên điện thoại.
   (Ảnh nền vệ tinh, chỉ đường OSRM, tìm địa chỉ có thể không chạy được trong máy thử – bình thường.)
 - `test.html`, `.leaflet/` không được commit (đã có trong `.gitignore`).
 

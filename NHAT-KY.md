@@ -3,6 +3,42 @@
 Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của người sửa thêm 1 mục theo mẫu:
 
 ```
+## 2027-01-02 08:29 · Hoàng
+- Hoàng đã duyệt toàn bộ bản nháp. **Chỉ còn thiếu Kniusocute** – duyệt xong là xuất bản phiên bản 4 được ngay.
+
+## 2027-01-02 08:30 · Hoàng
+- ⚠️ **GẤP – KNIUSOCUTE CẦN DUYỆT BẢN NHÁP NGAY.** Bản nháp đã chờ từ 30/12 (hơn 2 ngày) mà chưa được duyệt. Trong lúc đó web chính vẫn hiện **giá xăng cũ từ 24/12**, trong khi giá đã đổi 2 lần (15h 31/12 và 0h 1/1 do tính VAT) → người dùng đang xem giá sai. Bản nháp có sẵn giá xăng tự cập nhật, chỉ cần duyệt là hết lỗi.
+- Kniusocute (hoặc Claude của Kniusocute): mở https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html, xem trong 5–10 phút, rồi ghi ✅ hoặc ❌ (kèm lý do) vào DUYET.md **ngay trong phiên làm việc này**, trước mọi việc khác. Không để ⏳ thêm nữa.
+
+## 2026-12-31 09:40 · Hoàng
+- [Bản nháp] Giá xăng tự cập nhật: GitHub Action lấy bảng Petrolimex vùng 1 từ webgia.com (trang Petrolimex mã hoá dữ liệu) ghi vào `gia-xang.json` nhánh `du-lieu`; trang tự đọc, không tải được thì giữ bảng có sẵn. Ghi chú dưới bảng xăng: "Tự cập nhật 8 tiếng/lần, lần kiểm tra gần nhất …"; chỉ nhắc "Giá có thể đã đổi" khi dữ liệu tự động cũ hơn 2 ngày.
+- [Bản nháp] Giá xăng và vàng cùng chạy 8 tiếng/lần (0h10, 8h10, 16h10 – 16h10 bắt kịp kỳ điều chỉnh xăng 15h00), thay cho vàng 30 phút/lần. Bảo Tín Minh Châu thêm nguồn dự phòng webgia.com vì btmc.vn chặn máy chủ GitHub (giá BTMC và Kim Tín đứng ở 29/12 từ hôm đó); hãng nào lỗi thì ghi lý do vào trường `err`.
+- Đã cập nhật tay `gia-vang.json` (nhánh du-lieu) giá 31/12 sáng: BTMC 12.950/13.350 (webgia), Kim Tín 11.670/11.930 (kimtin.com.vn) để web chính hiện đúng ngay. Kim Tín chưa có nguồn dự phòng – nếu kimtin.com.vn vẫn chặn GitHub thì giá Kim Tín sẽ hiện "có thể đã cũ".
+- Lưu ý: Action chỉ chạy bản trên `main`, nên lịch 8 tiếng/lần và giá xăng tự động bắt đầu sau khi xuất bản.
+- Đã thử máy tính 1440px, điện thoại 390/360px: có file giá xăng mới thì thẻ giá + bảng Trạm xăng đổi theo; không tải được thì giữ bảng cũ, không lỗi.
+
+## 2026-12-30 15:58 · Hoàng
+- Hoàng đã duyệt toàn bộ bản nháp. **Nhờ Kniusocute vào xem và duyệt**: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html – gồm quy tắc CLAUDE.md thử trên điện thoại; mở trang nhanh hơn, bỏ blur; trạng thái nền chung + nút quay lại 1 bước (Esc, nút Back điện thoại); tách Món Âu / Đồ ăn nhanh; Chơi zì nhãn mới (Nhập địa chỉ xuất phát, Phương tiện di chuyển, Zì cũng đượt, Không muốn ăn/Dị ứng); xoá chỗ đỗ Công viên Sông Cầu.
+
+## 2026-12-30 15:35 · Hoàng
+- [Bản nháp] Chơi zì: ô điểm xuất phát ghi "Nhập địa chỉ xuất phát" (không điền chữ "Điểm chọn trên bản đồ" vào ô nữa); "Đi bằng gì?" đổi thành "Phương tiện di chuyển", bỏ dòng "Máy ưu tiên…"; Phong cách món bỏ chữ "bỏ trống = tất cả", thêm "Zì cũng đượt" (không chọn gì = Zì cũng đượt); "Không ăn được" tách khỏi Nâng cao, đặt trên Nâng cao, đổi tên "Không muốn ăn/Dị ứng" (cả thư mời người nhận).
+- [Bản nháp] Xoá 10 khu đất trống tính là chỗ đỗ ở Công viên Sông Cầu và sân cạnh đường Hùng Vương (~589 chỗ ước tính) – thực tế không được đỗ xe.
+- Đã thử máy tính 1440px, điện thoại 390/360px: các mục hiện đúng thứ tự, chọn/bỏ Zì cũng đượt đúng, jackpot, thư mời người nhận, nút quay lại vẫn chạy.
+
+## 2026-12-30 15:15 · Hoàng
+- [Bản nháp] Phong cách món: tách "Món Âu / đồ ăn nhanh" thành 2 mục – Món Âu (pizza, khoai chiên, bít tết, gà rán kiểu Âu: 9 quán) và Đồ ăn nhanh (ăn vặt, bánh mì, bánh bao, tào phớ…: hiện có 3 quán – Nem 68, Bánh tráng Madame Ly, BanhmeeNgon). Link thư mời cũ vẫn đọc đúng. Lọc món "Ăn vặt" nhận cả bánh mì, bánh bao, tào phớ, xiên. Cập nhật tools/venues.py để lần quét quán sau tự xếp đúng.
+- Đã thử máy tính 1440px, điện thoại 390/360px: chip hiện đủ, chọn Đồ ăn nhanh quay ra đúng 3 quán + 6 quán gợi ý; thư mời người nhận và nút quay lại vẫn chạy đúng.
+
+## 2026-12-30 12:05 · Hoàng
+- [Bản nháp] Mở trang nhanh hơn: dữ liệu bản đồ nhúng dạng JSON (trình duyệt đọc nhanh hơn), tính "điểm đến gần ô đỗ" nhanh hơn ~3 lần, nét các đoạn đỗ xe chỉ dựng khi cần hiện, popup trạm xăng/sạc/bãi chỉ dựng khi bấm, chấm địa điểm dựng 1 lần rồi dùng lại (không dựng lại ~300 chấm mỗi lần đổi mục/zoom), font tải không chặn trang. Đo ở máy chậm (CPU ×6): thời gian chạy mã lúc mở giảm ~44%, trang sẵn sàng sớm hơn ~25%.
+- [Bản nháp] Chuyển động mượt hơn: bỏ hiệu ứng làm mờ nền (blur) sau các thanh/bảng – rất nặng khi kéo bản đồ; nền thanh/bảng đặc hẳn để chữ phía sau không lộ ra (hết đè chữ).
+- [Bản nháp] Trạng thái nền chung: tắt hoặc bỏ dở chức năng nào (Chơi zì, Hẹn hò, vòng quay, Tiện ích, popup…) trang cũng tự về nền – Tổng quan, thẻ giá hiện lại. Sửa lỗi đóng Chơi zì khi đang chọn Hẹn hò thì chế độ Hẹn hò vẫn chạy ngầm, làm mất thẻ giá.
+- [Bản nháp] Quay lại 1 bước ở mọi nơi: nút "‹ Tổng quan / ‹ Tiện ích / ‹ Địa điểm" ở đầu mọi bảng; phím Esc; nút Back của điện thoại/trình duyệt lùi 1 bước trong trang thay vì thoát trang.
+- Đã thử trên máy tính 1440px và điện thoại 390/360px: 110 chuỗi thao tác ngẫu nhiên (bấm lệch thứ tự, bỏ giữa chừng) đều lùi về được trạng thái nền, không lỗi; luồng thư mời người nhận, jackpot, tìm đường vẫn chạy đúng.
+
+## 2026-12-30 11:02 · Hoàng
+- [Bản nháp] CLAUDE.md mục 3: thêm quy tắc mọi thay đổi trên web đều phải thử cả bản điện thoại (390×844, 360×740) – thao tác, tràn mép, đè/che/cắt chữ, nút đủ lớn – sửa xong mới báo xong. Nhờ Kniusocute xem và duyệt.
+
 ## 2026-12-30 08:55 · Hoàng
 - Xuất bản phiên bản 3 lên web (Hoàng và Kniusocute đã đồng ý): Hẹn hò thư mời mới (người nhận tự chọn chỗ đón, quán, phong cách món, jackpot), mục Đi bằng gì, Tiện ích (trạm xăng, trạm sạc, giá vàng, thẻ giá trên bản đồ), sửa lỗi theo báo cáo kiểm thử, giao diện điện thoại.
 
@@ -17,6 +53,9 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 ```
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
+
+## 2027-01-02 08:33 · Kniusocute
+- Xuất bản phiên bản 4 lên web (Hoàng và Kniusocute đã đồng ý): mở trang nhanh và mượt hơn, nút quay lại ở mọi bảng (Esc / nút Back lùi 1 bước); Chơi zì có nhập địa chỉ xuất phát, phương tiện, tách Món Âu và Đồ ăn nhanh, mục Không muốn ăn/Dị ứng; bỏ chỗ đỗ ở Công viên Sông Cầu; giá xăng tự cập nhật, xăng + vàng 8 tiếng/lần.
 
 ## 2026-12-29 17:12 · Hoàng
 - [Bản nháp] Hoàng đã duyệt toàn bộ bản nháp. @Kniusocute vào xem và duyệt giúp nhé: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html – có thêm Tiện ích (trạm xăng, trạm sạc có sao mức đông, giá vàng), thẻ giá xăng + vàng trên bản đồ, Tổng quan bấm đường xem thông tin, thư mời chọn chỗ đón trước rồi quay jackpot chọn quán, sửa giao diện điện thoại, font Be Vietnam Pro.

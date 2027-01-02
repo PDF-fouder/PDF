@@ -18,13 +18,14 @@ for k,n,la,lo,r,c,t,q in V:
         elif has(s,'nhật','sushi','yaki','kyodai','japanese','tokyo hotpot','fuji','kimi'):cu='nhat'
         elif has(s,'thái lan','siamese'):cu='thai'
         elif has(s,'trung hoa','trung quốc','zhen dong','tinh gia','vân nam','tiểu long','hulicha','nga én'):cu='trung'
-        elif has(s,'pizza','bít tết','steak','american','sang diego','jollibee','3h chicken','flame','banhmee','burger','grill'):cu='au'
+        elif has(s,'banhmee','bánh mì','bánh bao','tào phớ','ăn vặt','bánh tráng','nem chua','xiên'):cu='nhanh'  # 30/12: Đồ ăn nhanh tách khỏi Món Âu
+        elif has(s,'pizza','bít tết','steak','american','sang diego','jollibee','3h chicken','flame','burger','grill'):cu='au'
         elif has(s,'chay','vegan'):cu='chay'
         if d and any('Hàn' in x or 'kim chi' in x.lower() for x in d[1]):cu='han'
         dish=[]
         for kw,tag in [('lẩu','Lẩu'),('nướng','Nướng'),('bbq','Nướng'),('grill','Nướng'),('hải sản','Hải sản'),('ốc','Ốc'),('ghẹ','Hải sản'),('cua','Cua/cá đồng'),('gà','Gà'),('chicken','Gà'),('vịt','Vịt/ngan'),('ngan','Vịt/ngan'),('dê','Dê'),('ngựa','Ngựa'),('bò','Bò'),('cá','Cá'),('ba ba','Ba ba/đặc sản'),('ếch','Ếch'),('phở','Phở'),('bún','Bún/miến'),('miến','Bún/miến'),('bánh cuốn','Bánh cuốn'),('cơm','Cơm'),('pizza','Pizza/mì Ý'),('sushi','Sushi'),('mì cay','Mì cay'),('mỳ cay','Mì cay'),('ăn vặt','Ăn vặt'),('nem','Ăn vặt'),('bánh tráng','Ăn vặt'),('buffet','Buffet'),('tiệc đứng','Buffet'),('bia','Bia/nhậu'),('beer','Bia/nhậu'),('nhậu','Bia/nhậu'),('chay','Món chay'),('vegan','Món chay'),('cháo','Cháo'),('kimbap','Kimbap/tokbokki'),('gimbab','Kimbap/tokbokki'),('dookki','Kimbap/tokbokki'),('tiệc cưới','Tiệc cưới/sự kiện'),('sự kiện','Tiệc cưới/sự kiện'),('palace','Tiệc cưới/sự kiện')]:
             if has(s,kw) and tag not in dish:dish.append(tag)
-        if not dish:dish={'viet':['Cơm/món Việt'],'han':['Món Hàn'],'nhat':['Món Nhật'],'thai':['Món Thái'],'trung':['Món Hoa'],'au':['Món Âu/đồ ăn nhanh'],'chay':['Món chay']}[cu]
+        if not dish:dish={'viet':['Cơm/món Việt'],'han':['Món Hàn'],'nhat':['Món Nhật'],'thai':['Món Thái'],'trung':['Món Hoa'],'au':['Món Âu'],'nhanh':['Ăn vặt'],'chay':['Món chay']}[cu]
         # price band 1:<100 2:100-200 3:200-300 4:300-500 5:>500
         pr=None
         if d and d[0]:
@@ -60,7 +61,7 @@ for k,n,la,lo,r,c,t,q in V:
         cust=d[3] if d else []
         v['fam']=int('Gia đình' in cust or 'trẻ em' in feat or 'ghế trẻ em' in feat or has(s,'buffet','jollibee','pizza','nhà hàng gia đình','tiệc đứng'))
         v['grp']=int('Rộng rãi' in v['sp'] or 'phòng riêng' in feat or 'buffet' in feat or has(s,'lẩu','nướng','bbq','buffet','palace','tiệc'))
-        v['young']=int(cu in('han','nhat','thai','au') or 'Sinh viên' in cust or has(s,'chill','sky','food & chill','ăn vặt','mì cay','trà sữa','pizza'))
+        v['young']=int(cu in('han','nhat','thai','au','nhanh') or 'Sinh viên' in cust or has(s,'chill','sky','food & chill','ăn vặt','mì cay','trà sữa','pizza'))
         v['spicy']=int(has(s,'mì cay','mỳ cay','thái lan','cay','lẩu thái','kim chi','siamese','tokbokki','dookki') or cu in('han','thai') or any('kim chi' in x.lower() or 'lẩu thái' in x.lower() for x in (d[1] if d else [])))
         v['sea']=int(has(s,'hải sản','ốc','ghẹ','sushi','sashimi','tôm','cua','hàu','biển','bánh canh ghẹ') or any(x in ' '.join(sig).lower() for x in ['sashimi','hải sản','tôm']))
         v['alc']=int(has(s,'bia','beer','nhậu'))

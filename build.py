@@ -22,7 +22,7 @@ d['venues'] = json.load(open(S('venues.json'), encoding='utf-8'))
 sv = rd(S('survey.json')).strip()
 
 out = (tpl.replace('/*REF*/', ref)
-          .replace('/*DATA*/', json.dumps(d, ensure_ascii=False, separators=(',', ':')))
+          .replace('/*DATA*/', json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
           .replace('/*SURVEY*/', sv)
           .replace('/*TRIP*/', rd(S('trip.js'))))
 # Thiệp mời hẹn hò: địa chỉ máy chủ Apps Script (tools/loi-moi.gs) lấy từ src/loi-moi-api.txt;
