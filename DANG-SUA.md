@@ -2,8 +2,8 @@
 
 Trạng thái: ĐANG SỬA
 Người sửa: Hoàng
-Bắt đầu: 02/01/2027 10:58
-Đang sửa phần: Thư mời – bỏ lặp chữ ở khung xem trước link (bản nháp)
+Bắt đầu: 02/01/2027 11:03
+Đang sửa phần: Màn chào thư mời – tim to/tròn hơn, nền cánh hồng + tim bay, hiệu ứng mở thư 3,5s (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
