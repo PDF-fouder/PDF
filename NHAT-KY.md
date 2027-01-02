@@ -54,6 +54,9 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2027-01-02 08:33 · Kniusocute
+- Xuất bản phiên bản 4 lên web (Hoàng và Kniusocute đã đồng ý): mở trang nhanh và mượt hơn, nút quay lại ở mọi bảng (Esc / nút Back lùi 1 bước); Chơi zì có nhập địa chỉ xuất phát, phương tiện, tách Món Âu và Đồ ăn nhanh, mục Không muốn ăn/Dị ứng; bỏ chỗ đỗ ở Công viên Sông Cầu; giá xăng tự cập nhật, xăng + vàng 8 tiếng/lần.
+
 ## 2026-12-29 17:12 · Hoàng
 - [Bản nháp] Hoàng đã duyệt toàn bộ bản nháp. @Kniusocute vào xem và duyệt giúp nhé: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html – có thêm Tiện ích (trạm xăng, trạm sạc có sao mức đông, giá vàng), thẻ giá xăng + vàng trên bản đồ, Tổng quan bấm đường xem thông tin, thư mời chọn chỗ đón trước rồi quay jackpot chọn quán, sửa giao diện điện thoại, font Be Vietnam Pro.
 
