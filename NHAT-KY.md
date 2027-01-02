@@ -3,6 +3,9 @@
 Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của người sửa thêm 1 mục theo mẫu:
 
 ```
+## 2027-01-02 11:00 · Hoàng
+- [Bản nháp] Khung xem trước link thư mời (Messenger, Zalo…) bỏ lặp chữ: trước hiện 3 lần "Người ấy có lời mời gửi tới bạn"; giờ tin nhắn giữ lời nhắn, khung xem trước chỉ còn ảnh + "Love message ❤️" + 💌. Bản đồ không đổi.
+
 ## 2027-01-02 09:55 · Hoàng
 - [Bản nháp] Màn chào thư mời: trái tim ruby nhiều mặt cắt như đá quý, lấp lánh; mỗi nhịp đập có hào quang lan ra rồi vỡ thành tim nhỏ bắn tung toé mờ dần, kèm pháo hoa tròn màu hồng; pháo hoa nền cũng đổi sang tông hồng.
 - [Bản nháp] 10 thú con tự vẽ (thỏ, gấu, gà con, heo, gấu trúc, cáo, hamster, chim cánh cụt, ếch, cừu) nắm tay nhau nhảy múa qua lại 2 bên mép dưới màn hình (không dùng nhân vật có bản quyền).
