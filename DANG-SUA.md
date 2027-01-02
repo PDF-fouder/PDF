@@ -1,9 +1,9 @@
 # Trạng thái sửa bản đồ
 
 Trạng thái: ĐANG SỬA
-Người sửa: Hoàng
-Bắt đầu: 02/01/2027 14:35
-Đang sửa phần: Chơi zì – tự cuộn tới Nhà người ấy; thư mời – nhạc nền theo 4 chủ đề + tìm SoundCloud (bản nháp)
+Người sửa: Kniusocute
+Bắt đầu: 2027-01-02 14:43
+Đang sửa phần: Khung xem trước link thư mời – thêm câu mô tả (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
