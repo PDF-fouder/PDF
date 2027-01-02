@@ -1,5 +1,20 @@
 [
  {
+  "phien_ban": 3,
+  "luu_luc": "2027-01-02 08:32",
+  "commit": "afd9a2c",
+  "ngay_commit": "2027-01-02 08:31",
+  "file": [
+   "index.html",
+   "invite.html",
+   "track.html",
+   "invite-og.jpg",
+   "venues.json",
+   "survey.json"
+  ],
+  "bi_thay_boi": "v4: mở trang nhanh, nút quay lại mọi bảng, Chơi zì nhập địa chỉ xuất phát + phương tiện, tách Món Âu/Đồ ăn nhanh, giá xăng tự cập nhật 8 tiếng/lần"
+ },
+ {
   "phien_ban": 2,
   "luu_luc": "2026-12-30 08:53",
   "commit": "487e24b",
