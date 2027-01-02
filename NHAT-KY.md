@@ -84,6 +84,9 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2027-01-02 17:15 · Kniusocute
+- [Bản nháp] Sửa lỗi khung xem trước link thư mời tạo từ bản nháp vẫn hiện chữ cũ ("💌", không có dòng mô tả): trang xem thử bản nháp lưu tạm bản cũ hàng giờ liền, nên link thư mời tạo từ bản nháp giờ trỏ thẳng tới lần sửa mới nhất → Messenger hiện đúng "Love message ❤️" + "Người ấy có lời mời gửi tới bạn trong bức thư ❤️ Bấm vào để đọc nhé". Web chính thức không đổi.
+
 ## 2027-01-02 14:52 · Hoàng
 - [Bản nháp] Chế độ Hẹn hò: nút "Gửi lời mời qua Messenger" và "Gửi lại" giờ chỉ gửi link kèm tiêu đề, không kèm câu chữ – giống nút "Gửi qua…" Kniusocute đã làm, để Messenger hiện khung xem trước và không lặp tin.
 - Trên máy tính, nút này chép link (trước là chép cả câu) và nhắc đợi 1–2 giây cho khung xem trước hiện rồi gửi. Nút "Sao chép tin nhắn" giữ nguyên.

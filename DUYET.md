@@ -21,6 +21,7 @@ Xem bản nháp: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
 - 02/01 · Hoàng: tự cuộn xuống Nhà người ấy sau khi chọn điểm xuất phát; nhạc nền chỉ chọn 4 chủ đề (5 bài hot TikTok/chủ đề, ngẫu nhiên mỗi lần mở) hoặc tự tìm bài trên SoundCloud; bỏ nút không dùng nhạc
 - 02/01 · Kniusocute: khung xem trước link thư mời thêm dòng mô tả "Người ấy có lời mời gửi tới bạn trong bức thư ❤️ Bấm vào để đọc nhé" dưới tiêu đề "Love message ❤️"
 - 02/01 · Hoàng: nút gửi lời mời qua Messenger ở chế độ Hẹn hò chỉ gửi link kèm tiêu đề, không kèm câu chữ (theo cách của Kniusocute)
+- 02/01 · Kniusocute: link thư mời tạo từ bản nháp trỏ tới lần sửa mới nhất để khung xem trước Messenger không bị chữ cũ
 
 ## Duyệt
 

@@ -1540,9 +1540,14 @@ const hqN=(n,c)=>{if(!n)return'';const i=NMD.indexOf(n);if(i>=0)return'*'+i;cons
 const hqND=(s,c)=>{if(!s)return'';if(s[0]==='*')return NMD[+s.slice(1)]||'';if(s[0]==='!'){const x=NML()[parseInt(s.slice(1),36)];return x?x.n:''}try{return decodeURIComponent(s)}catch(_){return s}};
 const okMail=s=>/^[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}$/i.test(String(s||'').trim());
 const myMail=()=>{try{return localStorage.getItem('pdp_my_email')||''}catch(_){return''}};
+/* 02/01/2027: link bản nháp trên raw.githack.com theo tên nhánh bị lưu tạm rất lâu (Messenger đọc phải khung xem trước cũ).
+   Khi đang mở bản nháp theo tên nhánh, link thư mời trỏ tới đúng lần sửa mới nhất của nhánh (luôn là bản mới). Web chính thức không đổi gì. */
+const HQ_GH=(()=>{const m=location.href.match(/^https:\/\/raw\.githack\.com\/([^/]+)\/([^/]+)\/([^/]+)\//);if(!m||/^[0-9a-f]{7,40}$/.test(m[3]))return null;
+ const o={pre:m[0],own:m[1],repo:m[2],br:m[3],sha:''};fetch('https://api.github.com/repos/'+o.own+'/'+o.repo+'/commits/'+encodeURIComponent(o.br),{headers:{Accept:'application/vnd.github+json'}}).then(r=>r.ok?r.json():null).then(j=>{if(j&&/^[0-9a-f]{40}$/.test(j.sha||''))o.sha=j.sha.slice(0,12)}).catch(e=>console.warn('Không lấy được lần sửa mới nhất của bản nháp',e));return o})();
+const hqBase=()=>HQ_GH&&HQ_GH.sha?HQ_GH.pre.replace(/\/[^/]+\/$/,'/'+HQ_GH.sha+'/'):location.href.split('#')[0].split('?')[0].replace(/[^/]*$/,'');
 const hqLink=()=>{const w=TR.when&&TR.when.d?TR.when.d.slice(2).replace(/-/g,'')+String(TR.when.h).padStart(2,'0')+String(TR.when.m).padStart(2,'0'):'';
  const f=[1,hqC(TR.pick),TR.partner?hqC(TR.partner):'',hqN(TR.pickN,TR.pick),TR.partner?hqN(TR.partnerN,TR.partner):'',w,TR.first==='food'?'':TR.first||'',(TR.cu||[]).join('.'),TR.pmax||'',(TR.st||[]).join('.'),(TR.avoid||[]).join('.'),TR.x.avoid?hqT(TR.x.avoid):'',TR.scope==='pick'?'':TR.scope||'','',TR.veh||'',...(TR.pickBy==='me'&&TR.preV?[hqN(TR.preV.n,TR.preV.c),hqC(TR.preV.c)]:['','']),...(()=>{const ms=muSel(),o=ms==='u'?muOwn():null;if(o)return['u',o.yt?'y'+o.yt:o.sc?'s'+encodeURIComponent(o.sc).replace(/~/g,'%7E'):'f'+encodeURIComponent(o.url).replace(/~/g,'%7E'),o.s||'',o.e||''];return[ms==='u'?'lm':ms]})()];
- return location.href.split('#')[0].split('?')[0].replace(/[^/]*$/,'')+'moi.html?h='+f.join('~').replace(/~+$/,'')};
+ return hqBase()+'moi.html?h='+f.join('~').replace(/~+$/,'')};
 /* 23/12: rút gọn link bằng is.gd (JSONP, không cần máy chủ riêng); lỗi thì thử v.gd, vẫn lỗi thì dùng link dài */
 /* 02/01/2027: link thư mời có chữ LoveMessage (vd is.gd/LoveMessage_k3x9p) cho dễ tin; trùng tên thì thử tên khác, rồi mới dùng link ngắn thường */
 function shortLink(u,ms=3500){const one=(h,alias)=>new Promise(res=>{const cb='__sl'+Date.now()+Math.floor(Math.random()*1e4),s=document.createElement('script');let done=false;const end=v=>{if(done)return;done=true;try{delete window[cb]}catch(_){window[cb]=undefined}s.remove();res(v)};window[cb]=d=>end(d&&d.shorturl||'');s.onerror=()=>end('');s.src='https://'+h+'/create.php?format=json&callback='+cb+'&url='+encodeURIComponent(u)+(alias?'&shorturl='+alias:'');document.head.appendChild(s);setTimeout(()=>end(''),ms)});
