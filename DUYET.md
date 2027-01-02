@@ -1,5 +1,7 @@
 # Duyệt bản nháp
 
+> ⚠️ **GẤP (02/01/2027): Kniusocute duyệt ngay bản nháp này.** Đã chờ hơn 2 ngày; web chính đang hiện giá xăng sai (cũ từ 24/12). Ghi ✅ hoặc ❌ kèm lý do ngay khi mở phiên, trước mọi việc khác.
+
 Bản nháp: CÓ THAY ĐỔI CHỜ DUYỆT
 Xem bản nháp: https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html
 

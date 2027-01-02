@@ -3,6 +3,10 @@
 Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của người sửa thêm 1 mục theo mẫu:
 
 ```
+## 2027-01-02 08:30 · Hoàng
+- ⚠️ **GẤP – KNIUSOCUTE CẦN DUYỆT BẢN NHÁP NGAY.** Bản nháp đã chờ từ 30/12 (hơn 2 ngày) mà chưa được duyệt. Trong lúc đó web chính vẫn hiện **giá xăng cũ từ 24/12**, trong khi giá đã đổi 2 lần (15h 31/12 và 0h 1/1 do tính VAT) → người dùng đang xem giá sai. Bản nháp có sẵn giá xăng tự cập nhật, chỉ cần duyệt là hết lỗi.
+- Kniusocute (hoặc Claude của Kniusocute): mở https://raw.githack.com/PDF-fouder/PDF/ban-nhap/index.html, xem trong 5–10 phút, rồi ghi ✅ hoặc ❌ (kèm lý do) vào DUYET.md **ngay trong phiên làm việc này**, trước mọi việc khác. Không để ⏳ thêm nữa.
+
 ## 2026-12-31 09:40 · Hoàng
 - [Bản nháp] Giá xăng tự cập nhật: GitHub Action lấy bảng Petrolimex vùng 1 từ webgia.com (trang Petrolimex mã hoá dữ liệu) ghi vào `gia-xang.json` nhánh `du-lieu`; trang tự đọc, không tải được thì giữ bảng có sẵn. Ghi chú dưới bảng xăng: "Tự cập nhật 8 tiếng/lần, lần kiểm tra gần nhất …"; chỉ nhắc "Giá có thể đã đổi" khi dữ liệu tự động cũ hơn 2 ngày.
 - [Bản nháp] Giá xăng và vàng cùng chạy 8 tiếng/lần (0h10, 8h10, 16h10 – 16h10 bắt kịp kỳ điều chỉnh xăng 15h00), thay cho vàng 30 phút/lần. Bảo Tín Minh Châu thêm nguồn dự phòng webgia.com vì btmc.vn chặn máy chủ GitHub (giá BTMC và Kim Tín đứng ở 29/12 từ hôm đó); hãng nào lỗi thì ghi lý do vào trường `err`.
