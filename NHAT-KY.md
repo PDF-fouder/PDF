@@ -66,6 +66,11 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2027-01-02 11:40 · Kniusocute
+- [Bản nháp] Màn chào "Ruby Heart" làm lại sát ảnh mẫu: viên ruby trái tim 3D dày hơn, nhiều mặt cắt, trong suốt, đỏ thẫm với ánh hồng và điểm lấp lánh, viền sáng hồng; giờ **quay tròn liên tục quanh trục đứng** (khoảng 10 giây một vòng), vẫn đập "lub-dub" riêng.
+- Nền đỏ rượu vang đậm hơn: hai vòng sáng hồng có bụi sáng chạy quanh tim, tim thuỷ tinh nhỏ trôi (gần rõ, xa mờ), cánh hồng rơi và cánh hồng lớn mờ ở hai góc dưới, dải lụa đỏ uốn chậm, đốm sáng, sao lấp lánh, vệt sáng phía sau tim và ánh sàn phản chiếu.
+- Đã thử trên điện thoại (390×844, 360×740) và máy tính; hiệu ứng mở thư và nhạc giữ như bản trước.
+
 ## 2027-01-02 10:55 · Kniusocute
 - [Bản nháp] Màn chào người nhận thư mời làm lại theo kiểu "Ruby Heart": nền đỏ rượu vang có cánh hồng, tim nhỏ và hạt sáng bay chậm; giữa màn hình là viên ruby trái tim 3D nhiều mặt cắt, xoay nghiêng nhẹ, đập "lub-dub", ánh sáng chạy trên mặt cắt, vòng sáng bay quanh. Câu chào và nút "Xem thư mời" giữ nguyên chữ; có công tắc "Bật nhạc nền". Bỏ hàng thú con ở mép dưới cho hợp kiểu mới.
 - Bấm "Xem thư mời": tim đập nhanh dần, tụ sáng, rồi nổ thành hàng nghìn hạt sáng + tia sáng + pháo hoa, sau đó hiện thư mời như cũ (khoảng 2–3 giây; máy bật "giảm chuyển động" thì chuyển thẳng).
