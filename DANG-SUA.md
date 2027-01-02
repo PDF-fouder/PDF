@@ -2,8 +2,8 @@
 
 Trạng thái: ĐANG SỬA
 Người sửa: Kniusocute
-Bắt đầu: 2027-01-02 10:06
-Đang sửa phần: Màn chào Ruby Heart – làm theo ảnh mẫu, tim quay tròn trục Y (bản nháp)
+Bắt đầu: 2027-01-02 10:18
+Đang sửa phần: Ruby Heart – dáng tim tròn đẹp hơn, mặt cắt đá quý lớn (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
