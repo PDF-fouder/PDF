@@ -1,9 +1,6 @@
 # Trạng thái sửa bản đồ
 
-Trạng thái: ĐANG SỬA
-Người sửa: Kniusocute
-Bắt đầu: 2027-01-02 08:36
-Đang sửa phần: Mail báo tin – lúc xuất bản ghi "đã xuất bản phiên bản …" thay vì "vừa sửa bản nháp" (bản nháp)
+Trạng thái: TRỐNG
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
