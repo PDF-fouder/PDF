@@ -834,16 +834,24 @@ function lvTick(){if(!LV.on||!LV.ac)return;const tr=LV.song,ev=lvSeq(tr),ac=LV.a
  LV.timer=setTimeout(lvTick,160)}
 /* id: mã bài người gửi chọn · '' = chưa chọn (ngẫu nhiên như cũ) · '0' = không dùng nhạc */
 function lvPick(id){if(id==='0')return null;return lvTrack(id)||{id:'x',old:Math.floor(Math.random()*LV_SONGS.length)}}
-function lvPlay(tr){if(LV.muted&&!tr)return;try{if(!lvAudio())return;if(LV.ac.state==='suspended')LV.ac.resume();
+/* iPhone gạt nút im lặng thì Web Audio bị tắt tiếng: xin phiên âm thanh kiểu "phát nhạc" (Safari 17+)
+   và chạy kèm 1 đoạn âm thanh im lặng qua thẻ <audio> (cách cũ cho iOS/Messenger) – phải gọi trong lúc người dùng chạm */
+function lvUnlock(){try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){console.warn('Không đặt được phiên âm thanh',e)}
+ try{if(!LV.sil){const n=4000,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+   w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+   const a=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));a.loop=true;a.setAttribute('playsinline','');a.setAttribute('x-webkit-airplay','deny');LV.sil=a}
+  const p=LV.sil.play();if(p&&p.catch)p.catch(e=>console.warn('Chưa mở được âm thanh',e))}catch(e){console.warn('Không mở được âm thanh',e)}}
+function lvPlay(tr){if(LV.muted&&!tr)return;try{lvUnlock();if(!lvAudio())return;if(LV.ac.state==='suspended')LV.ac.resume().then(lvBtn).catch(e=>console.warn('Trình duyệt chưa cho phát nhạc',e));
   if(tr&&LV.on&&LV.song!==tr)lvStop(1);if(LV.on)return;LV.song=tr||LV.song||lvPick(TR.musicR||'');if(!LV.song)return;
   lvSeq(LV.song);LV.on=true;LV.ei=0;LV.t0=LV.ac.currentTime+.08;LV.out.gain.cancelScheduledValues(LV.ac.currentTime);LV.out.gain.setValueAtTime(0,LV.ac.currentTime);LV.out.gain.linearRampToValueAtTime(.5,LV.ac.currentTime+.9);lvTick();lvBtn()}
  catch(err){console.warn('Không phát được nhạc',err)}}
-function lvStop(quiet){LV.on=false;clearTimeout(LV.timer);if(LV.ac&&LV.out){const n=LV.ac.currentTime;LV.out.gain.cancelScheduledValues(n);LV.out.gain.setValueAtTime(LV.out.gain.value,n);LV.out.gain.linearRampToValueAtTime(0,n+.25);
+function lvStop(quiet){LV.on=false;clearTimeout(LV.timer);if(LV.sil)try{LV.sil.pause()}catch(e){console.warn(e)}if(LV.ac&&LV.out){const n=LV.ac.currentTime;LV.out.gain.cancelScheduledValues(n);LV.out.gain.setValueAtTime(LV.out.gain.value,n);LV.out.gain.linearRampToValueAtTime(0,n+.25);
   LV.ac.suspend&&setTimeout(()=>{if(!LV.on&&LV.ac.state==='running')LV.ac.suspend().catch(e=>console.warn(e))},400)}if(!quiet){LV.pv='';lvBtn()}}
-function lvBtn(){document.querySelectorAll('.lvmu').forEach(b=>{b.textContent=LV.on?'🔊':'🔇';b.setAttribute('aria-label',LV.on?'Tắt nhạc':'Bật nhạc')});
- document.querySelectorAll('.rhsw').forEach(b=>b.setAttribute('aria-checked',LV.on?'true':'false'));
+function lvBtn(){const on=LV.on&&LV.ac&&LV.ac.state!=='suspended';document.querySelectorAll('.lvmu').forEach(b=>{b.textContent=on?'🔊':'🔇';b.setAttribute('aria-label',on?'Tắt nhạc':'Bật nhạc')});
+ document.querySelectorAll('.rhsw').forEach(b=>b.setAttribute('aria-checked',on?'true':'false'));
  document.querySelectorAll('[data-mup]').forEach(b=>{const on=LV.on&&LV.pv===b.dataset.mup;b.classList.toggle('on',on);b.setAttribute('aria-label',(on?'Dừng nghe thử ':'Nghe thử ')+b.dataset.n);b.innerHTML=on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>'})}
-function lvMuteToggle(){if(LV.on){LV.muted=true;lvStop()}else{LV.muted=false;lvPlay()}}
+const lvLive=()=>LV.on&&LV.ac&&LV.ac.state==='running';
+function lvMuteToggle(){if(lvLive()){LV.muted=true;lvStop()}else{LV.muted=false;lvPlay()}}
 /* nghe thử ở phía người gửi */
 function lvPreview(id){const tr=lvTrack(id);if(!tr)return;if(LV.on&&LV.pv===id){lvStop();return}LV.muted=false;lvPlay(tr);LV.pv=id;lvBtn();
  clearInterval(LV.pvChk);LV.pvChk=setInterval(()=>{const tr2=$('trip');if(!document.getElementById('tMus')||!tr2||!tr2.classList.contains('on')||!LV.pv){if(LV.pv)lvStop();clearInterval(LV.pvChk)}},700)}
@@ -1030,7 +1038,8 @@ function loveSplash(){if($('lvS'))return;const rm=matchMedia('(prefers-reduced-m
  if(cx){seed();LV.raf=requestAnimationFrame(loop)}
  /* nhạc: thử phát ngay (trình duyệt chặn thì chờ lần chạm đầu tiên) */
  if(!muOff){try{if(lvAudio()){LV.ac.resume().then(()=>{if(LV.ac.state==='running'&&!LV.muted)lvPlay()}).catch(e=>console.warn('Chưa được phát nhạc tự động',e))}}catch(e){console.warn(e)}}
- d.addEventListener('pointerdown',e=>{if(!e.target.closest('.rhsw')&&!LV.muted&&!muOff)lvPlay()});
+ /* iPhone chỉ cho mở âm thanh khi nhấc tay (touchend/click), không phải lúc vừa chạm */
+ ['touchend','click'].forEach(ev=>d.addEventListener(ev,e=>{if(!e.target.closest('.rhsw')&&!LV.muted&&!muOff)lvPlay()},{passive:true}));
  const sw=d.querySelector('.rhsw');if(sw)sw.addEventListener('click',e=>{e.stopPropagation();lvMuteToggle()});lvBtn();
  $('lvGo').addEventListener('click',()=>{if(rv)return;if(!LV.muted&&!muOff)lvPlay();const go=$('lvGo');go.classList.add('go');go.disabled=true;
   const end=()=>{d.classList.add('out');document.body.classList.remove('lvon');setTimeout(()=>{cancelAnimationFrame(LV.raf);removeEventListener('resize',size);d.remove();if(!muOff)lvFloatMute()},650)};

@@ -66,6 +66,10 @@ Mục mới nhất ở trên cùng. Mỗi lần sửa xong, Claude của ngườ
 
 <!-- MỤC MỚI THÊM NGAY DƯỚI DÒNG NÀY -->
 
+## 2027-01-02 13:00 · Kniusocute
+- [Bản nháp] Sửa lỗi không nghe thấy nhạc trên iPhone: nhạc giờ bật khi nhấc tay khỏi màn hình (iPhone không cho mở âm thanh lúc vừa chạm), và vẫn phát khi iPhone đang gạt nút im lặng (giống nghe nhạc / xem video).
+- Công tắc "Bật nhạc nền" chỉ sáng khi nhạc thật sự đang phát; trước đây có lúc công tắc sáng mà không có tiếng, bấm vào lại thành tắt.
+
 ## 2027-01-02 12:45 · Kniusocute
 - [Bản nháp] Viên ruby liền một khối, các mặt cắt khít nhau: bỏ hết đường kẻ trắng và vạch dọc giữa tim – nhìn chính diện, nghiêng 45° hay nhìn ngang đều chỉ thấy độ dày tự nhiên của viên đá; viền hồng bỏ hẳn.
 - Thêm lấp lánh kiểu kim cương: sao 4 cánh loé lên rồi tắt ngẫu nhiên (cả trên mặt cắt bắt đèn), chớp sáng trắng/hồng quanh viên đá, thỉnh thoảng một vệt sáng lướt chéo qua mặt đá; bóng láng đi theo viên đá khi quay.
