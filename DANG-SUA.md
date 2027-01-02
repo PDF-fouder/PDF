@@ -1,6 +1,9 @@
 # Trạng thái sửa bản đồ
 
-Trạng thái: TRỐNG
+Trạng thái: ĐANG SỬA
+Người sửa: Kniusocute
+Bắt đầu: 2027-01-02 09:50
+Đang sửa phần: Màn chào thư mời – Ruby Heart 3D, hiệu ứng mở thư, người gửi chọn nhạc (bản nháp)
 
 <!--
 Khi bắt đầu sửa, thay khối trên bằng:
